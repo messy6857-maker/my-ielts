@@ -9,6 +9,14 @@ const year = new Date().getFullYear()
     <p class="mb-4 flex-1 text-center text-sm text-gray-500 md:mb-0">
       &copy; {{ year }} ·
       <span class="text-xs">本站改自开源作品源码，仅用于雅思学习</span>
+      <span class="mx-1 text-xs">·</span>
+      <a
+        class="text-xs text-gray-500 hover:underline"
+        href="https://beian.miit.gov.cn/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-icp
+      >浙ICP备2026108341号</a>
     </p>
   </footer>
 </template>

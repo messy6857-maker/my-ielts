@@ -56,3 +56,43 @@ jobs:
           done
           echo "::error::部署验证未通过，源码推送已完成；冒烟失败不代表源码推送失败，请检查 Pages 更新状态。"
           exit 1
+  # 部署到自己的服务器：https://messyey.com/ielts/
+  # deploy 用户的密钥在服务器上被 rrsync 限制为只能写 /var/www/my-ielts
+  deploy-vps:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: verify
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-vps
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: website
+          path: dist
+      - name: Set up SSH
+        env:
+          VPS_DEPLOY_KEY: ${{ secrets.VPS_DEPLOY_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo '124.222.238.90 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdCIVZpPkOtIS34UMoanmr5QW0q9OK3wCn5RyqwdUhx' > ~/.ssh/known_hosts
+      - name: Upload site
+        run: |
+          SSH="ssh -i $HOME/.ssh/deploy_key -o StrictHostKeyChecking=yes"
+          # 先传带哈希的资源，最后换 index.html：新页面引用的文件一定已经在了。
+          # 旧资源不删，已经打开旧页面的人按需加载旧代码块时不会 404。
+          rsync -rlz --checksum -e "$SSH" --exclude index.html dist/ deploy@124.222.238.90:/
+          rsync -rlz --checksum -e "$SSH" dist/index.html deploy@124.222.238.90:/index.html
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+      - name: Verify deployed site
+        run: |
+          for attempt in $(seq 1 5); do
+            node scripts/smoke-site.mjs https://messyey.com/ielts && exit 0
+            if [ "$attempt" -lt 5 ]; then sleep 15; fi
+          done
+          exit 1
