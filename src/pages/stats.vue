@@ -183,7 +183,7 @@ const last14Checkin = computed(() => {
       <h1 class="mb-2 page-title">
         学习统计
       </h1>
-      <p class="mb-6 text-sm text-gray-500 dark:text-gray-400">
+      <p class="mb-6 page-desc">
         {{ currentUser ? `当前账号：${currentUser}` : "游客模式" }} ·
         按当前账号汇总各设备数据；本页撤销只影响本次本机评分，其他设备的学习记录保留
       </p>
@@ -191,12 +191,15 @@ const last14Checkin = computed(() => {
       <!-- 今日概览 -->
       <div class="grid mb-6 gap-4 lg:grid-cols-4 sm:grid-cols-2">
         <div
-          class="card p-4"
+          class="card p-5"
         >
-          <p class="text-sm text-gray-500 dark:text-gray-400">
-            今日学习时长
-          </p>
-          <p class="mt-1 text-2xl text-gray-900 font-bold dark:text-white">
+          <div class="flex items-center justify-between">
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+              今日学习时长
+            </p>
+            <span class="tile h-8 w-8 rounded-lg tile-blue text-lg" aria-hidden="true"><i class="i-ph-clock-duotone" /></span>
+          </div>
+          <p class="mt-2 text-3xl text-gray-900 font-bold tabular-nums dark:text-white">
             {{ formatDuration(timer.dailySeconds.value) }}
           </p>
           <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
@@ -207,14 +210,23 @@ const last14Checkin = computed(() => {
                 : `还差 ${formatDuration(timer.dailyGoal - timer.dailySeconds.value)}`
             }}
           </p>
+          <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700" aria-hidden="true">
+            <div
+              class="h-full rounded-full bg-primary-500 transition-all"
+              :style="{ width: `${Math.min(100, timer.dailyGoal > 0 ? (timer.dailySeconds.value / timer.dailyGoal) * 100 : 0)}%` }"
+            />
+          </div>
         </div>
         <div
-          class="card p-4"
+          class="card p-5"
         >
-          <p class="text-sm text-gray-500 dark:text-gray-400">
-            连续打卡
-          </p>
-          <p class="mt-1 text-2xl text-gray-900 font-bold dark:text-white">
+          <div class="flex items-center justify-between">
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+              连续打卡
+            </p>
+            <span class="tile h-8 w-8 rounded-lg tile-orange text-lg" aria-hidden="true"><i class="i-ph-fire-duotone" /></span>
+          </div>
+          <p class="mt-2 text-3xl text-gray-900 font-bold tabular-nums dark:text-white">
             {{ streak }} 天
           </p>
           <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
@@ -222,30 +234,36 @@ const last14Checkin = computed(() => {
           </p>
         </div>
         <div
-          class="card p-4"
+          class="card p-5"
         >
-          <p class="text-sm text-gray-500 dark:text-gray-400">
-            错词本
-          </p>
-          <p class="mt-1 text-2xl text-gray-900 font-bold dark:text-white">
+          <div class="flex items-center justify-between">
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+              错词本
+            </p>
+            <span class="tile h-8 w-8 rounded-lg tile-rose text-lg" aria-hidden="true"><i class="i-ph-notebook-duotone" /></span>
+          </div>
+          <p class="mt-2 text-3xl text-gray-900 font-bold tabular-nums dark:text-white">
             {{ mistakeTotal }} 个
           </p>
           <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
             <RouterLink
               to="/mistakes"
-              class="text-blue-600 dark:text-blue-400 hover:underline"
+              class="link"
             >
               去复习 →
             </RouterLink>
           </p>
         </div>
         <div
-          class="card p-4"
+          class="card p-5"
         >
-          <p class="text-sm text-gray-500 dark:text-gray-400">
-            模考次数
-          </p>
-          <p class="mt-1 text-2xl text-gray-900 font-bold dark:text-white">
+          <div class="flex items-center justify-between">
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+              模考次数
+            </p>
+            <span class="tile h-8 w-8 rounded-lg tile-violet text-lg" aria-hidden="true"><i class="i-ph-exam-duotone" /></span>
+          </div>
+          <p class="mt-2 text-3xl text-gray-900 font-bold tabular-nums dark:text-white">
             {{ mockHistory.length }} 次
           </p>
           <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
@@ -258,7 +276,7 @@ const last14Checkin = computed(() => {
       <section
         class="mb-6 card p-6"
       >
-        <h2 class="mb-4 text-lg text-gray-900 font-bold dark:text-white">
+        <h2 class="mb-4 text-base text-gray-900 font-semibold dark:text-white">
           各模块进度
         </h2>
         <div v-if="progressShown.length" class="grid gap-4 md:grid-cols-2">
@@ -288,7 +306,7 @@ const last14Checkin = computed(() => {
       <section
         class="mb-6 card p-6"
       >
-        <h2 class="mb-4 text-lg text-gray-900 font-bold dark:text-white">
+        <h2 class="mb-4 text-base text-gray-900 font-semibold dark:text-white">
           自测正确率
         </h2>
         <p class="mb-4 text-xs text-gray-500 dark:text-gray-400">
@@ -357,7 +375,7 @@ const last14Checkin = computed(() => {
         <section
           class="card p-6"
         >
-          <h2 class="mb-4 text-lg text-gray-900 font-bold dark:text-white">
+          <h2 class="mb-4 text-base text-gray-900 font-semibold dark:text-white">
             词汇掌握（SM-2 现状）
           </h2>
           <div class="grid grid-cols-2 gap-4 text-center">
@@ -399,7 +417,7 @@ const last14Checkin = computed(() => {
         <section
           class="card p-6"
         >
-          <h2 class="mb-4 text-lg text-gray-900 font-bold dark:text-white">
+          <h2 class="mb-4 text-base text-gray-900 font-semibold dark:text-white">
             模考成绩
           </h2>
           <div class="text-sm space-y-3">
@@ -459,7 +477,7 @@ const last14Checkin = computed(() => {
         <section
           class="card p-6"
         >
-          <h2 class="mb-4 text-lg text-gray-900 font-bold dark:text-white">
+          <h2 class="mb-4 text-base text-gray-900 font-semibold dark:text-white">
             错得最多的词
           </h2>
           <ul v-if="topMistakes.length" class="text-sm space-y-2">
@@ -490,7 +508,7 @@ const last14Checkin = computed(() => {
         <section
           class="card p-6"
         >
-          <h2 class="mb-4 text-lg text-gray-900 font-bold dark:text-white">
+          <h2 class="mb-4 text-base text-gray-900 font-semibold dark:text-white">
             打卡（最近 14 天）
           </h2>
           <div class="flex flex-wrap gap-2">

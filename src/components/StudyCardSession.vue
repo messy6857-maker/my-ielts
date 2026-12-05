@@ -108,6 +108,14 @@ const current = computed(() => studying.value
   ? null
   : (queue.value[0] ?? null))
 const remaining = computed(() => queue.value.length)
+// 进度条：已评 / (已评 + 剩余)，按认识/模糊/不认识分段
+function progressPct(n: number) {
+  const done = stats.value.known + stats.value.vague + stats.value.unknown
+  const total = done + remaining.value
+  return total > 0
+    ? `${(n / total) * 100}%`
+    : '0%'
+}
 
 // 会拼写：看完词条，把词遮住拼一遍。拼错只记进拼写错题，不改刚才的自评。阅读考点词不要求拼写。
 type SpellStep = 'read' | 'typing' | 'wrong' | 'done'
@@ -425,7 +433,7 @@ defineExpose({ restart })
 </script>
 
 <template>
-  <div class="min-h-screen bg-gray-50 px-4 py-8 dark:bg-gray-900 lg:px-8 sm:px-6">
+  <div class="px-4 pb-8 pt-6 sm:px-6 sm:pt-8">
     <div class="mx-auto max-w-2xl">
       <p v-if="wordInfoError || cardDetailsError" role="alert" class="mb-3 text-sm text-amber-700">
         {{ cardDetailsError ? '章节例句与词条详情加载失败。' : '例句和同义词加载失败。' }}
@@ -440,45 +448,43 @@ defineExpose({ restart })
       </p>
 
       <!-- Header -->
-      <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <button
-            class="shrink-0 border border-gray-300 rounded-lg bg-white px-3 py-2 text-sm text-gray-600 dark:border-gray-600 dark:bg-gray-800 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-            @click="handleBack"
-          >
-            ← 返回{{ backLabel || '背单词' }}
-          </button>
-          <div>
-            <h1 class="text-2xl text-gray-900 font-extrabold dark:text-white">
-              {{ title }}
-            </h1>
-            <p v-if="subtitle" class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-              {{ subtitle }}
-            </p>
-          </div>
+      <button
+        class="mb-2 btn-ghost px-2.5 py-1.5 text-gray-500 -ml-2.5 dark:text-gray-400"
+        @click="handleBack"
+      >
+        <i class="i-ph-arrow-left" aria-hidden="true" />返回{{ backLabel || '背单词' }}
+      </button>
+      <div class="mb-3 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 class="page-title">
+            {{ title }}
+          </h1>
+          <p v-if="subtitle" class="page-desc">
+            {{ subtitle }}
+          </p>
         </div>
         <slot name="controls" />
       </div>
       <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <p class="text-xs text-gray-400">
+        <p class="text-xs text-gray-400 dark:text-gray-500">
           本轮：复习 {{ reviewCount }}（到期 {{ dueCount }}） · 新词 {{ newCount }}
           <slot name="plan" />
         </p>
         <div class="flex items-center gap-2">
-          <span class="border border-blue-200 rounded-full bg-blue-50 px-2 py-0.5 text-xs text-blue-600 font-bold dark:border-blue-800 dark:bg-blue-900/20 dark:text-blue-300" title="本次学习计时">
-            ⏱ {{ formatClock(timer.elapsed.value) }}
+          <span class="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2 py-0.5 text-xs text-primary-700 font-semibold tabular-nums dark:bg-primary-500/15 dark:text-primary-300" title="本次学习计时">
+            <i class="i-ph-timer" aria-hidden="true" />{{ formatClock(timer.elapsed.value) }}
           </span>
           <span class="text-xs text-gray-400" :title="`今日累计学习时长（目标 ${formatDuration(timer.dailyGoal)}）`">
             今日 {{ formatDuration(timer.dailySeconds.value) }}
           </span>
-          <span class="text-xs text-orange-500 font-bold">🔥 连续打卡 {{ checkinStreak }} 天</span>
+          <span class="inline-flex items-center gap-0.5 text-xs text-orange-500 font-semibold"><i class="i-ph-fire-duotone" aria-hidden="true" />连续打卡 {{ checkinStreak }} 天</span>
           <div class="flex gap-1">
             <span
               v-for="(d, i) in checkinWeekDots"
               :key="i"
               :title="d.label"
-              class="inline-block h-3 w-3 rounded-full"
-              :class="d.checked ? 'bg-green-500' : 'bg-gray-200 dark:bg-gray-700'"
+              class="inline-block h-2.5 w-2.5 rounded-full"
+              :class="d.checked ? 'bg-emerald-500' : 'bg-gray-200 dark:bg-gray-700'"
             />
           </div>
         </div>
@@ -488,43 +494,24 @@ defineExpose({ restart })
         词表加载中…
       </p>
 
-      <div v-if="!finished" class="grid grid-cols-4 mb-6 gap-3 text-center">
-        <div class="card p-3">
-          <div class="mb-1 text-xs text-gray-500">
-            本轮剩余
-          </div>
-          <div class="text-lg font-bold dark:text-white">
-            {{ remaining }}
-          </div>
-        </div>
-        <div class="card p-3">
-          <div class="mb-1 text-xs text-gray-500">
-            认识
-          </div>
-          <div class="text-lg text-green-600 font-bold">
-            {{ stats.known }}
+      <div v-if="!finished" class="mb-5 card px-4 py-3" data-progress>
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs">
+          <span class="text-gray-500 dark:text-gray-400">本轮剩余 <b class="ml-0.5 text-sm text-gray-900 tabular-nums dark:text-white">{{ remaining }}</b></span>
+          <div class="flex items-center gap-4 tabular-nums">
+            <span class="text-gray-500 dark:text-gray-400"><span class="mr-1 inline-block h-2 w-2 rounded-full bg-emerald-500" />认识 <b class="text-emerald-600 dark:text-emerald-400">{{ stats.known }}</b></span>
+            <span class="text-gray-500 dark:text-gray-400"><span class="mr-1 inline-block h-2 w-2 rounded-full bg-amber-400" />模糊 <b class="text-amber-600 dark:text-amber-400">{{ stats.vague }}</b></span>
+            <span class="text-gray-500 dark:text-gray-400"><span class="mr-1 inline-block h-2 w-2 rounded-full bg-rose-500" />不认识 <b class="text-rose-600 dark:text-rose-400">{{ stats.unknown }}</b></span>
           </div>
         </div>
-        <div class="card p-3">
-          <div class="mb-1 text-xs text-gray-500">
-            不认识
-          </div>
-          <div class="text-lg text-red-600 font-bold">
-            {{ stats.unknown }}
-          </div>
-        </div>
-        <div class="card p-3">
-          <div class="mb-1 text-xs text-gray-500">
-            模糊
-          </div>
-          <div class="text-lg text-yellow-600 font-bold">
-            {{ stats.vague }}
-          </div>
+        <div class="mt-2.5 h-1.5 flex overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700" aria-hidden="true">
+          <div class="bg-emerald-500 transition-all duration-300" :style="{ width: progressPct(stats.known) }" />
+          <div class="bg-amber-400 transition-all duration-300" :style="{ width: progressPct(stats.vague) }" />
+          <div class="bg-rose-500 transition-all duration-300" :style="{ width: progressPct(stats.unknown) }" />
         </div>
       </div>
 
       <!-- 完成屏 -->
-      <div v-if="finished" class="border border-gray-200 rounded-2xl bg-white p-8 text-center shadow-lg dark:border-gray-700 dark:bg-gray-800" data-finish>
+      <div v-if="finished" class="card p-8 text-center shadow-lg" data-finish>
         <h2 class="mb-4 text-2xl font-bold dark:text-white">
           {{ initialTotal === 0 ? '这一轮没有要学的词' : '本轮完成 🎉' }}
         </h2>
@@ -537,18 +524,18 @@ defineExpose({ restart })
           {{ initialTotal === 0 ? (emptyText || '今天的新词已学完，到期复习会按时出现') : '没掌握的词已按记忆曲线安排复现，并记入错词本' }}
         </p>
         <div class="flex justify-center gap-3">
-          <button class="rounded-lg bg-blue-700 px-6 py-2.5 text-sm text-white font-medium dark:bg-blue-600 hover:bg-blue-800" @click="restart">
+          <button class="btn-primary px-6 py-2.5" @click="restart">
             再来一轮
           </button>
-          <button class="rounded-lg bg-gray-200 px-6 py-2.5 text-sm text-gray-700 font-medium dark:bg-gray-700 hover:bg-gray-300 dark:text-gray-200" @click="handleBack">
+          <button class="btn-secondary px-6 py-2.5" @click="handleBack">
             返回{{ backLabel || '背单词' }}
           </button>
         </div>
       </div>
 
       <!-- 自评 -->
-      <div v-else-if="current" class="overflow-hidden border border-gray-200 rounded-2xl bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800" data-card>
-        <div class="p-8 text-center">
+      <div v-else-if="current" class="overflow-hidden border border-gray-200/80 rounded-2xl bg-white shadow-gray-200/50 shadow-lg dark:border-gray-700/60 dark:bg-gray-800 dark:shadow-none" data-card>
+        <div class="px-5 py-8 text-center sm:px-10 sm:py-10">
           <div class="mb-2">
             <span
               class="inline-block rounded-full px-3 py-1 text-xs font-bold"
@@ -578,22 +565,22 @@ defineExpose({ restart })
             看到这个词，第一感觉是？
           </p>
           <div class="grid grid-cols-3 gap-3">
-            <button class="border border-red-200 rounded-xl bg-red-50 py-4 text-red-700 font-bold dark:border-red-800 dark:bg-red-900/20 hover:bg-red-100 dark:text-red-300 disabled:opacity-50" :disabled="!ready" @click="grade(0)">
-              不认识
+            <button class="grade-btn border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 hover:bg-rose-100 dark:text-rose-300 dark:hover:bg-rose-500/20" :disabled="!ready" @click="grade(0)">
+              <i class="i-ph-x-circle-duotone text-xl" aria-hidden="true" />不认识
             </button>
-            <button class="border border-yellow-200 rounded-xl bg-yellow-50 py-4 text-yellow-700 font-bold dark:border-yellow-800 dark:bg-yellow-900/20 hover:bg-yellow-100 dark:text-yellow-300 disabled:opacity-50" :disabled="!ready" @click="grade(3)">
-              模糊
+            <button class="grade-btn border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 hover:bg-amber-100 dark:text-amber-300 dark:hover:bg-amber-500/20" :disabled="!ready" @click="grade(3)">
+              <i class="i-ph-question-duotone text-xl" aria-hidden="true" />模糊
             </button>
-            <button class="border border-green-200 rounded-xl bg-green-50 py-4 text-green-700 font-bold dark:border-green-800 dark:bg-green-900/20 hover:bg-green-100 dark:text-green-300 disabled:opacity-50" :disabled="!ready" @click="grade(5)">
-              认识
+            <button class="grade-btn border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:text-emerald-300 dark:hover:bg-emerald-500/20" :disabled="!ready" @click="grade(5)">
+              <i class="i-ph-check-circle-duotone text-xl" aria-hidden="true" />认识
             </button>
           </div>
         </div>
       </div>
 
       <!-- 看词条 -->
-      <div v-else-if="studying" class="overflow-hidden border border-gray-200 rounded-2xl bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800" data-study>
-        <div class="p-8">
+      <div v-else-if="studying" class="overflow-hidden border border-gray-200/80 rounded-2xl bg-white shadow-gray-200/50 shadow-lg dark:border-gray-700/60 dark:bg-gray-800 dark:shadow-none" data-study>
+        <div class="px-5 py-8 sm:px-10">
           <div class="mb-2 text-center">
             <span
               class="inline-block rounded-full px-3 py-1 text-xs font-bold"
@@ -713,3 +700,9 @@ defineExpose({ restart })
     </div>
   </div>
 </template>
+
+<style scoped>
+.grade-btn {
+  @apply flex flex-col items-center justify-center gap-1 border rounded-xl py-3.5 font-semibold transition active:scale-[0.98] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500;
+}
+</style>
