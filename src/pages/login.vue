@@ -46,30 +46,34 @@ async function onSubmit() {
 </script>
 
 <template>
-  <div class="px-4 pt-6 2xl:px-0">
+  <div class="px-4 pb-8 pt-8 sm:pt-12">
     <div class="mx-auto max-w-md">
       <div
         class="card p-6 sm:p-8"
       >
+        <span
+          class="grid mx-auto mb-4 h-12 w-12 place-items-center rounded-xl from-primary-500 to-indigo-600 bg-gradient-to-br text-2xl text-white shadow-md"
+          aria-hidden="true"
+        ><i class="i-ph-graduation-cap-fill" /></span>
         <h3
-          class="mb-1 text-center text-xl text-gray-900 font-bold dark:text-white"
+          class="mb-2 text-center text-xl text-gray-900 font-bold tracking-tight dark:text-white"
         >
-          My IELTS™
+          {{ mode === 'login' ? '登录我的 IELTS' : '注册我的 IELTS' }}
         </h3>
-        <p class="mb-6 text-center text-sm text-gray-500 dark:text-gray-400">
+        <p class="mb-6 text-center text-sm text-gray-500 leading-6 dark:text-gray-400">
           登录后，你的学习进度和错词本会按账号单独保存。游客记录会保留；已有账号仅补入尚无的游客记录，已有记录和草稿保持各自归属。
         </p>
 
         <!-- tabs -->
         <ul
-          class="grid grid-cols-2 mb-6 gap-2 rounded-lg bg-gray-100 p-1 text-center text-sm font-medium dark:bg-gray-700"
+          class="grid grid-cols-2 mb-6 gap-1 rounded-xl bg-gray-100 p-1 text-center text-sm font-medium dark:bg-gray-900/60"
         >
           <li>
             <button
-              class="w-full rounded-md py-2"
+              class="w-full rounded-lg py-2 transition"
               :class="
                 mode === 'login'
-                  ? 'bg-white shadow text-gray-900 dark:bg-gray-800 dark:text-white'
+                  ? 'bg-white shadow-sm text-gray-900 dark:bg-gray-700 dark:text-white'
                   : 'text-gray-500 dark:text-gray-400'
               "
               @click="switchMode('login')"
@@ -79,10 +83,10 @@ async function onSubmit() {
           </li>
           <li>
             <button
-              class="w-full rounded-md py-2"
+              class="w-full rounded-lg py-2 transition"
               :class="
                 mode === 'register'
-                  ? 'bg-white shadow text-gray-900 dark:bg-gray-800 dark:text-white'
+                  ? 'bg-white shadow-sm text-gray-900 dark:bg-gray-700 dark:text-white'
                   : 'text-gray-500 dark:text-gray-400'
               "
               @click="switchMode('register')"
@@ -113,7 +117,7 @@ async function onSubmit() {
               minlength="2"
               maxlength="20"
               placeholder="2-20 位字母、数字、下划线或中文"
-              class="block w-full border border-gray-300 rounded-lg bg-gray-50 p-2.5 text-sm text-gray-900 dark:border-gray-600 focus:border-blue-500 dark:bg-gray-700 dark:text-white focus:ring-blue-500"
+              class="block w-full field py-2.5"
             >
           </div>
           <div class="mb-4">
@@ -128,7 +132,7 @@ async function onSubmit() {
               :autocomplete="mode === 'register' ? 'new-password' : 'current-password'"
               :minlength="mode === 'register' ? 8 : 4"
               :placeholder="mode === 'register' ? '至少 8 个字符，最多 72 字节' : '至少 4 位'"
-              class="block w-full border border-gray-300 rounded-lg bg-gray-50 p-2.5 text-sm text-gray-900 dark:border-gray-600 focus:border-blue-500 dark:bg-gray-700 dark:text-white focus:ring-blue-500"
+              class="block w-full field py-2.5"
             >
           </div>
           <div v-if="mode === 'register'" class="mb-4">
@@ -142,7 +146,7 @@ async function onSubmit() {
               type="password"
               autocomplete="new-password"
               placeholder="再输入一次密码"
-              class="block w-full border border-gray-300 rounded-lg bg-gray-50 p-2.5 text-sm text-gray-900 dark:border-gray-600 focus:border-blue-500 dark:bg-gray-700 dark:text-white focus:ring-blue-500"
+              class="block w-full field py-2.5"
             >
           </div>
           <div v-if="mode === 'login'" class="mb-4 flex items-center">
@@ -160,7 +164,7 @@ async function onSubmit() {
           <button
             type="submit"
             :disabled="loading"
-            class="w-full rounded-lg bg-blue-700 px-5 py-2.5 text-sm text-white font-medium dark:bg-blue-600 hover:bg-blue-800 disabled:opacity-60 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+            class="w-full btn-primary py-2.5"
           >
             {{
               loading ? '请稍候…' : mode === 'login' ? '登 录' : '注册并登录'
@@ -172,7 +176,7 @@ async function onSubmit() {
           v-if="syncEnabled"
           class="mt-4 text-center text-xs text-green-600 dark:text-green-400"
         >
-          ☁️
+          <i class="i-ph-cloud-check-duotone mr-0.5 inline-block align-[-2px] text-sm" aria-hidden="true" />
           已开启云同步：首次使用请先注册（可用原来的用户名），本机数据会自动上传到云端
         </p>
         <p class="mt-6 text-center text-xs text-gray-400">

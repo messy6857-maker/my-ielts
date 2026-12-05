@@ -263,25 +263,25 @@ function tokenClass(t: DiffToken): string {
 
 <template>
   <div
-    class="mb-6 border border-purple-200 rounded-xl bg-white p-5 dark:border-purple-900/50 dark:bg-gray-800"
+    class="mb-6 card p-5 sm:p-6"
   >
     <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-      <h4 class="text-sm font-bold dark:text-white">
-        🤖 AI 批改
+      <h4 class="flex items-center gap-2 card-title">
+        <span class="tile h-8 w-8 rounded-lg tile-violet text-lg" aria-hidden="true"><i class="i-ph-sparkle-duotone" /></span>AI 批改
         <span class="text-xs text-gray-400 font-normal">（四项官方标准）</span>
       </h4>
       <div class="flex items-center gap-3">
-        <span v-if="!canUseAI" class="text-gray-400" title="locked">🔒</span>
+        <span v-if="!canUseAI" class="text-gray-400" title="locked"><i class="i-ph-lock-simple-duotone inline-block text-lg" aria-hidden="true" /></span>
         <template v-else>
           <router-link
             v-if="!hasAISettings()"
             to="/settings"
-            class="text-xs text-blue-600 dark:text-blue-400 hover:underline"
+            class="text-xs link"
           >
             先去设置 API →
           </router-link>
           <button
-            class="rounded-lg bg-purple-700 px-4 py-2 text-sm text-white font-bold dark:bg-purple-600 hover:bg-purple-800 disabled:opacity-50"
+            class="btn bg-violet-600 text-white shadow-sm dark:bg-violet-500 hover:bg-violet-700 dark:hover:bg-violet-400"
             :disabled="aiLoading"
             @click="runAIGrade"
           >
@@ -295,14 +295,14 @@ function tokenClass(t: DiffToken): string {
       {{ aiError }}
       <button
         v-if="aiError.includes('登录已过期')"
-        class="ml-2 rounded-lg bg-blue-600 px-3 py-1 text-xs text-white font-medium hover:bg-blue-700"
+        class="ml-2 btn-primary px-3 py-1 text-xs"
         @click="goRelogin"
       >
         去登录
       </button>
       <button
         v-else-if="aiError.includes('API Key')"
-        class="ml-2 rounded-lg bg-blue-600 px-3 py-1 text-xs text-white font-medium hover:bg-blue-700"
+        class="ml-2 btn-primary px-3 py-1 text-xs"
         @click="$router.push('/settings')"
       >
         去设置
@@ -311,20 +311,20 @@ function tokenClass(t: DiffToken): string {
 
     <div
       v-if="aiLoading"
-      class="flex items-center gap-3 rounded-lg bg-purple-50 p-4 dark:bg-purple-900/20"
+      class="flex items-center gap-3 rounded-lg bg-violet-50 p-4 dark:bg-violet-500/10"
     >
       <span
-        class="inline-block h-5 w-5 animate-spin border-2 border-purple-300 border-t-purple-700 rounded-full"
+        class="inline-block h-5 w-5 animate-spin border-2 border-violet-300 border-t-violet-700 rounded-full"
       />
-      <span class="text-sm text-purple-700 dark:text-purple-300">{{
+      <span class="text-sm text-violet-700 dark:text-violet-300">{{
         gradeStep || '正在批改…'
       }}</span>
     </div>
 
     <div v-if="aiResult">
-      <div class="mb-4 text-center">
+      <div class="mb-5 rounded-xl from-violet-50 to-primary-50 bg-gradient-to-br py-5 text-center dark:from-violet-500/10 dark:to-primary-500/10">
         <div
-          class="text-5xl font-bold"
+          class="text-5xl font-black tabular-nums"
           :class="scoreColor(aiResult.scores.overall)"
         >
           {{ fmtScore(aiResult.scores.overall) }}
@@ -337,7 +337,7 @@ function tokenClass(t: DiffToken): string {
         <div
           v-for="(label, key) in criterionLabels"
           :key="key"
-          class="rounded-lg bg-gray-50 p-3 text-center dark:bg-gray-700/50"
+          class="border border-gray-100 rounded-lg bg-gray-50/70 p-3 text-center dark:border-gray-700/60 dark:bg-gray-900/40"
         >
           <div
             class="text-2xl font-bold"
@@ -386,13 +386,13 @@ function tokenClass(t: DiffToken): string {
 
       <div v-if="aiResult.corrections?.length" class="mb-5">
         <div class="mb-2 text-sm font-bold dark:text-white">
-          ✏️ 逐句修改
+          <i class="i-ph-pencil-simple-line-duotone mr-1 inline-block align-[-2px] text-primary-500" aria-hidden="true" />逐句修改
         </div>
         <div class="space-y-2">
           <div
             v-for="(c, i) in aiResult.corrections"
             :key="i"
-            class="rounded-lg bg-gray-50 p-3 text-sm dark:bg-gray-700/50"
+            class="rounded-lg bg-gray-50 p-3 text-sm dark:bg-gray-900/40"
           >
             <p class="text-gray-500 line-through dark:text-gray-400">
               {{ c.original }}
@@ -401,7 +401,7 @@ function tokenClass(t: DiffToken): string {
               {{ c.fixed }}
             </p>
             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-              💡 {{ c.reason }}
+              <i class="i-ph-lightbulb-duotone mr-0.5 inline-block align-[-2px] text-amber-500" aria-hidden="true" />{{ c.reason }}
             </p>
           </div>
         </div>
@@ -409,16 +409,16 @@ function tokenClass(t: DiffToken): string {
 
       <div v-if="aiResult.rewritten" class="mb-5">
         <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-sm font-bold dark:text-white">📄 改写后全文</span>
+          <span class="text-sm font-bold dark:text-white"><i class="i-ph-file-text-duotone mr-1 inline-block align-[-2px] text-primary-500" aria-hidden="true" />改写后全文</span>
           <button
-            class="text-xs text-blue-600 dark:text-blue-400 hover:underline"
+            class="text-xs link"
             @click="showDiff = !showDiff"
           >
             {{ showDiff ? '只看改写后' : '对照查看改动' }}
           </button>
         </div>
         <div
-          class="break-words rounded-lg bg-gray-50 p-4 text-sm leading-7 dark:bg-gray-700/50 dark:text-gray-200"
+          class="break-words rounded-lg bg-gray-50 p-4 text-sm leading-7 dark:bg-gray-900/40 dark:text-gray-200"
         >
           <p
             v-for="(para, pi) in visibleParagraphs"
@@ -440,9 +440,9 @@ function tokenClass(t: DiffToken): string {
       </div>
 
       <div
-        class="rounded-lg bg-purple-50 p-4 text-sm leading-6 dark:bg-purple-900/20 dark:text-gray-200"
+        class="border border-violet-100 rounded-lg bg-violet-50/70 p-4 text-sm leading-6 dark:border-violet-500/20 dark:bg-violet-500/10 dark:text-gray-200"
       >
-        <span class="font-bold">📈 提分建议：</span>{{ aiResult.suggestion }}
+        <span class="font-bold"><i class="i-ph-trend-up-duotone mr-1 inline-block align-[-2px] text-violet-500" aria-hidden="true" />提分建议：</span>{{ aiResult.suggestion }}
       </div>
       <p class="mt-3 text-xs text-gray-400">
         AI 批改仅供练习参考，不是官方评分
@@ -456,7 +456,7 @@ function tokenClass(t: DiffToken): string {
       <template v-if="canUseAI">
         AI
         会按雅思四项官方标准打分，指出每项的问题，并逐句给出修改建议。需要先在右上角
-        ⚙️ 设置页填写 API 地址、Key 和模型。
+        <i class="i-ph-gear-six-duotone mr-0.5 inline-block align-[-2px]" aria-hidden="true" />设置页填写 API 地址、Key 和模型。
       </template>
       <template v-else>
         AI 批改需要登录账号（每人填自己的 API Key），游客请先注册/登录。

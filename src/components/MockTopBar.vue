@@ -28,7 +28,7 @@ defineEmits<{
       <select
         :value="testId"
         :disabled="recovery.blocked.value"
-        class="border border-gray-300 rounded-lg px-3 py-1.5 text-sm dark:border-gray-600 dark:bg-gray-700"
+        class="field py-1.5"
         @change="$emit('changeTest', $event)"
       >
         <option v-for="t in mockTestList" :key="t.id" :value="t.id">
@@ -38,7 +38,7 @@ defineEmits<{
     </div>
     <div class="flex items-center gap-4">
       <span
-        class="rounded-lg px-4 py-2 text-xl font-bold font-mono"
+        class="rounded-lg px-3.5 py-1.5 text-lg font-bold font-mono tabular-nums"
         :class="
           timeLeft < 300
             ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300'
@@ -51,7 +51,7 @@ defineEmits<{
         v-if="!submitted"
         :disabled="recovery.retired.value"
         :title="recovery.retired.value ? '退役态下交卷不可用，请用上方横幅按钮处理' : undefined"
-        class="rounded-lg bg-blue-600 px-6 py-2 text-white font-bold disabled:cursor-not-allowed hover:bg-blue-700 disabled:opacity-50"
+        class="btn-primary px-6"
         @click="$emit('submit')"
       >
         交卷

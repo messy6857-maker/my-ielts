@@ -10,7 +10,7 @@ defineProps<{
 
 <template>
   <div
-    class="mb-8 border border-gray-200 rounded-2xl bg-white p-8 text-center shadow-sm dark:border-gray-700 dark:bg-gray-800"
+    class="mb-8 card p-8 text-center"
   >
     <template v-if="answeredCount === 0">
       <p class="mb-2 text-4xl text-gray-500 font-black dark:text-gray-400">
@@ -21,7 +21,7 @@ defineProps<{
       <p class="text-sm text-gray-500 dark:text-gray-400">
         预估 Band（按公开换算表估算，仅供参考）
       </p>
-      <p class="mb-2 text-5xl text-blue-600 font-black dark:text-blue-400">
+      <p class="mb-2 mt-1 from-primary-500 to-indigo-600 bg-gradient-to-br bg-clip-text text-6xl text-transparent font-black tabular-nums">
         {{ band.toFixed(1) }}
       </p>
     </template>

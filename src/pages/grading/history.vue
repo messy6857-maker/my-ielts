@@ -105,11 +105,11 @@ function rewrittenParagraphs(text: string): string[] {
 </script>
 
 <template>
-  <div class="mx-auto max-w-4xl px-4 py-8">
+  <div class="page">
     <SectionTabs group="records" />
     <div class="mb-6 flex items-center justify-between">
-      <h2 class="text-2xl text-gray-900 font-bold dark:text-white">
-        📝 批改记录
+      <h2 class="page-title">
+        批改记录
       </h2>
     </div>
     <p class="mb-6 text-sm text-gray-500 dark:text-gray-400">
@@ -118,16 +118,16 @@ function rewrittenParagraphs(text: string): string[] {
 
     <div
       v-if="!currentUser"
-      class="border border-gray-200 rounded-2xl bg-white p-12 text-center text-gray-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400"
+      class="card p-12 text-center text-gray-500 dark:text-gray-400"
     >
-      批改记录需要登录账号，<router-link to="/login" class="text-blue-600 dark:text-blue-400 hover:underline">
+      批改记录需要登录账号，<router-link to="/login" class="link">
         去登录 →
       </router-link>
     </div>
 
     <div
       v-else-if="!records.length"
-      class="border border-gray-200 rounded-2xl bg-white p-12 text-center text-gray-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400"
+      class="card p-12 text-center text-gray-500 dark:text-gray-400"
     >
       还没有批改记录，去写作或口语页做一次 AI 批改吧！
     </div>
@@ -139,12 +139,16 @@ function rewrittenParagraphs(text: string): string[] {
         class="card"
       >
         <button
-          class="w-full flex items-center justify-between px-5 py-4 text-left"
+          class="w-full flex items-center justify-between rounded-xl px-5 py-4 text-left transition hover:bg-gray-50/70 dark:hover:bg-gray-700/30"
           @click="toggle(r.key)"
         >
           <div>
             <div class="text-gray-900 font-medium dark:text-white">
-              {{ r.kind === 'writing' ? '✍️ 写作批改' : '🎙 口语评分' }}
+              <span
+                class="inline-grid mr-2 h-6 w-6 place-items-center rounded-md align-middle text-sm"
+                :class="r.kind === 'writing' ? 'bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-300' : 'bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300'"
+                aria-hidden="true"
+              ><i :class="r.kind === 'writing' ? 'i-ph-pen-nib-duotone' : 'i-ph-microphone-duotone'" /></span>{{ r.kind === 'writing' ? '写作批改' : '口语评分' }}
               <span v-if="r.kind === 'speaking' && partLabel(r.part)"> · {{ partLabel(r.part) }}</span>
               <span v-if="r.kind === 'writing' && r.version === 'v1'" class="ml-1 text-xs text-gray-400 font-normal">（旧版）</span>
             </div>
@@ -161,7 +165,7 @@ function rewrittenParagraphs(text: string): string[] {
                 AI 预估总分
               </div>
             </div>
-            <span class="text-xs text-gray-400">{{ expandedKey === r.key ? '▲' : '▼' }}</span>
+            <i class="i-ph-caret-down text-gray-400 transition" :class="expandedKey === r.key ? 'rotate-180' : ''" aria-hidden="true" />
           </div>
         </button>
 
@@ -171,7 +175,7 @@ function rewrittenParagraphs(text: string): string[] {
               <div
                 v-for="(label, key) in writingLabels"
                 :key="key"
-                class="rounded-lg bg-gray-50 p-3 text-center dark:bg-gray-700/50"
+                class="rounded-lg bg-gray-50 p-3 text-center dark:bg-gray-900/40"
               >
                 <div class="text-2xl font-bold" :class="scoreColor(writingResult(r)!.scores[key])">
                   {{ fmtScore(writingResult(r)!.scores[key]) }}
@@ -218,7 +222,7 @@ function rewrittenParagraphs(text: string): string[] {
                 <div
                   v-for="(c, i) in writingResult(r)!.corrections"
                   :key="i"
-                  class="rounded-lg bg-gray-50 p-3 text-sm dark:bg-gray-700/50"
+                  class="rounded-lg bg-gray-50 p-3 text-sm dark:bg-gray-900/40"
                 >
                   <p class="text-gray-500 line-through dark:text-gray-400">
                     {{ c.original }}
@@ -236,7 +240,7 @@ function rewrittenParagraphs(text: string): string[] {
               <div class="mb-2 text-sm font-bold dark:text-white">
                 📄 改写后全文
               </div>
-              <div class="break-words rounded-lg bg-gray-50 p-4 text-sm leading-7 dark:bg-gray-700/50 dark:text-gray-200">
+              <div class="break-words rounded-lg bg-gray-50 p-4 text-sm leading-7 dark:bg-gray-900/40 dark:text-gray-200">
                 <p
                   v-for="(para, pi) in rewrittenParagraphs(writingResult(r)!.rewritten!)"
                   :key="pi"
@@ -247,7 +251,7 @@ function rewrittenParagraphs(text: string): string[] {
               </div>
             </div>
             <div class="rounded-lg bg-purple-50 p-4 text-sm leading-6 dark:bg-purple-900/20 dark:text-gray-200">
-              <span class="font-bold">📈 提分建议：</span>{{ writingResult(r)!.suggestion }}
+              <span class="font-bold"><i class="i-ph-trend-up-duotone mr-1 inline-block align-[-2px]" aria-hidden="true" />提分建议：</span>{{ writingResult(r)!.suggestion }}
             </div>
           </template>
 
@@ -256,7 +260,7 @@ function rewrittenParagraphs(text: string): string[] {
               <div
                 v-for="(label, key) in speakingLabels"
                 :key="key"
-                class="rounded-lg bg-gray-50 p-3 text-center dark:bg-gray-700/50"
+                class="rounded-lg bg-gray-50 p-3 text-center dark:bg-gray-900/40"
               >
                 <div class="text-2xl font-bold" :class="scoreColor(speakingResult(r)!.scores[key])">
                   {{ fmtScore(speakingResult(r)!.scores[key]) }}

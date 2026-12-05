@@ -41,15 +41,15 @@ async function handleClear() {
 </script>
 
 <template>
-  <div class="mx-auto max-w-4xl px-4 py-8">
+  <div class="page">
     <SectionTabs group="records" />
     <div class="mb-6 flex items-center justify-between">
-      <h2 class="text-2xl text-gray-900 font-bold dark:text-white">
+      <h2 class="page-title">
         模考记录
       </h2>
       <button
         v-if="records.length"
-        class="border border-gray-300 rounded-lg px-3 py-1.5 text-sm text-gray-500 dark:border-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700"
+        class="btn-ghost px-3 py-1.5 text-gray-500 hover:text-red-600 dark:hover:text-red-400"
         @click="handleClear"
       >
         清空记录
@@ -58,9 +58,13 @@ async function handleClear() {
 
     <div
       v-if="!records.length"
-      class="border border-gray-200 rounded-2xl bg-white p-12 text-center text-gray-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400"
+      class="card p-12 text-center text-gray-500 dark:text-gray-400"
     >
-      还没有模考记录，去做一套吧！
+      <span class="tile mx-auto mb-4 h-14 w-14 rounded-2xl tile-blue text-3xl" aria-hidden="true"><i class="i-ph-timer-duotone" /></span>
+      <p>还没有模考记录，去做一套吧！</p>
+      <RouterLink to="/mock/listening-test" class="mt-5 btn-primary">
+        去做模考
+      </RouterLink>
     </div>
 
     <div v-else class="space-y-3">
@@ -71,7 +75,11 @@ async function handleClear() {
       >
         <div>
           <div class="text-gray-900 font-medium dark:text-white">
-            {{ r.label }} · {{ r.kind === 'listening' ? '🎧 听力' : '📖 阅读' }}
+            {{ r.label }}
+            <span
+              class="ml-1.5 rounded-full px-2 py-0.5 align-middle text-xs font-medium"
+              :class="r.kind === 'listening' ? 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'"
+            >{{ r.kind === 'listening' ? '听力' : '阅读' }}</span>
           </div>
           <div class="mt-1 text-sm text-gray-500 dark:text-gray-400">
             {{ formatDate(r.date) }}
@@ -82,7 +90,7 @@ async function handleClear() {
             {{ r.score
             }}<span class="text-sm text-gray-500 font-normal">/{{ r.total }}</span>
           </div>
-          <div class="text-sm text-purple-600 dark:text-purple-400">
+          <div class="text-sm text-primary-600 font-medium dark:text-primary-400">
             {{ isUnanswered(r) ? '未作答' : `预估 Band ${r.band.toFixed(1)}` }}
           </div>
         </div>
