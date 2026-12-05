@@ -91,9 +91,10 @@ describe('背单词 hub', () => {
   it('the home page counts due words of every list and sends you to the hub', async () => {
     seed()
     const w = await mountAt(IndexPage, '/')
-    const tile = w.findAll('a').find((a: any) => a.text().includes('今日到期复习'))!
-    expect(tile.attributes('href')).toBe('/study')
-    expect(tile.text()).toContain('3')
+    // “今天学什么”清单的第一项：复习到期的单词（全部词库合计）
+    const tile = w.find('[data-checklist-item="review"]')
+    expect(tile.attributes('href')).toBe('/study/review')
+    expect(tile.text()).toContain('3 个到期')
     const card = w.findAll('a').find((a: any) => a.attributes('href') === '/study' && a.text().includes('背单词'))
     expect(card).toBeTruthy()
     expect(w.findAll('a').some((a: any) => a.attributes('href') === '/vocabulary/typing')).toBe(false)

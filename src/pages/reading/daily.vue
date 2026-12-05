@@ -11,6 +11,7 @@ import { stopAllAudio } from '../../composables/useSingleAudio'
 import { getDeviceId } from '../../composables/useStudyTimer'
 import { useWordLookupPopup } from '../../composables/useWordLookupPopup'
 import { SYNC_API_BASE } from '../../sync-config'
+import { markDailyReadingDone } from '../../utils/dailyReadingDone'
 import { wordPhonetics } from '../vocabulary/wordPhonetics'
 import indexData from './daily/index.json'
 
@@ -220,6 +221,8 @@ function selectOption(key: string, idx: number) {
   if (key in answers.value)
     return
   answers.value[key] = idx
+  // 首页“今天学什么”清单：做了一题就算读过这一天的文章
+  markDailyReadingDone(selectedDate.value, currentUser.value)
 }
 function optionClass(
   articleKey: string,
