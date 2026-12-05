@@ -618,14 +618,3 @@ async function fetchTranscript() {
     </div>
   </div>
 </template>
-
-<style>
-/* 听力模考页：App 的两层内容容器改为 overflow 可见，让 window 成为滚动容器，
-   图片的 sticky 定位才能可靠生效（sticky 相对最近的滚动祖先） */
-body.listening-sticky-page #app > div.flex {
-  overflow: visible;
-}
-body.listening-sticky-page #app > div.flex > div.overflow-y-auto {
-  overflow-y: visible;
-}
-</style>

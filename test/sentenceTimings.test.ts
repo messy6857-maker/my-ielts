@@ -99,11 +99,30 @@ describe('sentence-timings', () => {
     }
     expect(total).toBe(3622)
     expect(counts).toEqual({
-      ok: 3473,
-      weak: 44,
-      tts: 40,
+      ok: 3454,
+      weak: 62,
+      tts: 41,
       skip: 65,
     })
+  })
+
+  // 对齐出错时 Whisper 会把几句挤进 0.18 秒（播放时只听到一下咔嗒声）。
+  // 正常语速每秒最多六七个词：超过就说明这句的时间不对。
+  it('gives every original-audio sentence enough time for its words', () => {
+    const tooFast: string[] = []
+    for (const [test, mod] of Object.entries(modules)) {
+      for (const part of ['part1', 'part2', 'part3', 'part4']) {
+        const entries = transcriptSentenceEntries(mod[part])
+        timingMap[`${test}-${part}`].forEach(([start, end, status], i) => {
+          if (status !== 'ok' && status !== 'weak')
+            return
+          const words = entries[i].text.match(/[a-z0-9']+/gi)?.length ?? 0
+          if (words >= 4 && words / (end! - start!) > 7)
+            tooFast.push(`${test}-${part} #${i}`)
+        })
+      }
+    }
+    expect(tooFast).toEqual([])
   })
 
   it('marks the cam20-test4-part3 meta sentence as skip, not audio', () => {
