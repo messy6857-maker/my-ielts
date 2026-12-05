@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { onUnmounted } from 'vue'
+import type { SpeakingAnalysis as Analysis } from '~/utils/speechAnalysis'
+import { onUnmounted, ref } from 'vue'
 import { hasAISettings } from '~/composables/useAISettings'
 import { formatRecordingClock, useRecorder } from '~/composables/useRecorder'
+import { summarizeForAI } from '~/utils/speechAnalysis'
 import AIGradeSpeaking from './AIGradeSpeaking.vue'
+import SpeakingAnalysis from './SpeakingAnalysis.vue'
 import SpeakingSelfRubric from './SpeakingSelfRubric.vue'
 
 defineProps<{ question: string }>()
@@ -15,12 +18,16 @@ const {
   error,
   elapsed,
   transcript,
+  segments,
+  audioBlob,
   transcriptionSupported,
   transcriptionStopped,
   start,
   stop,
   clear,
 } = useRecorder()
+
+const analysis = ref<Analysis | null>(null)
 
 async function toggle() {
   if (isRecording.value)
@@ -119,11 +126,21 @@ onUnmounted(() => {
       </p>
     </div>
 
-    <!-- AI 评分 / 本地自评 -->
+    <!-- 本机录音评分（流利度/发音）→ AI 评分 → 本地自评 -->
+    <SpeakingAnalysis
+      v-if="audioUrl && !isRecording && !processing"
+      :blob="audioBlob"
+      :transcript="transcript"
+      :segments="segments"
+      :elapsed="elapsed"
+      @analyzed="analysis = $event"
+    />
     <AIGradeSpeaking
       v-if="audioUrl && !isRecording && !processing && transcript.trim() && hasAISettings()"
       :question="question"
       :transcript="transcript"
+      :measured="analysis ? summarizeForAI(analysis) : ''"
+      :pronunciation="analysis?.pronunciation.band ?? null"
     />
     <SpeakingSelfRubric
       v-if="audioUrl && !isRecording && !processing"

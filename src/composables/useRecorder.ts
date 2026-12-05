@@ -1,3 +1,4 @@
+import type { TranscriptSegment } from '~/utils/speechAnalysis'
 import { getCurrentInstance, onUnmounted, ref, watch } from 'vue'
 import { onBeforeLogout, useAuth } from './useAuth'
 
@@ -13,6 +14,10 @@ export function useRecorder() {
   const error = ref('')
   const elapsed = ref(0)
   const transcript = ref('')
+  // 转写的每段最终结果及识别置信度（本机发音估分用）
+  const segments = ref<TranscriptSegment[]>([])
+  // 录音原始数据（本机分析停顿、语调用）
+  const audioBlob = ref<Blob | null>(null)
   // 转写存活指示：致命失败（不可恢复的识别错误、重启失败、启动失败）
   // 时置 true，录音条据此显示“转写已停止”，避免录完才发现全程无转写。
   const transcriptionStopped = ref(false)
@@ -109,6 +114,7 @@ export function useRecorder() {
       const chunks: Blob[] = []
       const currentStream = acquired
       const previousTranscript = transcript.value
+      const previousSegments = segments.value
       recorder = current
       stream = acquired
       current.ondataavailable = (e) => {
@@ -127,6 +133,7 @@ export function useRecorder() {
           if (audioUrl.value)
             URL.revokeObjectURL(audioUrl.value)
           audioUrl.value = next
+          audioBlob.value = blob
         }
         else {
           // 空数据时不虚构“原录音已保留”：只有此前已有录音
@@ -135,6 +142,7 @@ export function useRecorder() {
             ? '没有收到录音数据，请重试；原录音已保留'
             : '没有收到录音数据，请重试'
           transcript.value = previousTranscript
+          segments.value = previousSegments
         }
         processing.value = false
         if (active === session)
@@ -146,6 +154,7 @@ export function useRecorder() {
       }
       current.start()
       transcript.value = ''
+      segments.value = []
       isRecording.value = true
       elapsed.value = 0
       startedAt = Date.now()
@@ -169,9 +178,26 @@ export function useRecorder() {
               return
             let interim = ''
             for (let i = event.resultIndex; i < event.results.length; i++) {
-              if (event.results[i].isFinal)
-                finalText += `${event.results[i][0].transcript.trim()} `
-              else interim += event.results[i][0].transcript
+              if (event.results[i].isFinal) {
+                const alt = event.results[i][0]
+                const text = String(alt.transcript ?? '').trim()
+                finalText += `${text} `
+                if (text) {
+                  const c = Number(alt.confidence)
+                  segments.value = [
+                    ...segments.value,
+                    {
+                      text,
+                      confidence: Number.isFinite(c) && c > 0
+                        ? c
+                        : null,
+                    },
+                  ]
+                }
+              }
+              else {
+                interim += event.results[i][0].transcript
+              }
             }
             transcript.value = (finalText + interim).trim()
           }
@@ -260,7 +286,9 @@ export function useRecorder() {
     if (audioUrl.value)
       URL.revokeObjectURL(audioUrl.value)
     audioUrl.value = null
+    audioBlob.value = null
     transcript.value = ''
+    segments.value = []
     elapsed.value = 0
     error.value = ''
   }
@@ -274,6 +302,7 @@ export function useRecorder() {
     if (audioUrl.value)
       URL.revokeObjectURL(audioUrl.value)
     audioUrl.value = null
+    audioBlob.value = null
   }
   if (getCurrentInstance())
     onUnmounted(dispose)
@@ -285,6 +314,8 @@ export function useRecorder() {
     error,
     elapsed,
     transcript,
+    segments,
+    audioBlob,
     transcriptionSupported,
     transcriptionStopped,
     start,

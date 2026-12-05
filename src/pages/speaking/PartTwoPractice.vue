@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import type { Part2Card } from './part2'
+import type { SpeakingAnalysis as Analysis } from '~/utils/speechAnalysis'
 import { computed, onUnmounted, ref } from 'vue'
 import { hasAISettings } from '~/composables/useAISettings'
 import { formatRecordingClock, useRecorder } from '~/composables/useRecorder'
+import { summarizeForAI } from '~/utils/speechAnalysis'
 import AIGradeSpeaking from './AIGradeSpeaking.vue'
+import SpeakingAnalysis from './SpeakingAnalysis.vue'
 import SpeakingSelfRubric from './SpeakingSelfRubric.vue'
 
 defineProps<{ card: Part2Card }>()
@@ -19,6 +22,7 @@ const TALK_SECONDS = 120
 let timer: ReturnType<typeof setInterval> | null = null
 let endAt = 0
 const recorder = useRecorder()
+const analysis = ref<Analysis | null>(null)
 
 const phaseLabel = computed(
   () =>
@@ -245,11 +249,21 @@ onUnmounted(() => {
             未识别出语音内容
           </p>
         </div>
+        <SpeakingAnalysis
+          v-if="recorder.audioUrl.value && !recorder.processing.value"
+          :blob="recorder.audioBlob.value"
+          :transcript="recorder.transcript.value"
+          :segments="recorder.segments.value"
+          :elapsed="recorder.elapsed.value"
+          @analyzed="analysis = $event"
+        />
         <AIGradeSpeaking
           v-if="recorder.transcript.value.trim() && !recorder.processing.value && hasAISettings()"
           part="part2"
           :question="card.title"
           :transcript="recorder.transcript.value"
+          :measured="analysis ? summarizeForAI(analysis) : ''"
+          :pronunciation="analysis?.pronunciation.band ?? null"
         />
         <SpeakingSelfRubric
           v-if="!recorder.processing.value && recorder.audioUrl.value"

@@ -182,3 +182,54 @@ it('onend restart 抛错后不进入“健康却永久停摆”：延迟重试�
   recognizer.onend()
   expect(recognizer.startCount).toBe(3)
 })
+it('keeps final transcript segments with confidence and the recorded blob for local scoring', async () => {
+  let recognizer: any
+  vi.stubGlobal(
+    'SpeechRecognition',
+    class {
+      onresult: any
+      constructor() {
+        // eslint-disable-next-line ts/no-this-alias
+        recognizer = this
+      }
+
+      start() {}
+      stop() {}
+    },
+  )
+  vi.mocked(navigator.mediaDevices.getUserMedia).mockResolvedValue({
+    getTracks: () => [
+      {
+        stop: vi.fn(),
+      },
+    ],
+  } as any)
+  const r = make()
+  await r.start()
+  const final = (transcript: string, confidence: number) => Object.assign([
+    { transcript, confidence },
+  ], { isFinal: true })
+  recognizer.onresult({
+    resultIndex: 0,
+    results: [
+      final(' I like it ', 0.91),
+    ],
+  })
+  recognizer.onresult({
+    resultIndex: 1,
+    results: [
+      final('I like it', 0.91),
+      final('very much', 0),
+    ],
+  })
+  expect(r.transcript.value).toBe('I like it very much')
+  expect(r.segments.value).toEqual([
+    { text: 'I like it', confidence: 0.91 },
+    { text: 'very much', confidence: null },
+  ])
+  r.stop()
+  expect(r.audioBlob.value).toBeInstanceOf(Blob)
+  r.clear()
+  expect(r.audioBlob.value).toBeNull()
+  expect(r.segments.value).toEqual([])
+})
