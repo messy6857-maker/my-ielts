@@ -168,15 +168,15 @@ function scoreColor(s: number): string {
           class="w-full flex items-center justify-between px-5 py-4"
           @click="showGuide = !showGuide"
         >
-          <span class="font-bold dark:text-white">📏 雅思小作文四项评分标准
+          <span class="flex flex-wrap items-center gap-x-1.5 text-left font-bold dark:text-white"><i class="i-ph-ruler-duotone text-lg text-primary-500" aria-hidden="true" />雅思小作文四项评分标准
             <span class="text-xs text-gray-400 font-normal">（了解规则才能拿分）</span></span>
-          <span class="text-gray-400">{{ showGuide ? "▲" : "▼" }}</span>
+          <i class="i-ph-caret-down shrink-0 text-gray-400 transition-transform" :class="showGuide ? 'rotate-180' : ''" aria-hidden="true" />
         </button>
         <div v-if="showGuide" class="grid gap-4 px-5 pb-5 md:grid-cols-2">
           <div
             v-for="g in CRITERION_GUIDE"
             :key="g.key"
-            class="rounded-lg bg-gray-50 p-4 dark:bg-gray-700/50"
+            class="rounded-lg bg-gray-50 p-4 dark:bg-gray-900/40"
           >
             <div class="mb-2 text-sm font-bold dark:text-white">
               {{ g.title }}
@@ -194,15 +194,15 @@ function scoreColor(s: number): string {
       </div>
 
       <!-- 选题 -->
-      <h3 class="mb-3 text-lg font-bold dark:text-white">
-        📚 剑桥真题
+      <h3 class="mb-3 flex flex-wrap items-center gap-x-1.5 text-lg font-bold dark:text-white">
+        <i class="i-ph-books-duotone text-primary-500" aria-hidden="true" />剑桥真题
         <span class="text-sm text-gray-400 font-normal">（剑18–剑21，共 16 题）</span>
       </h3>
       <div class="grid mb-8 gap-4 lg:grid-cols-3 md:grid-cols-2">
         <div
           v-for="p in CAM_TASK1"
           :key="p.id"
-          class="flex flex-col card p-5"
+          class="flex flex-col card p-5 transition hover:border-primary-300 hover:shadow-md dark:hover:border-primary-500/50"
         >
           <span
             class="mb-2 w-fit rounded-full bg-blue-100 px-2.5 py-0.5 text-xs text-blue-700 font-bold dark:bg-blue-900/40 dark:text-blue-300"
@@ -211,22 +211,22 @@ function scoreColor(s: number): string {
             {{ p.promptCn }}
           </div>
           <button
-            class="rounded-lg bg-blue-700 px-4 py-2 text-sm text-white font-medium dark:bg-blue-600 hover:bg-blue-800"
+            class="w-full btn-secondary"
             @click="startWrite(p)"
           >
-            开始写作
+            <i class="i-ph-pencil-simple-line" aria-hidden="true" />开始写作
           </button>
         </div>
       </div>
 
-      <h3 class="mb-3 text-lg font-bold dark:text-white">
-        ✏️ 模拟练习
+      <h3 class="mb-3 flex flex-wrap items-center gap-x-1.5 text-lg font-bold dark:text-white">
+        <i class="i-ph-pencil-simple-line-duotone text-primary-500" aria-hidden="true" />模拟练习
       </h3>
       <div class="grid mb-8 gap-4 lg:grid-cols-3 md:grid-cols-2">
         <div
           v-for="p in TASK1_PROMPTS"
           :key="p.id"
-          class="flex flex-col card p-5"
+          class="flex flex-col card p-5 transition hover:border-primary-300 hover:shadow-md dark:hover:border-primary-500/50"
         >
           <span
             class="mb-2 w-fit rounded-full bg-blue-100 px-2.5 py-0.5 text-xs text-blue-700 font-bold dark:bg-blue-900/40 dark:text-blue-300"
@@ -235,10 +235,10 @@ function scoreColor(s: number): string {
             {{ p.titleCn }}
           </div>
           <button
-            class="rounded-lg bg-blue-700 px-4 py-2 text-sm text-white font-medium dark:bg-blue-600 hover:bg-blue-800"
+            class="w-full btn-secondary"
             @click="startWrite(p)"
           >
-            开始写作
+            <i class="i-ph-pencil-simple-line" aria-hidden="true" />开始写作
           </button>
         </div>
       </div>
