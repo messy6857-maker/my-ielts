@@ -23,29 +23,29 @@ import {
 
 const DAY = 86_400_000
 
-describe('sM-2 gradeSchedule', () => {
+describe('gradeSchedule（FSRS-5）', () => {
   const now = 1_700_000_000_000
 
   it('认识：拉长间隔并推迟 dueAt', () => {
     const first = gradeSchedule(undefined, 5, now)
     expect(first.reps).toBe(1)
-    expect(first.interval).toBe(1)
-    expect(first.dueAt).toBe(now + DAY)
+    expect(first.interval).toBe(3)
+    expect(first.dueAt).toBe(now + first.interval * DAY)
 
-    const second = gradeSchedule(first, 5, now)
+    const second = gradeSchedule(first, 5, first.dueAt)
     expect(second.reps).toBe(2)
-    expect(second.interval).toBeGreaterThanOrEqual(1)
-    expect(second.dueAt).toBe(now + second.interval * DAY)
-    expect(second.ease).toBeGreaterThan(first.ease)
+    expect(second.interval).toBeGreaterThan(first.interval)
+    expect(second.dueAt).toBe(first.dueAt + second.interval * DAY)
   })
 
-  it('模糊：明天再见，不增加 reps', () => {
+  it('模糊：间隔比认识短，不增加 reps，难度上升', () => {
     const prev = gradeSchedule(undefined, 5, now)
-    const next = gradeSchedule(prev, 3, now)
-    expect(next.reps).toBe(prev.reps)
-    expect(next.interval).toBe(1)
-    expect(next.dueAt).toBe(now + DAY)
-    expect(next.ease).toBeLessThan(prev.ease)
+    const good = gradeSchedule(prev, 5, prev.dueAt)
+    const hard = gradeSchedule(prev, 3, prev.dueAt)
+    expect(hard.reps).toBe(prev.reps)
+    expect(hard.interval).toBeGreaterThanOrEqual(1)
+    expect(hard.interval).toBeLessThan(good.interval)
+    expect(hard.ease).toBeLessThan(prev.ease)
   })
 
   it('不认识：立刻到期并累计 lapses', () => {

@@ -79,11 +79,13 @@ declare global {
   const deviceTimerKey: typeof import('./src/composables/useStudyTimer').deviceTimerKey
   const dialogQueue: typeof import('./src/composables/useDialog').dialogQueue
   const diffWords: typeof import('./src/composables/useWordDiff').diffWords
+  const difficultyFromEase: typeof import('./src/composables/useSpacedRepetition').difficultyFromEase
   const discardLegacyAISettings: typeof import('./src/composables/useAISettings').discardLegacyAISettings
   const dismissAccountNotice: typeof import('./src/composables/useAuth').dismissAccountNotice
   const dismissDialogsNotOn: typeof import('./src/composables/useDialog').dismissDialogsNotOn
   const downloadMediaFile: typeof import('./src/composables/useAudio').downloadMediaFile
   const eagerComputed: typeof import('@vueuse/core').eagerComputed
+  const easeFromDifficulty: typeof import('./src/composables/useSpacedRepetition').easeFromDifficulty
   const effectScope: typeof import('vue').effectScope
   const extendRef: typeof import('@vueuse/core').extendRef
   const finishGuestMigration: typeof import('./src/composables/useAuth').finishGuestMigration
@@ -93,6 +95,7 @@ declare global {
   const formatEssayDate: typeof import('./src/composables/useWritingTask').formatEssayDate
   const formatEssayDuration: typeof import('./src/composables/useWritingTask').formatEssayDuration
   const formatRecordingClock: typeof import('./src/composables/useRecorder').formatRecordingClock
+  const fsrsStateOf: typeof import('./src/composables/useSpacedRepetition').fsrsStateOf
   const getAISettings: typeof import('./src/composables/useAISettings').getAISettings
   const getAttempts: typeof import('./src/composables/useStats').getAttempts
   const getAuthPendingPush: typeof import('./src/composables/syncClient').getAuthPendingPush
@@ -639,11 +642,13 @@ declare module 'vue' {
     readonly deviceTimerKey: UnwrapRef<typeof import('./src/composables/useStudyTimer')['deviceTimerKey']>
     readonly dialogQueue: UnwrapRef<typeof import('./src/composables/useDialog')['dialogQueue']>
     readonly diffWords: UnwrapRef<typeof import('./src/composables/useWordDiff')['diffWords']>
+    readonly difficultyFromEase: UnwrapRef<typeof import('./src/composables/useSpacedRepetition')['difficultyFromEase']>
     readonly discardLegacyAISettings: UnwrapRef<typeof import('./src/composables/useAISettings')['discardLegacyAISettings']>
     readonly dismissAccountNotice: UnwrapRef<typeof import('./src/composables/useAuth')['dismissAccountNotice']>
     readonly dismissDialogsNotOn: UnwrapRef<typeof import('./src/composables/useDialog')['dismissDialogsNotOn']>
     readonly downloadMediaFile: UnwrapRef<typeof import('./src/composables/useAudio')['downloadMediaFile']>
     readonly eagerComputed: UnwrapRef<typeof import('@vueuse/core')['eagerComputed']>
+    readonly easeFromDifficulty: UnwrapRef<typeof import('./src/composables/useSpacedRepetition')['easeFromDifficulty']>
     readonly effectScope: UnwrapRef<typeof import('vue')['effectScope']>
     readonly extendRef: UnwrapRef<typeof import('@vueuse/core')['extendRef']>
     readonly finishGuestMigration: UnwrapRef<typeof import('./src/composables/useAuth')['finishGuestMigration']>
@@ -653,6 +658,7 @@ declare module 'vue' {
     readonly formatEssayDate: UnwrapRef<typeof import('./src/composables/useWritingTask')['formatEssayDate']>
     readonly formatEssayDuration: UnwrapRef<typeof import('./src/composables/useWritingTask')['formatEssayDuration']>
     readonly formatRecordingClock: UnwrapRef<typeof import('./src/composables/useRecorder')['formatRecordingClock']>
+    readonly fsrsStateOf: UnwrapRef<typeof import('./src/composables/useSpacedRepetition')['fsrsStateOf']>
     readonly getAISettings: UnwrapRef<typeof import('./src/composables/useAISettings')['getAISettings']>
     readonly getAttempts: UnwrapRef<typeof import('./src/composables/useStats')['getAttempts']>
     readonly getAuthPendingPush: UnwrapRef<typeof import('./src/composables/syncClient')['getAuthPendingPush']>
