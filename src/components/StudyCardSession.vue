@@ -10,7 +10,7 @@ import { gradeSchedule } from '../composables/useSpacedRepetition'
 import { decrementAttempt, recordAttempt } from '../composables/useStats'
 import { studyDay } from '../composables/useStudyData'
 import { useStudyDeck } from '../composables/useStudyDeck'
-import { formatClock, formatDuration, useStudyTimer } from '../composables/useStudyTimer'
+import { formatClock, useStudyTimer } from '../composables/useStudyTimer'
 import { loadVocabularyDetails } from '../composables/useVocabularyDetails'
 import { loadWordInfoWithFallback } from '../composables/useWordInfo'
 import { parseExtra } from '../pages/vocabulary/extraParser'
@@ -36,7 +36,6 @@ export interface StudyPlan {
 }
 const props = defineProps<{
   title: string
-  subtitle?: string
   /** 数据是否已就绪；没就绪时不能自评（比如正在换章节） */
   ready: boolean
   /** 数据变了（换词库、换章节、加载完成）就加一，重新组一轮 */
@@ -51,10 +50,10 @@ const props = defineProps<{
   /** 返回键上写的上一级名字，比如“选择”；不传就是返回背单词 */
   backLabel?: string
   /**
-   * 这一轮学到什么程度：recognize 认得意思就行（默认）；spell 看完词条再把词拼一遍；
-   * related 词条里重点看同义词、拓展词。自评和记忆曲线三种都一样。
+   * 这一轮学到什么程度：recognize 认得意思就行（默认）；spell 看完词条再把词拼一遍。
+   * 自评和记忆曲线两种都一样。
    */
-  practice?: 'recognize' | 'spell' | 'related'
+  practice?: 'recognize' | 'spell'
 }>()
 const emit = defineEmits<{
   finished: [{ known: number, total: number }]
@@ -86,7 +85,7 @@ const stores = Object.fromEntries(DECK_IDS.map(d => [
   useStudyDeck(d),
 ])) as Record<DeckId, ReturnType<typeof useStudyDeck>>
 const { addMistake, decrementMistake, patchMistakeHint } = useMistakes()
-const { streak: checkinStreak, weekDots: checkinWeekDots, checkin: doCheckin } = useCheckin()
+const { checkin: doCheckin } = useCheckin()
 const { goBack } = useGoBack('/study')
 const timer = useStudyTimer()
 ensureWordPhonetics()
@@ -109,10 +108,10 @@ const current = computed(() => studying.value
   ? null
   : (queue.value[0] ?? null))
 const remaining = computed(() => queue.value.length)
-// 进度条：已评 / (已评 + 剩余)，按认识/模糊/不认识分段
+const doneCount = computed(() => stats.value.known + stats.value.vague + stats.value.unknown)
+// 进度条：已评 / (已评 + 剩余)
 function progressPct(n: number) {
-  const done = stats.value.known + stats.value.vague + stats.value.unknown
-  const total = done + remaining.value
+  const total = doneCount.value + remaining.value
   return total > 0
     ? `${(n / total) * 100}%`
     : '0%'
@@ -366,7 +365,7 @@ const studyKeyHints = computed<Array<[string, string]>>(() => [
   ['空格', studyPrimary.value.label],
   ...(canUndo.value
     ? [
-        ['Z', '返回上一个'] as [string, string],
+        ['Z', '撤销'] as [string, string],
       ]
     : []),
   ...(needsSpell.value && spellStep.value === 'wrong'
@@ -504,58 +503,24 @@ defineExpose({ restart })
         <i class="i-ph-arrow-left" aria-hidden="true" />返回{{ backLabel || '背单词' }}
       </button>
       <div class="mb-3 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 class="page-title">
-            {{ title }}
-          </h1>
-          <p v-if="subtitle" class="page-desc">
-            {{ subtitle }}
-          </p>
-        </div>
+        <h1 class="page-title">
+          {{ title }}
+        </h1>
         <slot name="controls" />
-      </div>
-      <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <p class="text-xs text-gray-400 dark:text-gray-500">
-          本轮：复习 {{ reviewCount }}（到期 {{ dueCount }}） · 新词 {{ newCount }}
-          <slot name="plan" />
-        </p>
-        <div class="flex items-center gap-2">
-          <span class="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2 py-0.5 text-xs text-primary-700 font-semibold tabular-nums dark:bg-primary-500/15 dark:text-primary-300" title="本次学习计时">
-            <i class="i-ph-timer" aria-hidden="true" />{{ formatClock(timer.elapsed.value) }}
-          </span>
-          <span class="text-xs text-gray-400" :title="`今日累计学习时长（目标 ${formatDuration(timer.dailyGoal)}）`">
-            今日 {{ formatDuration(timer.dailySeconds.value) }}
-          </span>
-          <span class="inline-flex items-center gap-0.5 text-xs text-orange-500 font-semibold"><i class="i-ph-fire-duotone" aria-hidden="true" />连续打卡 {{ checkinStreak }} 天</span>
-          <div class="flex gap-1">
-            <span
-              v-for="(d, i) in checkinWeekDots"
-              :key="i"
-              :title="d.label"
-              class="inline-block h-2.5 w-2.5 rounded-full"
-              :class="d.checked ? 'bg-emerald-500' : 'bg-gray-200 dark:bg-gray-700'"
-            />
-          </div>
-        </div>
       </div>
 
       <p v-if="!ready" class="mb-3 text-sm text-gray-500" role="status">
         词表加载中…
       </p>
 
-      <div v-if="!finished" class="mb-5 card px-4 py-3" data-progress>
-        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs">
-          <span class="text-gray-500 dark:text-gray-400">本轮剩余 <b class="ml-0.5 text-sm text-gray-900 tabular-nums dark:text-white">{{ remaining }}</b></span>
-          <div class="flex items-center gap-4 tabular-nums">
-            <span class="text-gray-500 dark:text-gray-400"><span class="mr-1 inline-block h-2 w-2 rounded-full bg-emerald-500" />认识 <b class="text-emerald-600 dark:text-emerald-400">{{ stats.known }}</b></span>
-            <span class="text-gray-500 dark:text-gray-400"><span class="mr-1 inline-block h-2 w-2 rounded-full bg-amber-400" />模糊 <b class="text-amber-600 dark:text-amber-400">{{ stats.vague }}</b></span>
-            <span class="text-gray-500 dark:text-gray-400"><span class="mr-1 inline-block h-2 w-2 rounded-full bg-rose-500" />不认识 <b class="text-rose-600 dark:text-rose-400">{{ stats.unknown }}</b></span>
-          </div>
+      <!-- 进度：一行“已评 / 总数 + 计时”，下面一条进度条 -->
+      <div v-if="!finished" class="mb-4" data-progress>
+        <div class="mb-1.5 flex items-center justify-between text-xs text-gray-500 tabular-nums dark:text-gray-400">
+          <span :title="`本轮：复习 ${reviewCount}（到期 ${dueCount}） · 新词 ${newCount}`">{{ doneCount }} / {{ doneCount + remaining }}</span>
+          <span class="inline-flex items-center gap-1" title="本次学习计时"><i class="i-ph-timer" aria-hidden="true" />{{ formatClock(timer.elapsed.value) }}</span>
         </div>
-        <div class="mt-2.5 h-1.5 flex overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700" aria-hidden="true">
-          <div class="bg-emerald-500 transition-all duration-300" :style="{ width: progressPct(stats.known) }" />
-          <div class="bg-amber-400 transition-all duration-300" :style="{ width: progressPct(stats.vague) }" />
-          <div class="bg-rose-500 transition-all duration-300" :style="{ width: progressPct(stats.unknown) }" />
+        <div class="h-1.5 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" aria-hidden="true">
+          <div class="h-full rounded-full bg-primary-600 transition-all duration-300" :style="{ width: progressPct(doneCount) }" />
         </div>
       </div>
 
@@ -605,13 +570,6 @@ defineExpose({ restart })
             <p v-if="showDeck" class="text-xs text-gray-400" data-deck-label>
               来自 {{ deckLabel(current) }}
             </p>
-            <VocabCardHints
-              v-if="current.deck === 'vocabulary'"
-              :key="`pre-${current.key}`"
-              :card="current"
-              phase="pre"
-              :word-info="wordInfo"
-            />
             <p class="mb-6 mt-4 text-sm text-gray-400">
               看到这个词，第一感觉是？
             </p>
@@ -684,15 +642,13 @@ defineExpose({ restart })
               v-else-if="studying.deck === 'vocabulary'"
               :key="`post-${studying.key}`"
               :card="studying"
-              phase="post"
               :word-info="wordInfo"
               :lapses="studyLapses"
-              :related="practice === 'related'"
             />
             <template v-else>
               <div v-if="studying.synonyms.length > 0" class="mb-6 border border-teal-200 rounded-xl bg-teal-50 p-4 dark:border-teal-800 dark:bg-teal-900/20" data-synonyms>
                 <div class="mb-2 text-sm text-teal-700 font-bold dark:text-teal-300">
-                  🔗 同义替换<span v-if="practice === 'related'" class="ml-1 font-normal">（这一轮重点记）</span>
+                  🔗 同义替换
                 </div>
                 <p class="text-sm text-gray-700 leading-relaxed dark:text-gray-300">
                   {{ studying.synonyms.join(' · ') }}
@@ -728,13 +684,6 @@ defineExpose({ restart })
               </p>
             </div>
             <div v-if="!wordHidden" class="flex gap-3">
-              <button
-                v-if="gradeHistory.length > 0 && (!needsSpell || spellStep === 'read')"
-                class="flex-1 border border-gray-300 rounded-xl py-3 text-sm text-gray-600 font-bold dark:border-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-                @click="goBackOne"
-              >
-                ↩ 返回上一个，重新测试
-              </button>
               <button v-if="needsSpell && spellStep === 'read'" class="flex-1 rounded-xl bg-blue-600 py-3 text-sm text-white font-bold hover:bg-blue-700" @click="startSpell">
                 拼一遍
               </button>
@@ -746,6 +695,11 @@ defineExpose({ restart })
                   下一个
                 </button>
               </template>
+            </div>
+            <div v-if="canUndo" class="mt-3 text-center">
+              <button class="inline-flex items-center gap-1 text-sm text-gray-400 underline underline-offset-2 hover:text-gray-600 dark:hover:text-gray-300" data-undo @click="goBackOne">
+                <i class="i-ph-arrow-counter-clockwise" aria-hidden="true" />撤销上一个
+              </button>
             </div>
             <KeyHint v-if="!wordHidden" :items="studyKeyHints" />
           </div>

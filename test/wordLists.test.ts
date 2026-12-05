@@ -274,7 +274,7 @@ describe('我的词表', () => {
     expect(w.find('[data-deck-choice="custom"]').attributes('aria-pressed')).toBe('true')
     expect((w.find('select[aria-label="词表"]').element as HTMLSelectElement).value).toBe('b')
     expect(w.find('[data-preview]').text()).toContain('新词 2 个')
-    expect(w.findAll('[data-practice]').map((b: any) => b.attributes('data-practice'))).toEqual(['recognize', 'spell', 'related'])
+    expect(w.find('[data-spell-toggle]').exists()).toBe(true)
     await w.find('[data-start]').trigger('click')
     await flushPromises()
     expect(w.text()).toContain('学新词 · 我的词表')

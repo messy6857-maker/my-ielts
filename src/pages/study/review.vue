@@ -179,7 +179,6 @@ onMounted(load)
   <StudyCardSession
     v-if="started"
     title="复习到期的词"
-    subtitle="各词库到期的词放在一起，按到期时间从早到晚"
     :ready="true"
     :version="0"
     :build="build"
