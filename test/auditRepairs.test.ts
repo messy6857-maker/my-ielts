@@ -248,9 +248,15 @@ it('delayed review cannot delete another identity mistake', async () => {
     m.mistakes.value.find(x => x.key === 'typing:example'),
   ).toBeDefined()
   auth.currentUser.value = 'alice'
+  // 错词本按记忆曲线复习：答对一次不移出，而是排到 1 天后再考（只记在 alice 名下）
   expect(
-    m.mistakes.value.find(x => x.key === 'typing:example'),
+    m.mistakes.value.find(x => x.key === 'typing:example')?.review?.streak,
+  ).toBe(1)
+  auth.currentUser.value = null
+  expect(
+    m.mistakes.value.find(x => x.key === 'typing:example')?.review,
   ).toBeUndefined()
+  auth.currentUser.value = 'alice'
 })
 it('mistake review accepts alternate spelling', async () => {
   useMistakes().addMistake('vocabulary', {

@@ -1,5 +1,7 @@
+import type { MistakeReview } from '../utils/mistakeReview'
 import { computed, watch } from 'vue'
 import { dateTime } from '../utils/legacyMerge'
+import { effectiveReview, isMistakeDue, nextMistakeReview } from '../utils/mistakeReview'
 import {
   accountKey,
   batchStorage,
@@ -53,6 +55,8 @@ export interface MistakeItem {
   legacySource?: boolean
   legacyActivity?: 'vocabulary' | 'flashcard'
   failureDays?: number
+  /** 按记忆曲线复习的进度（见 utils/mistakeReview.ts）；没有 = 还没复习过，现在就该复习 */
+  review?: MistakeReview
 }
 export interface ModuleProgress {
   done: number
@@ -106,6 +110,8 @@ interface MistakePart extends MistakeItem {
   recordedAttempts?: Array<MistakeAttempt | string>
   epoch: string
   days: Record<string, number>
+  /** 本设备最近一次复习的进度；count 为 0 的分片只用来记复习进度 */
+  review?: MistakeReview
 }
 
 /** M5：去重历史按时间淘汰（90 天，与 days 窗口对齐）；旧版纯字符串按读取时间计。 */
@@ -187,6 +193,21 @@ export const useMistakes = createGlobalState(() => {
     },
     { flush: 'sync' },
   )
+  // 每个错题最近一次复习（跨设备取最新）；只认当前重置纪元里的分片
+  const reviews = computed(() => {
+    const out = new Map<string, MistakeReview>()
+    for (const part of Object.values(parts.state.value)) {
+      if (!part?.review)
+        continue
+      const key = canonicalMistakeKey(part.key, part.legacyActivity)
+      if (part.epoch !== (resets.state.value[key]?.epoch ?? resets.state.value[part.key]?.epoch ?? ''))
+        continue
+      const prev = out.get(key)
+      if (!prev || part.review.at > prev.at)
+        out.set(key, part.review)
+    }
+    return out
+  })
   const mistakes = computed<MistakeItem[]>(() => {
     const result = new Map<
       string,
@@ -236,8 +257,9 @@ export const useMistakes = createGlobalState(() => {
     return [
       ...result.values(),
     ]
-      .map(({ dates, ...item }) => ({
+      .map(({ dates, review: _ownReview, ...item }) => ({
         ...item,
+        review: effectiveReview(reviews.value.get(item.key), item.lastAt),
         detail:
           item.legacySource && !item.detail.includes('旧版')
             ? item.legacyActivity
@@ -444,6 +466,37 @@ export const useMistakes = createGlobalState(() => {
       parts.set(id, { ...old, hint })
     }
   }
+  /** 复习里答了一题：答对按 1/3/7 天往后排，连对够次数才移出；答错从头来。返回是否已移出 */
+  function recordMistakeReview(key: string, correct: boolean, now = Date.now()): boolean {
+    const item = mistakes.value.find(m => m.key === key)
+    if (!item)
+      return false
+    const next = nextMistakeReview(item.review, correct, now)
+    if (next === 'remove') {
+      removeMistake(key)
+      return true
+    }
+    const epoch = resets.state.value[key]?.epoch ?? ''
+    const id = `${key}|${writerId()}`
+    const old = readRecord<MistakePart>('mistake_parts_v2', id, currentUser.value)
+    parts.set(id, old && old.epoch === epoch
+      ? { ...old, review: next }
+      : {
+          key,
+          module: item.module,
+          title: item.title,
+          detail: '',
+          hint: item.hint,
+          count: 0,
+          firstAt: item.firstAt,
+          lastAt: 0,
+          epoch,
+          days: {},
+          review: next,
+        })
+    return false
+  }
+  const dueCount = computed(() => mistakes.value.filter(m => isMistakeDue(m)).length)
   function removeMistake(key: string) {
     resets.set(key, {
       epoch: crypto.randomUUID(),
@@ -484,8 +537,10 @@ export const useMistakes = createGlobalState(() => {
     decrementMistake,
     mistakeOutstanding,
     removeMistake,
+    recordMistakeReview,
     clearMistakes,
     totalCount,
+    dueCount,
     countByModule,
     grouped,
     reload: parts.reload,

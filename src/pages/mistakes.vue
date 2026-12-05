@@ -4,6 +4,7 @@ import { resolveMediaUrl } from '~/composables/useAudio'
 import { confirmDialog } from '../composables/useDialog'
 import { MISTAKE_MODULE_LABEL } from '../composables/useStudyData'
 import { diffDictation } from '../utils/dictationDiff'
+import { isMistakeDue, MISTAKE_REVIEW_PASSES, reviewLabel } from '../utils/mistakeReview'
 import {
   decodeMockMistakeMeta,
   mockReviewMatches,
@@ -25,6 +26,7 @@ const {
   grouped,
   totalCount,
   removeMistake,
+  recordMistakeReview,
   clearMistakes,
   assignLegacyActivity,
 } = useMistakes()
@@ -37,10 +39,11 @@ const reviewAudioEl = ref<HTMLAudioElement | null>(null)
 // A-4: 复习范围快照。开始复习时固定本轮范围；筛选项清完即停止，
 // 绝不回落到全部错题。快照为 ref，剩余计数随其变化而更新。
 const reviewSnapshot = ref<MistakeItem[]>([])
-const reviewRemaining = computed(() => {
-  const liveKeys = new Set(allMistakes().map(m => m.key))
-  return reviewSnapshot.value.filter(m => liveKeys.has(m.key)).length
-})
+// 本轮复习里已经答对的（按记忆曲线排到以后再考，本轮不再出现）
+const reviewPassed = ref(new Set<string>())
+// 答对后的说明：移出了，还是几天后再考
+const reviewPassNote = ref('')
+const reviewRemaining = computed(() => reviewPool().length)
 
 const filterModule = ref<'all' | MistakeModule>('all')
 const filterTestId = ref('all')
@@ -161,12 +164,15 @@ watch(filterTestId, () => {
   filterPart.value = 'all'
 })
 
-function startReview(onlyFiltered = true) {
-  const pool = onlyFiltered
+// 默认只复习到期的（没复习过的、或按记忆曲线到了该再考的日子）；onlyDue=false 时全部重练
+const dueFilteredCount = computed(() => filteredItems.value.filter(m => isMistakeDue(m)).length)
+function startReview(onlyFiltered = true, onlyDue = true) {
+  const pool = (onlyFiltered
     ? filteredItems.value
-    : allMistakes()
+    : allMistakes()).filter(m => !onlyDue || isMistakeDue(m))
   if (pool.length === 0)
     return
+  reviewPassed.value = new Set()
   reviewSnapshot.value = [...pool]
   isReviewing.value = true
   nextCard()
@@ -180,8 +186,10 @@ function stopReview() {
 }
 
 function reviewPool(): MistakeItem[] {
-  const liveKeys = new Set(allMistakes().map(m => m.key))
-  return reviewSnapshot.value.filter(m => liveKeys.has(m.key))
+  const live = new Map(allMistakes().map(m => [m.key, m]))
+  return reviewSnapshot.value
+    .filter(m => live.has(m.key) && !reviewPassed.value.has(m.key))
+    .map(m => live.get(m.key)!)
 }
 
 function nextCard() {
@@ -223,7 +231,12 @@ function submitAnswer() {
   if (answerMatches(reviewItem.value, reviewInput.value)) {
     reviewState.value = 'correct'
     const key = reviewItem.value.key
-    removeMistake(key)
+    const removed = recordMistakeReview(key, true)
+    const streak = allMistakes().find(m => m.key === key)?.review?.streak ?? 0
+    reviewPassNote.value = removed
+      ? `连对 ${MISTAKE_REVIEW_PASSES} 次，已从错词本移出 ✓`
+      : `答对了 ✓ ${reviewLabel({ review: allMistakes().find(m => m.key === key)?.review })}，再连对 ${MISTAKE_REVIEW_PASSES - streak} 次移出`
+    reviewPassed.value = new Set(reviewPassed.value).add(key)
     const owner = currentUser.value
     reviewTimer = setTimeout(() => {
       if (currentUser.value === owner)
@@ -232,6 +245,7 @@ function submitAnswer() {
   }
   else {
     reviewState.value = 'wrong'
+    recordMistakeReview(reviewItem.value.key, false)
   }
 }
 
@@ -312,17 +326,26 @@ function detailLines(detail: string) {
           </h3>
           <span class="text-sm text-gray-500 font-normal dark:text-gray-400">
             词汇、模考、听写等记错项会自动收录（共 {{ totalCount }} 个；当前筛选
-            {{ filteredItems.length }} 个）
+            {{ filteredItems.length }} 个）。复习答对后隔 1、3、7 天再考，连对 {{ MISTAKE_REVIEW_PASSES }} 次自动移出。
           </span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button
-            v-if="filteredItems.length > 0 && !isReviewing"
+            v-if="dueFilteredCount > 0 && !isReviewing"
             type="button"
             class="btn-primary"
+            title="没复习过的，和按记忆曲线到了该再考的"
             @click="startReview(true)"
           >
-            只做错题重练（{{ filteredItems.length }}）
+            <i class="i-ph-clock-countdown-duotone" aria-hidden="true" />复习今天到期的（{{ dueFilteredCount }}）
+          </button>
+          <button
+            v-if="filteredItems.length > 0 && !isReviewing"
+            type="button"
+            :class="dueFilteredCount > 0 ? 'btn-secondary' : 'btn-primary'"
+            @click="startReview(true, false)"
+          >
+            全部重练（{{ filteredItems.length }}）
           </button>
           <button
             v-if="legacyListeningKeys.length > 0"
@@ -450,7 +473,7 @@ function detailLines(detail: string) {
             v-if="reviewState === 'correct'"
             class="fx-pop mb-4 rounded-lg bg-green-50 p-3 text-green-700 font-bold dark:bg-green-900/30 dark:text-green-300"
           >
-            答对了，已从错词本移除 ✓
+            {{ reviewPassNote }}
           </div>
           <div v-if="reviewState === 'answering'" class="flex flex-col gap-2 sm:flex-row">
             <input
@@ -581,6 +604,12 @@ function detailLines(detail: string) {
                   </td>
                   <td class="whitespace-nowrap px-4 py-4 sm:px-6">
                     {{ formatDate(item.lastAt) }}
+                    <span
+                      v-if="reviewLabel(item)"
+                      class="block text-xs"
+                      :class="isMistakeDue(item) ? 'text-amber-600 dark:text-amber-400' : 'text-gray-400'"
+                      data-review-label
+                    >{{ reviewLabel(item) }}</span>
                   </td>
                   <td class="px-4 py-4 sm:px-6">
                     <button
