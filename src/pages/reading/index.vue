@@ -98,7 +98,7 @@ function play(word) {
                 <input
                   v-model="keywords[cat.title]"
                   type="search"
-                  class="block w-full border border-gray-300 rounded-lg bg-gray-50 p-2.5 pl-10 text-sm text-gray-900 dark:border-gray-600 focus:border-blue-500 dark:bg-gray-700 dark:text-white focus:ring-blue-500 dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400"
+                  class="block w-full field pl-10"
                   placeholder="搜索"
                 >
               </div>
@@ -111,7 +111,7 @@ function play(word) {
               class="min-w-[640px] w-full text-left text-sm text-gray-500 dark:text-gray-400"
             >
               <thead
-                class="bg-gray-50 text-xs text-gray-700 uppercase dark:bg-gray-700 dark:text-gray-400"
+                class="bg-gray-50 text-xs text-gray-700 uppercase dark:bg-gray-900/50 dark:text-gray-400"
               >
                 <tr>
                   <th class="w-0 px-6 py-3">

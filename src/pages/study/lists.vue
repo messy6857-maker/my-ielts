@@ -246,13 +246,13 @@ onMounted(loadLists)
     <div class="text-gray-900 dark:text-white">
       <!-- 词表列表 -->
       <template v-if="!selected">
-        <div class="mb-4 flex items-center gap-3">
+        <div class="mb-5 flex flex-col items-start gap-3">
           <StudyBack to="/study" label="背单词" />
           <div>
             <h3 class="page-title">
               我的词表
             </h3>
-            <p class="text-sm text-gray-600 dark:text-gray-300">
+            <p class="page-desc">
               自己建词表，在学新词、复习、练拼写和单词地牢里当一个词库用。
             </p>
           </div>
@@ -263,7 +263,7 @@ onMounted(loadLists)
             aria-label="词表名字"
             maxlength="40"
             placeholder="新词表的名字，比如“剑 18 生词”"
-            class="block min-w-0 flex-1 border border-gray-300 rounded-lg bg-white p-2.5 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+            class="block min-w-0 flex-1 field"
           >
           <button type="submit" data-create class="shrink-0 rounded-lg bg-blue-600 px-4 py-2 text-sm text-white font-bold disabled:opacity-50" :disabled="!newName.trim()">
             新建词表
@@ -340,7 +340,7 @@ onMounted(loadLists)
               :data-add="m[0]"
               :aria-pressed="addMode === m[0]"
               class="border rounded-lg px-3 py-2 text-sm font-medium"
-              :class="addMode === m[0] ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200'"
+              :class="addMode === m[0] ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800/60 dark:text-gray-200 dark:hover:border-gray-600'"
               @click="addMode = m[0]"
             >
               {{ m[1] }}
@@ -352,7 +352,7 @@ onMounted(loadLists)
               aria-label="粘贴单词"
               rows="6"
               placeholder="一行一个词，后面可以跟中文释义：&#10;abandon 放弃&#10;take off 起飞&#10;sustainable&#10;没写释义的会先在网站词库里找，找不到的留空。"
-              class="block w-full border border-gray-300 rounded-lg bg-white p-2.5 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+              class="block w-full field"
             />
             <button data-import class="mt-2 rounded-lg bg-blue-600 px-4 py-2 text-sm text-white font-bold disabled:opacity-50" :disabled="!pasteText.trim() || importing" @click="importText(pasteText)">
               {{ importing ? '导入中…' : '导入' }}
@@ -369,7 +369,7 @@ onMounted(loadLists)
               v-model="query"
               aria-label="搜索网站词库"
               placeholder="输入单词或中文释义，点一下加入词表"
-              class="block w-full border border-gray-300 rounded-lg bg-white p-2.5 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+              class="block w-full field"
             >
             <p v-if="siteError" class="mt-2 text-sm text-amber-700" role="alert">
               网站词库加载失败。<button class="underline" @click="ensureSite().catch(() => {})">

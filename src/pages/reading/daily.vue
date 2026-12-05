@@ -448,7 +448,7 @@ function paragraphs(passage: string): string[] {
   <p v-if="dailyLoading" class="m-4" role="status">
     正在加载文章…
   </p>
-  <div class="page-narrow">
+  <div class="page-narrow pb-20 sm:pb-0">
     <div class="mb-6">
       <h2 class="page-title">
         每日阅读
@@ -875,7 +875,7 @@ function paragraphs(passage: string): string[] {
 
     <!-- 右下角：书签贴着阅读索引（自适应，有几个 pill 就顶上去） -->
     <nav
-      class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2"
+      class="fixed inset-x-0 bottom-0 z-40 flex flex-row items-end justify-end gap-2 border-t border-gray-200 bg-white/90 px-3 py-2 backdrop-blur sm:inset-x-auto sm:bottom-6 sm:right-6 sm:flex-col sm:border-0 dark:border-gray-700 dark:bg-gray-900/90 sm:bg-transparent sm:p-0 sm:backdrop-blur-none sm:dark:bg-transparent"
       aria-label="书签与阅读目录"
     >
       <PageBookmark

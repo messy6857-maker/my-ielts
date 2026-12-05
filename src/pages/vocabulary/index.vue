@@ -608,61 +608,64 @@ function copyAllError() {
         </div>
       </div>
       <!-- Table -->
-      <div class="mt-6 flex flex-col">
+      <p class="mt-4 flex items-center gap-1 text-xs text-gray-400 sm:hidden">
+        <i class="i-ph-hand-swipe-left inline-block" aria-hidden="true" />表格可左右滑动，查看例句和拓展
+      </p>
+      <div class="mt-2 flex flex-col sm:mt-6">
         <div class="overflow-x-auto rounded-lg">
           <div class="inline-block min-w-full align-middle">
-            <div class="shadow sm:rounded-lg">
+            <div class="ring-1 ring-gray-200 sm:rounded-lg dark:ring-gray-700">
               <table
-                class="min-w-[620px] w-full divide-y divide-gray-200 dark:divide-gray-600"
+                class="min-w-[620px] w-full divide-y divide-gray-200 dark:divide-gray-700"
               >
-                <thead class="bg-gray-50 dark:bg-gray-700">
+                <thead class="bg-gray-50 dark:bg-gray-900/50">
                   <tr>
                     <th
-                      class="p-4 text-left text-xs text-gray-500 font-medium tracking-wider dark:text-white"
+                      class="px-2 py-3 text-left text-xs text-gray-500 font-medium tracking-wider sm:p-4 dark:text-gray-400"
                     >
                       #
                     </th>
                     <th
-                      class="p-4 text-xs text-gray-500 font-medium tracking-wider dark:text-white"
+                      class="px-2 py-3 text-xs text-gray-500 font-medium tracking-wider sm:p-4 dark:text-gray-400"
                     >
                       <br>
                     </th>
                     <th
-                      class="p-4 text-left text-xs text-gray-500 font-medium tracking-wider dark:text-white"
+                      class="px-2 py-3 text-left text-xs text-gray-500 font-medium tracking-wider sm:p-4 dark:text-gray-400"
                     >
                       词
                     </th>
                     <th
-                      class="w-0 text-left text-xs text-gray-500 font-medium dark:text-white"
+                      class="w-0 text-left text-xs text-gray-500 font-medium dark:text-gray-400"
                     >
                       词性
                     </th>
                     <th
-                      class="p-4 text-left text-xs text-gray-500 font-medium tracking-wider dark:text-white"
+                      class="px-2 py-3 text-left text-xs text-gray-500 font-medium tracking-wider sm:p-4 dark:text-gray-400"
                     >
                       词义
                     </th>
                     <th
-                      class="p-4 text-left text-xs text-gray-500 font-medium tracking-wider dark:text-white"
+                      class="px-2 py-3 text-left text-xs text-gray-500 font-medium tracking-wider sm:p-4 dark:text-gray-400"
                     >
                       例句
                     </th>
                     <th
-                      class="p-4 text-left text-xs text-gray-500 font-medium tracking-wider dark:text-white"
+                      class="px-2 py-3 text-left text-xs text-gray-500 font-medium tracking-wider sm:p-4 dark:text-gray-400"
                     >
                       拓展
                     </th>
                   </tr>
                 </thead>
                 <tbody class="bg-white dark:bg-gray-800">
-                  <tr class="bg-hex-f3f3f3">
+                  <tr class="bg-primary-50/60 dark:bg-primary-500/10">
                     <td
                       colspan="7"
-                      class="px-4 py-6 text-sm text-gray-900 font-normal dark:bg-gray-500 dark:text-white"
+                      class="px-3 py-4 text-sm text-gray-900 font-normal sm:px-4 sm:py-5 dark:text-white"
                     >
-                      <div class="flex flex-row">
-                        <div class="flex flex-1 items-center">
-                          <span class="text-lg">{{ category }}</span>
+                      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+                        <div class="flex flex-1 flex-wrap items-center">
+                          <span class="text-lg font-semibold">{{ category }}</span>
                           （ {{ refVocabulary[category].groupCount }} 组
                           {{ refVocabulary[category].wordCount }} 个词 ）
                         </div>
@@ -702,12 +705,12 @@ function copyAllError() {
                       :id="`tr_${item.id}`"
                       :key="item.id"
                       :class="{
-                        'bg-gray-50 dark:bg-gray-700': item.id % 2 === 0,
+                        'bg-gray-50 dark:bg-gray-900/30': item.id % 2 === 0,
                         [`group-color-${i % 15}`]: true,
                       }"
                       class="text-sm text-gray-900 dark:text-white"
                     >
-                      <td class="p-4">
+                      <td class="px-2 py-3 text-gray-400 sm:p-4">
                         {{ item.id }}
                       </td>
                       <td>
@@ -781,7 +784,7 @@ function copyAllError() {
                           该词有多个旧答案未选，请到拼写练习选择保留哪一个。
                         </div>
                       </td>
-                      <td class="group relative whitespace-nowrap p-4">
+                      <td class="group relative whitespace-nowrap px-2 py-3 font-medium sm:p-4">
                         <div
                           v-if="
                             !isTrainingModel
@@ -813,13 +816,13 @@ function copyAllError() {
                       <td style="font-style: italic; font-family: times">
                         {{ item.pos }}
                       </td>
-                      <td class="whitespace-nowrap p-4">
+                      <td class="min-w-[7.5rem] px-2 py-3 sm:whitespace-nowrap sm:p-4">
                         {{ isShowMeaning ? item.meaning : "" }}
                       </td>
-                      <td class="p-4">
+                      <td class="min-w-[14rem] px-2 py-3 text-gray-600 sm:p-4 dark:text-gray-300">
                         {{ isTrainingModel ? "" : item.example }}
                       </td>
-                      <td class="p-4">
+                      <td class="px-2 py-3 text-gray-600 sm:p-4 dark:text-gray-300">
                         {{ isTrainingModel ? "" : item.extra }}
                       </td>
                     </tr>

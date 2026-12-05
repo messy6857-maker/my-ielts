@@ -29,7 +29,7 @@ function choose(id: TabId) {
 <template>
   <div class="page-narrow">
     <div>
-      <div class="mb-4 flex items-center gap-3">
+      <div class="mb-5 flex flex-col items-start gap-3">
         <StudyBack to="/ielts" label="雅思考试" />
         <h3 class="page-title">
           做题方法
@@ -43,7 +43,7 @@ function choose(id: TabId) {
           :data-part="t.id"
           :aria-selected="tab === t.id"
           class="border rounded-lg px-4 py-2 text-sm font-medium"
-          :class="tab === t.id ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200'"
+          :class="tab === t.id ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800/60 dark:text-gray-200 dark:hover:border-gray-600'"
           @click="choose(t.id)"
         >
           {{ t.label }}

@@ -3,6 +3,8 @@ html {
   background-color: #f9fafb;
 }
 html.dark {
+  /* 原生控件（勾选框、下拉框、音频播放器、滚动条）跟着深色走 */
+  color-scheme: dark;
   background-color: #111827;
   /* 深色模式下没写颜色的 border（如表格 border-1）默认用 gray-700，避免亮白描边 */
   --un-default-border-color: #374151;
@@ -137,4 +139,10 @@ body.listening-sticky-page #app > div.flex {
 }
 body.listening-sticky-page #app > div.flex > div.overflow-y-auto {
   overflow-y: visible;
+}
+
+/* 原生勾选框 / 单选框统一用主色 */
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: #2563eb;
 }

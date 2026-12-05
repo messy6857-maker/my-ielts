@@ -358,15 +358,15 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="px-4 pt-6 2xl:px-0">
-    <div class="mx-auto max-w-3xl text-gray-900 dark:text-white">
-      <div class="mb-4 flex flex-wrap items-center gap-3">
+  <div class="page-narrow">
+    <div class="text-gray-900 dark:text-white">
+      <div class="mb-5 flex flex-col items-start gap-3">
         <StudyBack to="/reading/daily" label="每日阅读" />
         <div>
-          <h3 class="text-xl font-bold">
+          <h3 class="page-title">
             文章跟打 / 默写
           </h3>
-          <p class="text-sm text-gray-600 dark:text-gray-300">
+          <p class="page-desc">
             一句一句打，打完自动进下一句。进度记在这台设备上。
           </p>
         </div>

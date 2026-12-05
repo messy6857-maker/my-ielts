@@ -191,13 +191,13 @@ onMounted(load)
   />
   <div v-else class="page-narrow" data-setup>
     <div>
-      <div class="mb-4 flex items-center gap-3">
+      <div class="mb-5 flex flex-col items-start gap-3">
         <StudyBack to="/study" label="背单词" />
         <div>
           <h3 class="page-title">
             复习到期的词
           </h3>
-          <p class="text-sm text-gray-600 dark:text-gray-300">
+          <p class="page-desc">
             选好再开始。每个词会注明来自哪个词库。
           </p>
         </div>
@@ -239,7 +239,7 @@ onMounted(load)
               :data-count="m.id"
               :aria-pressed="countMode === m.id"
               class="border rounded-lg px-3 py-2 text-sm font-medium"
-              :class="countMode === m.id ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200'"
+              :class="countMode === m.id ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800/60 dark:text-gray-200 dark:hover:border-gray-600'"
               @click="countMode = m.id"
             >
               {{ m.label }}

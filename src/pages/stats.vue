@@ -195,9 +195,9 @@ const last14Checkin = computed(() => {
       </p>
 
       <!-- 今日概览 -->
-      <div class="grid mb-6 gap-4 lg:grid-cols-4 sm:grid-cols-2">
+      <div class="grid grid-cols-2 mb-6 gap-3 lg:grid-cols-4 sm:gap-4">
         <div
-          class="card p-5"
+          class="card p-4 sm:p-5"
         >
           <div class="flex items-center justify-between">
             <p class="text-sm text-gray-500 dark:text-gray-400">
@@ -205,7 +205,7 @@ const last14Checkin = computed(() => {
             </p>
             <span class="tile h-8 w-8 rounded-lg tile-blue text-lg" aria-hidden="true"><i class="i-ph-clock-duotone" /></span>
           </div>
-          <p class="mt-2 text-3xl text-gray-900 font-bold tabular-nums dark:text-white">
+          <p class="mt-2 text-2xl text-gray-900 font-bold tabular-nums sm:text-3xl dark:text-white">
             {{ formatDuration(timer.dailySeconds.value) }}
           </p>
           <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
@@ -224,7 +224,7 @@ const last14Checkin = computed(() => {
           </div>
         </div>
         <div
-          class="card p-5"
+          class="card p-4 sm:p-5"
         >
           <div class="flex items-center justify-between">
             <p class="text-sm text-gray-500 dark:text-gray-400">
@@ -232,7 +232,7 @@ const last14Checkin = computed(() => {
             </p>
             <span class="tile h-8 w-8 rounded-lg tile-orange text-lg" aria-hidden="true"><i class="i-ph-fire-duotone" /></span>
           </div>
-          <p class="mt-2 text-3xl text-gray-900 font-bold tabular-nums dark:text-white">
+          <p class="mt-2 text-2xl text-gray-900 font-bold tabular-nums sm:text-3xl dark:text-white">
             {{ streak }} 天
           </p>
           <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
@@ -240,7 +240,7 @@ const last14Checkin = computed(() => {
           </p>
         </div>
         <div
-          class="card p-5"
+          class="card p-4 sm:p-5"
         >
           <div class="flex items-center justify-between">
             <p class="text-sm text-gray-500 dark:text-gray-400">
@@ -248,7 +248,7 @@ const last14Checkin = computed(() => {
             </p>
             <span class="tile h-8 w-8 rounded-lg tile-rose text-lg" aria-hidden="true"><i class="i-ph-notebook-duotone" /></span>
           </div>
-          <p class="mt-2 text-3xl text-gray-900 font-bold tabular-nums dark:text-white">
+          <p class="mt-2 text-2xl text-gray-900 font-bold tabular-nums sm:text-3xl dark:text-white">
             {{ mistakeTotal }} 个
           </p>
           <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
@@ -261,7 +261,7 @@ const last14Checkin = computed(() => {
           </p>
         </div>
         <div
-          class="card p-5"
+          class="card p-4 sm:p-5"
         >
           <div class="flex items-center justify-between">
             <p class="text-sm text-gray-500 dark:text-gray-400">
@@ -269,7 +269,7 @@ const last14Checkin = computed(() => {
             </p>
             <span class="tile h-8 w-8 rounded-lg tile-violet text-lg" aria-hidden="true"><i class="i-ph-exam-duotone" /></span>
           </div>
-          <p class="mt-2 text-3xl text-gray-900 font-bold tabular-nums dark:text-white">
+          <p class="mt-2 text-2xl text-gray-900 font-bold tabular-nums sm:text-3xl dark:text-white">
             {{ mockHistory.length }} 次
           </p>
           <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
