@@ -13,6 +13,7 @@ declare module 'vue' {
   export interface GlobalComponents {
     AppDialog: typeof import('./src/components/AppDialog.vue')['default']
     ImageViewer: typeof import('./src/components/ImageViewer.vue')['default']
+    KeyHint: typeof import('./src/components/KeyHint.vue')['default']
     ListeningGuide: typeof import('./src/components/guide/ListeningGuide.vue')['default']
     MockQuestionCard: typeof import('./src/components/MockQuestionCard.vue')['default']
     MockScoreCard: typeof import('./src/components/MockScoreCard.vue')['default']

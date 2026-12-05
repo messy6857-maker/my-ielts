@@ -239,12 +239,12 @@ function optionClass(
   if (optIdx === correctIdx) {
     return `${
       base
-    }is-correct border-emerald-500 bg-emerald-50 text-emerald-800 dark:border-emerald-500/70 dark:bg-emerald-500/15 dark:text-emerald-200`
+    }fx-pop is-correct border-emerald-500 bg-emerald-50 text-emerald-800 dark:border-emerald-500/70 dark:bg-emerald-500/15 dark:text-emerald-200`
   }
   if (optIdx === chosen) {
     return `${
       base
-    }is-wrong border-rose-500 bg-rose-50 text-rose-800 dark:border-rose-500/70 dark:bg-rose-500/15 dark:text-rose-200`
+    }fx-shake is-wrong border-rose-500 bg-rose-50 text-rose-800 dark:border-rose-500/70 dark:bg-rose-500/15 dark:text-rose-200`
   }
   return `${
     base

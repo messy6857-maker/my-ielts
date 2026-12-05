@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ShortcutMap } from '../composables/useShortcuts'
 import type { WordSchedule } from '../composables/useSpacedRepetition'
 import type { WordInfo } from '../composables/useWordInfo'
 import type { DeckId, StudyCard } from '../utils/studyDeck'
@@ -328,6 +329,54 @@ function restart() {
   buildQueue()
 }
 
+// 键盘快捷键（电脑上）：自评 1/2/3，看词条时 空格/回车 下一个（会拼写时先“拼一遍”），
+// Z 返回上一个，R 再拼一次，P 播放发音；完成屏回车再来一轮。在拼写输入框里打字时不触发。
+const canUndo = computed(() => gradeHistory.value.length > 0 && (!needsSpell.value || spellStep.value === 'read'))
+const studyPrimary = computed(() => needsSpell.value && spellStep.value === 'read'
+  ? { label: '拼一遍', run: startSpell }
+  : { label: '下一个', run: next })
+useShortcuts(() => {
+  if (finished.value)
+    return { Enter: restart }
+  if (current.value) {
+    if (!props.ready)
+      return {}
+    return {
+      1: () => grade(0),
+      2: () => grade(3),
+      3: () => grade(5),
+      p: () => playAudio(),
+    }
+  }
+  if (studying.value && !wordHidden.value) {
+    const keys: ShortcutMap = {
+      ' ': studyPrimary.value.run,
+      'Enter': studyPrimary.value.run,
+      'p': () => playAudio(),
+    }
+    if (canUndo.value)
+      keys.z = goBackOne
+    if (needsSpell.value && spellStep.value === 'wrong')
+      keys.r = startSpell
+    return keys
+  }
+  return {}
+})
+const studyKeyHints = computed<Array<[string, string]>>(() => [
+  ['空格', studyPrimary.value.label],
+  ...(canUndo.value
+    ? [
+        ['Z', '返回上一个'] as [string, string],
+      ]
+    : []),
+  ...(needsSpell.value && spellStep.value === 'wrong'
+    ? [
+        ['R', '再拼一次'] as [string, string],
+      ]
+    : []),
+  ['P', '发音'],
+])
+
 // —— 词汇表卡片的详情（例句、拓展词）和联网例句、同义词 ——
 const wordInfo = ref<WordInfo | null>(null)
 const wordInfoError = ref(false)
@@ -510,193 +559,198 @@ defineExpose({ restart })
         </div>
       </div>
 
-      <!-- 完成屏 -->
-      <div v-if="finished" class="card p-8 text-center shadow-lg" data-finish>
-        <h2 class="mb-4 text-2xl font-bold dark:text-white">
-          {{ initialTotal === 0 ? '这一轮没有要学的词' : '本轮完成 🎉' }}
-        </h2>
-        <div v-if="initialTotal > 0" class="mb-6 flex justify-center gap-6 text-sm">
-          <span class="text-green-600 font-bold">认识 {{ finishStats.known }}</span>
-          <span class="text-red-600 font-bold">不认识 {{ finishStats.unknown }}</span>
-          <span class="text-yellow-600 font-bold">模糊 {{ finishStats.vague }}</span>
-        </div>
-        <p class="mb-6 text-sm text-gray-500 dark:text-gray-400">
-          {{ initialTotal === 0 ? (emptyText || '今天的新词已学完，到期复习会按时出现') : '没掌握的词已按记忆曲线安排复现，并记入错词本' }}
-        </p>
-        <div class="flex justify-center gap-3">
-          <button class="btn-primary px-6 py-2.5" @click="restart">
-            再来一轮
-          </button>
-          <button class="btn-secondary px-6 py-2.5" @click="handleBack">
-            返回{{ backLabel || '背单词' }}
-          </button>
-        </div>
-      </div>
-
-      <!-- 自评 -->
-      <div v-else-if="current" class="overflow-hidden border border-gray-200/80 rounded-2xl bg-white shadow-gray-200/50 shadow-lg dark:border-gray-700/60 dark:bg-gray-800 dark:shadow-none" data-card>
-        <div class="px-5 py-8 text-center sm:px-10 sm:py-10">
-          <div class="mb-2">
-            <span
-              class="inline-block rounded-full px-3 py-1 text-xs font-bold"
-              :class="current.isNew ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300' : 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300'"
-            >{{ current.isNew ? '新词' : '复习' }}</span>
+      <!-- 卡片切换：新卡片从右侧淡入（旧卡片立即移除） -->
+      <Transition name="card">
+        <!-- 完成屏 -->
+        <div v-if="finished" class="card p-8 text-center shadow-lg" data-finish>
+          <h2 class="mb-4 text-2xl font-bold dark:text-white">
+            {{ initialTotal === 0 ? '这一轮没有要学的词' : '本轮完成 🎉' }}
+          </h2>
+          <div v-if="initialTotal > 0" class="mb-6 flex justify-center gap-6 text-sm">
+            <span class="text-green-600 font-bold">认识 {{ finishStats.known }}</span>
+            <span class="text-red-600 font-bold">不认识 {{ finishStats.unknown }}</span>
+            <span class="text-yellow-600 font-bold">模糊 {{ finishStats.vague }}</span>
           </div>
-          <div class="mb-2 flex items-center justify-center gap-3">
-            <span class="text-4xl text-gray-900 font-black tracking-tight sm:text-5xl dark:text-white" data-word>{{ current.word }}</span>
-            <button class="p-2 text-gray-400 hover:text-blue-500" title="播放发音" @click="playAudio()">
-              <i class="i-ph-speaker-high-bold block text-2xl" />
-            </button>
-          </div>
-          <p v-if="phonetic(current.word)" data-phonetic class="mb-2 text-lg text-gray-400" style="font-family: times">
-            {{ phonetic(current.word) }}
+          <p class="mb-6 text-sm text-gray-500 dark:text-gray-400">
+            {{ initialTotal === 0 ? (emptyText || '今天的新词已学完，到期复习会按时出现') : '没掌握的词已按记忆曲线安排复现，并记入错词本' }}
           </p>
-          <p v-if="showDeck" class="text-xs text-gray-400" data-deck-label>
-            来自 {{ deckLabel(current) }}
-          </p>
-          <VocabCardHints
-            v-if="current.deck === 'vocabulary'"
-            :key="`pre-${current.key}`"
-            :card="current"
-            phase="pre"
-            :word-info="wordInfo"
-          />
-          <p class="mb-6 mt-4 text-sm text-gray-400">
-            看到这个词，第一感觉是？
-          </p>
-          <div class="grid grid-cols-3 gap-3">
-            <button class="grade-btn border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 hover:bg-rose-100 dark:text-rose-300 dark:hover:bg-rose-500/20" :disabled="!ready" @click="grade(0)">
-              <i class="i-ph-x-circle-duotone text-xl" aria-hidden="true" />不认识
+          <div class="flex justify-center gap-3">
+            <button class="btn-primary px-6 py-2.5" @click="restart">
+              再来一轮
             </button>
-            <button class="grade-btn border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 hover:bg-amber-100 dark:text-amber-300 dark:hover:bg-amber-500/20" :disabled="!ready" @click="grade(3)">
-              <i class="i-ph-question-duotone text-xl" aria-hidden="true" />模糊
-            </button>
-            <button class="grade-btn border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:text-emerald-300 dark:hover:bg-emerald-500/20" :disabled="!ready" @click="grade(5)">
-              <i class="i-ph-check-circle-duotone text-xl" aria-hidden="true" />认识
+            <button class="btn-secondary px-6 py-2.5" @click="handleBack">
+              返回{{ backLabel || '背单词' }}
             </button>
           </div>
         </div>
-      </div>
 
-      <!-- 看词条 -->
-      <div v-else-if="studying" class="overflow-hidden border border-gray-200/80 rounded-2xl bg-white shadow-gray-200/50 shadow-lg dark:border-gray-700/60 dark:bg-gray-800 dark:shadow-none" data-study>
-        <div class="px-5 py-8 sm:px-10">
-          <div class="mb-2 text-center">
-            <span
-              class="inline-block rounded-full px-3 py-1 text-xs font-bold"
-              :class="lastGrade === 5 ? 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300' : lastGrade === 0 ? 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300' : 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300'"
-            >{{ lastGrade === 5 ? '认识 · 确认一下' : lastGrade === 0 ? '不认识 · 记一下' : '模糊 · 再看看' }}</span>
-          </div>
-          <div class="mb-4 flex items-center justify-center gap-3">
-            <span class="text-3xl text-gray-900 font-black dark:text-white" data-study-word>{{ wordHidden ? '？？？' : studying.word }}</span>
-            <button class="p-2 text-gray-400 hover:text-blue-500" title="播放发音" @click="playAudio()">
-              <i class="i-ph-speaker-high-bold block text-xl" />
-            </button>
-          </div>
-          <p v-if="!wordHidden && phonetic(studying.word)" data-phonetic class="mb-4 text-center text-lg text-gray-400" style="font-family: times">
-            {{ phonetic(studying.word) }}
-          </p>
-          <p v-if="showDeck" class="mb-2 text-center text-xs text-gray-400">
-            来自 {{ deckLabel(studying) }}
-          </p>
-          <div class="mb-4 text-center">
-            <span v-if="studying.pos" class="mr-2 text-sm text-gray-400 italic" style="font-family: times">{{ studying.pos }}</span>
-            <span class="text-xl text-gray-800 font-medium dark:text-gray-200">{{ studying.meaning || '（还没有释义，可以在“我的词表”里补上）' }}</span>
-          </div>
-
-          <!-- 会拼写：遮住单词拼一遍 -->
-          <form v-if="wordHidden" class="mb-6" data-spell @submit.prevent="checkSpell">
-            <p class="mb-2 text-center text-sm text-gray-500 dark:text-gray-400">
-              把这个词拼出来
-            </p>
-            <input
-              ref="spellInputEl"
-              v-model="spellInput"
-              aria-label="拼写"
-              autocomplete="off"
-              autocapitalize="off"
-              autocorrect="off"
-              spellcheck="false"
-              class="block w-full border border-gray-300 rounded-lg bg-white p-3 text-center text-xl dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-            >
-            <div class="mt-3 flex gap-3">
-              <button type="button" class="flex-1 border border-gray-300 rounded-xl py-3 text-sm text-gray-600 font-bold dark:border-gray-600 dark:text-gray-300" @click="next">
-                跳过
-              </button>
-              <button type="submit" class="flex-1 rounded-xl bg-blue-600 py-3 text-sm text-white font-bold disabled:opacity-50" :disabled="!spellInput.trim()">
-                核对
+        <!-- 自评 -->
+        <div v-else-if="current" :key="`c-${current.key}-${current.attempts}`" class="overflow-hidden border border-gray-200/80 rounded-2xl bg-white shadow-gray-200/50 shadow-lg dark:border-gray-700/60 dark:bg-gray-800 dark:shadow-none" data-card>
+          <div class="px-5 py-8 text-center sm:px-10 sm:py-10">
+            <div class="mb-2">
+              <span
+                class="inline-block rounded-full px-3 py-1 text-xs font-bold"
+                :class="current.isNew ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300' : 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300'"
+              >{{ current.isNew ? '新词' : '复习' }}</span>
+            </div>
+            <div class="mb-2 flex items-center justify-center gap-3">
+              <span class="text-4xl text-gray-900 font-black tracking-tight sm:text-5xl dark:text-white" data-word>{{ current.word }}</span>
+              <button class="p-2 text-gray-400 hover:text-blue-500" title="播放发音" @click="playAudio()">
+                <i class="i-ph-speaker-high-bold block text-2xl" />
               </button>
             </div>
-          </form>
-          <VocabCardHints
-            v-else-if="studying.deck === 'vocabulary'"
-            :key="`post-${studying.key}`"
-            :card="studying"
-            phase="post"
-            :word-info="wordInfo"
-            :lapses="studyLapses"
-            :related="practice === 'related'"
-          />
-          <template v-else>
-            <div v-if="studying.synonyms.length > 0" class="mb-6 border border-teal-200 rounded-xl bg-teal-50 p-4 dark:border-teal-800 dark:bg-teal-900/20" data-synonyms>
-              <div class="mb-2 text-sm text-teal-700 font-bold dark:text-teal-300">
-                🔗 同义替换<span v-if="practice === 'related'" class="ml-1 font-normal">（这一轮重点记）</span>
-              </div>
-              <p class="text-sm text-gray-700 leading-relaxed dark:text-gray-300">
-                {{ studying.synonyms.join(' · ') }}
-              </p>
-            </div>
-            <div v-if="studying.note" class="mb-6 border border-amber-200 rounded-xl bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-900/20" data-note>
-              <div class="mb-2 text-sm text-amber-700 font-bold dark:text-amber-300">
-                ✏️ 拼写要点
-              </div>
-              <p class="text-sm text-gray-700 leading-relaxed dark:text-gray-300">
-                {{ studying.note }}
-              </p>
-            </div>
-            <div v-if="studying.remark" class="mb-6 card p-4" data-remark>
-              <div class="mb-2 text-sm text-gray-500 font-bold dark:text-gray-400">
-                📝 备注
-              </div>
-              <p class="text-sm text-gray-700 leading-relaxed dark:text-gray-300">
-                {{ studying.remark }}
-              </p>
-            </div>
-          </template>
-
-          <p v-if="needsSpell && spellStep === 'done'" class="mb-4 text-center text-green-600 font-bold" data-spell-result>
-            拼对了 ✓
-          </p>
-          <div v-if="needsSpell && spellStep === 'wrong'" class="mb-4 text-center" data-spell-result>
-            <p class="text-red-600 font-bold">
-              没拼对，红色是漏写或写错的字母
+            <p v-if="phonetic(current.word)" data-phonetic class="mb-2 text-lg text-gray-400" style="font-family: times">
+              {{ phonetic(current.word) }}
             </p>
-            <p class="text-2xl font-black">
-              <span v-for="(c, i) in spellDiff" :key="i" :class="c.ok ? 'text-gray-900 dark:text-white' : 'text-red-600 underline'">{{ c.char }}</span>
+            <p v-if="showDeck" class="text-xs text-gray-400" data-deck-label>
+              来自 {{ deckLabel(current) }}
             </p>
+            <VocabCardHints
+              v-if="current.deck === 'vocabulary'"
+              :key="`pre-${current.key}`"
+              :card="current"
+              phase="pre"
+              :word-info="wordInfo"
+            />
+            <p class="mb-6 mt-4 text-sm text-gray-400">
+              看到这个词，第一感觉是？
+            </p>
+            <div class="grid grid-cols-3 gap-3">
+              <button class="grade-btn border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 hover:bg-rose-100 dark:text-rose-300 dark:hover:bg-rose-500/20" :disabled="!ready" @click="grade(0)">
+                <i class="i-ph-x-circle-duotone text-xl" aria-hidden="true" />不认识
+              </button>
+              <button class="grade-btn border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 hover:bg-amber-100 dark:text-amber-300 dark:hover:bg-amber-500/20" :disabled="!ready" @click="grade(3)">
+                <i class="i-ph-question-duotone text-xl" aria-hidden="true" />模糊
+              </button>
+              <button class="grade-btn border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:text-emerald-300 dark:hover:bg-emerald-500/20" :disabled="!ready" @click="grade(5)">
+                <i class="i-ph-check-circle-duotone text-xl" aria-hidden="true" />认识
+              </button>
+            </div>
+            <KeyHint :items="[['1', '不认识'], ['2', '模糊'], ['3', '认识'], ['P', '发音']]" />
           </div>
-          <div v-if="!wordHidden" class="flex gap-3">
-            <button
-              v-if="gradeHistory.length > 0 && (!needsSpell || spellStep === 'read')"
-              class="flex-1 border border-gray-300 rounded-xl py-3 text-sm text-gray-600 font-bold dark:border-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-              @click="goBackOne"
-            >
-              ↩ 返回上一个，重新测试
-            </button>
-            <button v-if="needsSpell && spellStep === 'read'" class="flex-1 rounded-xl bg-blue-600 py-3 text-sm text-white font-bold hover:bg-blue-700" @click="startSpell">
-              拼一遍
-            </button>
+        </div>
+
+        <!-- 看词条 -->
+        <div v-else-if="studying" :key="`s-${studying.key}`" class="overflow-hidden border border-gray-200/80 rounded-2xl bg-white shadow-gray-200/50 shadow-lg dark:border-gray-700/60 dark:bg-gray-800 dark:shadow-none" data-study>
+          <div class="px-5 py-8 sm:px-10">
+            <div class="mb-2 text-center">
+              <span
+                class="fx-pop inline-block rounded-full px-3 py-1 text-xs font-bold"
+                :class="lastGrade === 5 ? 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300' : lastGrade === 0 ? 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300' : 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300'"
+              >{{ lastGrade === 5 ? '认识 · 确认一下' : lastGrade === 0 ? '不认识 · 记一下' : '模糊 · 再看看' }}</span>
+            </div>
+            <div class="mb-4 flex items-center justify-center gap-3">
+              <span class="text-3xl text-gray-900 font-black dark:text-white" data-study-word>{{ wordHidden ? '？？？' : studying.word }}</span>
+              <button class="p-2 text-gray-400 hover:text-blue-500" title="播放发音" @click="playAudio()">
+                <i class="i-ph-speaker-high-bold block text-xl" />
+              </button>
+            </div>
+            <p v-if="!wordHidden && phonetic(studying.word)" data-phonetic class="mb-4 text-center text-lg text-gray-400" style="font-family: times">
+              {{ phonetic(studying.word) }}
+            </p>
+            <p v-if="showDeck" class="mb-2 text-center text-xs text-gray-400">
+              来自 {{ deckLabel(studying) }}
+            </p>
+            <div class="mb-4 text-center">
+              <span v-if="studying.pos" class="mr-2 text-sm text-gray-400 italic" style="font-family: times">{{ studying.pos }}</span>
+              <span class="text-xl text-gray-800 font-medium dark:text-gray-200">{{ studying.meaning || '（还没有释义，可以在“我的词表”里补上）' }}</span>
+            </div>
+
+            <!-- 会拼写：遮住单词拼一遍 -->
+            <form v-if="wordHidden" class="mb-6" data-spell @submit.prevent="checkSpell">
+              <p class="mb-2 text-center text-sm text-gray-500 dark:text-gray-400">
+                把这个词拼出来
+              </p>
+              <input
+                ref="spellInputEl"
+                v-model="spellInput"
+                aria-label="拼写"
+                autocomplete="off"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+                class="block w-full border border-gray-300 rounded-lg bg-white p-3 text-center text-xl dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+              >
+              <div class="mt-3 flex gap-3">
+                <button type="button" class="flex-1 border border-gray-300 rounded-xl py-3 text-sm text-gray-600 font-bold dark:border-gray-600 dark:text-gray-300" @click="next">
+                  跳过
+                </button>
+                <button type="submit" class="flex-1 rounded-xl bg-blue-600 py-3 text-sm text-white font-bold disabled:opacity-50" :disabled="!spellInput.trim()">
+                  核对
+                </button>
+              </div>
+            </form>
+            <VocabCardHints
+              v-else-if="studying.deck === 'vocabulary'"
+              :key="`post-${studying.key}`"
+              :card="studying"
+              phase="post"
+              :word-info="wordInfo"
+              :lapses="studyLapses"
+              :related="practice === 'related'"
+            />
             <template v-else>
-              <button v-if="needsSpell && spellStep === 'wrong'" class="flex-1 border border-gray-300 rounded-xl py-3 text-sm text-gray-600 font-bold dark:border-gray-600 dark:text-gray-300" @click="startSpell">
-                再拼一次
-              </button>
-              <button class="flex-1 rounded-xl bg-blue-600 py-3 text-sm text-white font-bold hover:bg-blue-700" @click="next">
-                下一个
-              </button>
+              <div v-if="studying.synonyms.length > 0" class="mb-6 border border-teal-200 rounded-xl bg-teal-50 p-4 dark:border-teal-800 dark:bg-teal-900/20" data-synonyms>
+                <div class="mb-2 text-sm text-teal-700 font-bold dark:text-teal-300">
+                  🔗 同义替换<span v-if="practice === 'related'" class="ml-1 font-normal">（这一轮重点记）</span>
+                </div>
+                <p class="text-sm text-gray-700 leading-relaxed dark:text-gray-300">
+                  {{ studying.synonyms.join(' · ') }}
+                </p>
+              </div>
+              <div v-if="studying.note" class="mb-6 border border-amber-200 rounded-xl bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-900/20" data-note>
+                <div class="mb-2 text-sm text-amber-700 font-bold dark:text-amber-300">
+                  ✏️ 拼写要点
+                </div>
+                <p class="text-sm text-gray-700 leading-relaxed dark:text-gray-300">
+                  {{ studying.note }}
+                </p>
+              </div>
+              <div v-if="studying.remark" class="mb-6 card p-4" data-remark>
+                <div class="mb-2 text-sm text-gray-500 font-bold dark:text-gray-400">
+                  📝 备注
+                </div>
+                <p class="text-sm text-gray-700 leading-relaxed dark:text-gray-300">
+                  {{ studying.remark }}
+                </p>
+              </div>
             </template>
+
+            <p v-if="needsSpell && spellStep === 'done'" class="fx-pop mb-4 text-center text-green-600 font-bold" data-spell-result>
+              拼对了 ✓
+            </p>
+            <div v-if="needsSpell && spellStep === 'wrong'" class="fx-shake mb-4 text-center" data-spell-result>
+              <p class="text-red-600 font-bold">
+                没拼对，红色是漏写或写错的字母
+              </p>
+              <p class="text-2xl font-black">
+                <span v-for="(c, i) in spellDiff" :key="i" :class="c.ok ? 'text-gray-900 dark:text-white' : 'text-red-600 underline'">{{ c.char }}</span>
+              </p>
+            </div>
+            <div v-if="!wordHidden" class="flex gap-3">
+              <button
+                v-if="gradeHistory.length > 0 && (!needsSpell || spellStep === 'read')"
+                class="flex-1 border border-gray-300 rounded-xl py-3 text-sm text-gray-600 font-bold dark:border-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
+                @click="goBackOne"
+              >
+                ↩ 返回上一个，重新测试
+              </button>
+              <button v-if="needsSpell && spellStep === 'read'" class="flex-1 rounded-xl bg-blue-600 py-3 text-sm text-white font-bold hover:bg-blue-700" @click="startSpell">
+                拼一遍
+              </button>
+              <template v-else>
+                <button v-if="needsSpell && spellStep === 'wrong'" class="flex-1 border border-gray-300 rounded-xl py-3 text-sm text-gray-600 font-bold dark:border-gray-600 dark:text-gray-300" @click="startSpell">
+                  再拼一次
+                </button>
+                <button class="flex-1 rounded-xl bg-blue-600 py-3 text-sm text-white font-bold hover:bg-blue-700" @click="next">
+                  下一个
+                </button>
+              </template>
+            </div>
+            <KeyHint v-if="!wordHidden" :items="studyKeyHints" />
           </div>
         </div>
-      </div>
+      </Transition>
     </div>
   </div>
 </template>
