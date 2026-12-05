@@ -437,7 +437,7 @@ function detailLines(detail: string) {
           </div>
           <div
             v-if="reviewState === 'wrong'"
-            class="mb-4 rounded-lg bg-red-50 p-3 text-left text-red-700 dark:bg-red-900/30 dark:text-red-300"
+            class="fx-shake mb-4 rounded-lg bg-red-50 p-3 text-left text-red-700 dark:bg-red-900/30 dark:text-red-300"
           >
             不对，正确答案是：<span class="font-bold">{{
               reviewItem.title
@@ -448,7 +448,7 @@ function detailLines(detail: string) {
           </div>
           <div
             v-if="reviewState === 'correct'"
-            class="mb-4 rounded-lg bg-green-50 p-3 text-green-700 font-bold dark:bg-green-900/30 dark:text-green-300"
+            class="fx-pop mb-4 rounded-lg bg-green-50 p-3 text-green-700 font-bold dark:bg-green-900/30 dark:text-green-300"
           >
             答对了，已从错词本移除 ✓
           </div>

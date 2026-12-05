@@ -119,6 +119,7 @@ declare global {
   const guessProviderFromKey: typeof import('./src/composables/useAISettings').guessProviderFromKey
   const h: typeof import('vue').h
   const handleRejectedKeys: typeof import('./src/composables/syncClient').handleRejectedKeys
+  const handleShortcut: typeof import('./src/composables/useShortcuts').handleShortcut
   const hasAISettings: typeof import('./src/composables/useAISettings').hasAISettings
   const hasPendingGuestMigration: typeof import('./src/composables/useAuth').hasPendingGuestMigration
   const hashString: typeof import('./src/composables/syncClient').hashString
@@ -136,6 +137,7 @@ declare global {
   const isRecorderBusy: typeof import('./src/composables/useRecorder').isRecorderBusy
   const isRef: typeof import('vue').isRef
   const isShallow: typeof import('vue').isShallow
+  const isTypingTarget: typeof import('./src/composables/useShortcuts').isTypingTarget
   const isUnanswered: typeof import('./src/composables/useMockHistory').isUnanswered
   const isValidEssayGrade: typeof import('./src/composables/useAISettings').isValidEssayGrade
   const isValidSpeakingGrade: typeof import('./src/composables/useAISettings').isValidSpeakingGrade
@@ -417,6 +419,7 @@ declare global {
   const useSentencePlayback: typeof import('./src/composables/useSentencePlayback').useSentencePlayback
   const useSessionStorage: typeof import('@vueuse/core').useSessionStorage
   const useShare: typeof import('@vueuse/core').useShare
+  const useShortcuts: typeof import('./src/composables/useShortcuts').useShortcuts
   const useSlots: typeof import('vue').useSlots
   const useSorted: typeof import('@vueuse/core').useSorted
   const useSpeechRecognition: typeof import('@vueuse/core').useSpeechRecognition
@@ -525,6 +528,9 @@ declare global {
   // @ts-ignore
   export type { PageBookmarkItem, PageBookmarks } from './src/composables/usePageBookmark'
   import('./src/composables/usePageBookmark')
+  // @ts-ignore
+  export type { ShortcutMap } from './src/composables/useShortcuts'
+  import('./src/composables/useShortcuts')
   // @ts-ignore
   export type { WordSchedule, Grade } from './src/composables/useSpacedRepetition'
   import('./src/composables/useSpacedRepetition')
@@ -673,6 +679,7 @@ declare module 'vue' {
     readonly guessProviderFromKey: UnwrapRef<typeof import('./src/composables/useAISettings')['guessProviderFromKey']>
     readonly h: UnwrapRef<typeof import('vue')['h']>
     readonly handleRejectedKeys: UnwrapRef<typeof import('./src/composables/syncClient')['handleRejectedKeys']>
+    readonly handleShortcut: UnwrapRef<typeof import('./src/composables/useShortcuts')['handleShortcut']>
     readonly hasAISettings: UnwrapRef<typeof import('./src/composables/useAISettings')['hasAISettings']>
     readonly hasPendingGuestMigration: UnwrapRef<typeof import('./src/composables/useAuth')['hasPendingGuestMigration']>
     readonly hashString: UnwrapRef<typeof import('./src/composables/syncClient')['hashString']>
@@ -690,6 +697,7 @@ declare module 'vue' {
     readonly isRecorderBusy: UnwrapRef<typeof import('./src/composables/useRecorder')['isRecorderBusy']>
     readonly isRef: UnwrapRef<typeof import('vue')['isRef']>
     readonly isShallow: UnwrapRef<typeof import('vue')['isShallow']>
+    readonly isTypingTarget: UnwrapRef<typeof import('./src/composables/useShortcuts')['isTypingTarget']>
     readonly isUnanswered: UnwrapRef<typeof import('./src/composables/useMockHistory')['isUnanswered']>
     readonly isValidEssayGrade: UnwrapRef<typeof import('./src/composables/useAISettings')['isValidEssayGrade']>
     readonly isValidSpeakingGrade: UnwrapRef<typeof import('./src/composables/useAISettings')['isValidSpeakingGrade']>
@@ -967,6 +975,7 @@ declare module 'vue' {
     readonly useSentencePlayback: UnwrapRef<typeof import('./src/composables/useSentencePlayback')['useSentencePlayback']>
     readonly useSessionStorage: UnwrapRef<typeof import('@vueuse/core')['useSessionStorage']>
     readonly useShare: UnwrapRef<typeof import('@vueuse/core')['useShare']>
+    readonly useShortcuts: UnwrapRef<typeof import('./src/composables/useShortcuts')['useShortcuts']>
     readonly useSlots: UnwrapRef<typeof import('vue')['useSlots']>
     readonly useSorted: UnwrapRef<typeof import('@vueuse/core')['useSorted']>
     readonly useSpeechRecognition: UnwrapRef<typeof import('@vueuse/core')['useSpeechRecognition']>

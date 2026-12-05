@@ -760,7 +760,8 @@ const modeLabel = computed(() => SPELL_MODES.find(m => m.id === mode.value)!.lab
               autocorrect="off"
               spellcheck="false"
               :disabled="result !== null"
-              class="block w-full border border-gray-300 rounded-lg bg-white p-3 text-center text-xl dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+              class="block w-full border border-gray-300 rounded-lg bg-white p-3 text-center text-xl transition-colors dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+              :class="result === 'right' ? '!border-green-500 !bg-green-50 dark:!bg-green-500/10' : result === 'wrong' ? '!border-red-400 !bg-red-50 dark:!bg-red-500/10' : ''"
               @input="onInput"
               @keydown.enter="toSynonyms"
             >
@@ -798,7 +799,7 @@ const modeLabel = computed(() => SPELL_MODES.find(m => m.id === mode.value)!.lab
           </p>
 
           <div v-if="result !== null" class="mt-4 text-center" data-answer>
-            <p class="mb-2 font-bold" :class="result === 'right' ? 'text-green-600' : 'text-red-600'">
+            <p class="mb-2 font-bold" :class="result === 'right' ? 'text-green-600 fx-pop' : 'text-red-600 fx-shake'">
               {{ result === 'right' ? '拼对了' : '没拼对' }}
             </p>
             <p v-if="matched" class="text-2xl font-black">

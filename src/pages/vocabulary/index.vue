@@ -446,7 +446,7 @@ function syncProgress() {
 function getInputStyleClass(item) {
   const cls = {
     error:
-      'ml-4 inline-block border border-red-500 rounded-lg bg-red-50 p-2.5 text-sm text-red-900 dark:border-red-500 focus:border-red-500 dark:bg-gray-700 dark:text-red-500 focus:ring-red-500 placeholder-red-700 dark:placeholder-red-500',
+      'fx-shake ml-4 inline-block border border-red-500 rounded-lg bg-red-50 p-2.5 text-sm text-red-900 dark:border-red-500 focus:border-red-500 dark:bg-gray-700 dark:text-red-500 focus:ring-red-500 placeholder-red-700 dark:placeholder-red-500',
     normal:
       'ml-4 inline-block field py-2.5 dark:placeholder-gray-400',
     success:

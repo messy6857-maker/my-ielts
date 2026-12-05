@@ -149,7 +149,14 @@ watch(storageFailures, () => {
       class="relative mx-auto h-full w-full max-w-screen-2xl overflow-y-auto bg-gray-50 dark:bg-gray-900 dark:text-white"
     >
       <div :inert="loggingOut ? true : undefined">
-        <RouterView />
+        <!-- 页面切换淡入；按路由记录分 key，同一页换参数（如换一套模考）不重建页面 -->
+        <RouterView v-slot="{ Component, route: viewRoute }">
+          <Transition name="page">
+            <div :key="viewRoute.matched[0]?.path ?? viewRoute.path">
+              <component :is="Component" />
+            </div>
+          </Transition>
+        </RouterView>
       </div>
     </div>
   </div>

@@ -66,3 +66,65 @@ body {
 .group-color-14 {
   border-left: 4px solid #93c5fd;
 }
+
+/* ===== 动效（第 3 轮细节体验） =====
+   页面切换：新页面淡入并上移 6px（旧页面立即移除，不拖慢跳转）。
+   fx-pop：答对时轻轻弹一下；fx-shake：答错时左右抖一下；card-*：单词卡片切换。
+   系统设置了“减少动态效果”时全部关闭。 */
+.page-enter-active {
+  animation: page-in 0.2s ease-out;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.fx-pop {
+  animation: fx-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes fx-pop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.fx-shake {
+  animation: fx-shake 0.36s ease-in-out;
+}
+@keyframes fx-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+.card-enter-active {
+  transition:
+    opacity 0.18s ease-out,
+    transform 0.18s ease-out;
+}
+.card-enter-from {
+  opacity: 0;
+  transform: translateX(16px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .fx-pop,
+  .fx-shake,
+  .card-enter-active {
+    animation: none;
+    transition: none;
+  }
+}
