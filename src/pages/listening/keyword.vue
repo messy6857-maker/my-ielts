@@ -1,52 +1,68 @@
 <script setup>
+import { resolveAudioUrl } from '../../composables/useAudio'
+
+import { useAudioGroup } from '../../composables/useAudioGroup'
 import words from './listening179.json'
+
+const managedAudio = useAudioGroup()
 
 const ws = reactive(words)
 function play(word) {
-  const audio = document.createElement('audio')
-  audio.src = `179_audios/${word}.mp3`
-  audio.play()
+  managedAudio.play(resolveAudioUrl(`179_audios/${word}.mp3`), word)
 }
 
 const keyword = ref('')
+// 搜索框：按单词或释义过滤（忽略大小写）
+const filteredWs = computed(() => {
+  const kw = keyword.value.trim().toLowerCase()
+  if (!kw)
+    return ws
+  return ws.filter(
+    w =>
+      w.word.toLowerCase().includes(kw)
+      || (w.meaning || '').toLowerCase().includes(kw)
+      || w.replace.some(v => v.toLowerCase().includes(kw)),
+  )
+})
 </script>
 
 <template>
   <!-- Card header -->
   <div class="mt-6 items-center justify-between lg:flex">
     <div class="mb-4 lg:mb-0">
-      <h3 class="mb-2 text-xl font-bold text-gray-900 dark:text-white">
+      <h3 class="mb-2 text-xl text-gray-900 font-bold dark:text-white">
         听力 179 考点词
       </h3>
-      <span class="text-base font-normal text-gray-500 dark:text-gray-400">考点词以及对应的同义替换</span>
+      <span class="text-base text-gray-500 font-normal dark:text-gray-400">考点词以及对应的同义替换</span>
     </div>
     <div class="items-center sm:flex">
       <div class="flex items-center">
-        <button
-          type="button"
-          class="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-medium text-white dark:bg-blue-600 hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-          @click="$router.push('179practice')"
-        >
-          练习
-        </button>
-        <button
-          type="button"
-          class="ml-2 rounded-lg bg-green-700 px-5 py-2.5 text-sm font-medium text-white dark:bg-green-600 hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-green-300 dark:hover:bg-green-700"
-          @click="$router.push('/listening/flashcard')"
-        >
-          自测卡片
-        </button>
         <!-- <input type="text" name="email" class="ml-3 block w-full border border-gray-300 rounded-lg bg-gray-50 p-2.5 text-gray-900 dark:border-gray-600 focus:border-primary-500 dark:bg-gray-700 sm:text-sm dark:text-white focus:ring-primary-500 dark:focus:border-primary-500 dark:focus:ring-primary-500 dark:placeholder-gray-400" placeholder="关键词"> -->
         <div class="relative ml-2 flex-1">
-          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-            <svg class="h-4 w-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
-              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+          <div
+            class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3"
+          >
+            <svg
+              class="h-4 w-4 text-gray-500 dark:text-gray-400"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 20 20"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"
+              />
             </svg>
           </div>
           <input
             v-model="keyword"
             type="search"
-            class="block w-full border border-gray-300 rounded-lg bg-gray-50 p-2.5 pl-10 text-sm text-gray-900 dark:border-gray-600 focus:border-blue-500 dark:bg-gray-700 dark:text-white focus:ring-blue-500 dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400" placeholder="Search"
+            class="block w-full border border-gray-300 rounded-lg bg-gray-50 p-2.5 pl-10 text-sm text-gray-900 dark:border-gray-600 focus:border-blue-500 dark:bg-gray-700 dark:text-white focus:ring-blue-500 dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400"
+            placeholder="搜索"
           >
         </div>
       </div>
@@ -54,55 +70,70 @@ const keyword = ref('')
   </div>
   <div class="mt-6">
     <div class="overflow-x-auto rounded-lg">
-    <table class="w-full min-w-[640px] text-left text-sm text-gray-500 dark:text-gray-400">
-      <thead class="bg-gray-50 text-xs uppercase text-gray-700 dark:bg-gray-700 dark:text-gray-400">
-        <tr>
-          <th class="w-0 px-6 py-3">
-            #
-          </th>
-          <th class="w-0 px-6 py-3" />
-          <th scope="col" class="w-0 px-6 py-3">
-            考点词
-          </th>
-          <th scope="col" class="w-0 px-6 py-3">
-            词性
-          </th>
-          <th scope="col" class="w-80 px-6 py-3">
-            词义
-          </th>
-          <th scope="col" class="px-6 py-3">
-            同义替换
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="w in ws" :key="w.index" class="border-b bg-white dark:border-gray-700 dark:bg-gray-800">
-          <td class="px-6 py-4">
-            {{ w.index }}
-          </td>
-          <td class="px-6 py-4">
-            <a href="javascript:;" class="i-carbon-volume-up-filled block" @click="play(w.word)" />
-          </td>
-          <th scope="row" class="whitespace-nowrap px-6 py-4 font-medium text-gray-900 dark:text-white">
-            <a
-              class="hover:underline"
-              :title="`在剑桥词典中查询 ${w.word}`"
-              :href="`https://dictionary.cambridge.org/dictionary/english-chinese-simplified/${w.word}`"
-              target="_blank"
-            >{{ w.word }}</a>
-          </th>
-          <td class="px-6 py-4 italic">
-            {{ w.type }}
-          </td>
-          <td class="px-6 py-4">
-            {{ w.meaning }}
-          </td>
-          <td class="px-6 py-4">
-            {{ w.replace.join(', ') }}
-          </td>
-        </tr>
-      </tbody>
-    </table>
+      <table
+        class="min-w-[640px] w-full text-left text-sm text-gray-500 dark:text-gray-400"
+      >
+        <thead
+          class="bg-gray-50 text-xs text-gray-700 uppercase dark:bg-gray-700 dark:text-gray-400"
+        >
+          <tr>
+            <th class="w-0 px-6 py-3">
+              #
+            </th>
+            <th class="w-0 px-6 py-3" />
+            <th scope="col" class="w-0 px-6 py-3">
+              考点词
+            </th>
+            <th scope="col" class="w-0 px-6 py-3">
+              词性
+            </th>
+            <th scope="col" class="w-80 px-6 py-3">
+              词义
+            </th>
+            <th scope="col" class="px-6 py-3">
+              同义替换
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="w in filteredWs"
+            :key="w.index"
+            class="border-b bg-white dark:border-gray-700 dark:bg-gray-800"
+          >
+            <td class="px-6 py-4">
+              {{ w.index }}
+            </td>
+            <td class="px-6 py-4">
+              <a
+                href="javascript:;"
+                class="i-carbon-volume-up-filled block"
+                @click="play(w.word)"
+              />
+            </td>
+            <th
+              scope="row"
+              class="whitespace-nowrap px-6 py-4 text-gray-900 font-medium dark:text-white"
+            >
+              <a
+                class="hover:underline"
+                :title="`在剑桥词典中查询 ${w.word}`"
+                :href="`https://dictionary.cambridge.org/dictionary/english-chinese-simplified/${w.word}`"
+                target="_blank" rel="noopener noreferrer"
+              >{{ w.word }}</a>
+            </th>
+            <td class="px-6 py-4 italic">
+              {{ w.type || '短语' }}
+            </td>
+            <td class="px-6 py-4">
+              {{ w.meaning }}
+            </td>
+            <td class="px-6 py-4">
+              {{ w.replace.join(', ') }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </template>

@@ -1,0 +1,307 @@
+{
+  "date": "2026-12-01",
+  "newsReadings": [
+    {
+      "title": "A 167-Year-Old Mystery Falls — but No Human Has Read the Proof",
+      "source": "Science News, 23 November 2026; Wikipedia, \"Alpöge's proof of the Riemann hypothesis\"",
+      "passage": "For 167 years, the Riemann hypothesis has stood as the most celebrated unsolved problem in mathematics. Proposed in 1859 by the German mathematician Bernhard Riemann, it concerns the distribution of prime numbers — those integers, such as 2, 3, 5 and 7, that can be divided only by themselves and by one. Because primes are the building blocks from which every other whole number is constructed, any rule governing where they occur would illuminate the deepest structure of arithmetic. The problem is one of the seven Millennium Prize Problems set by the Clay Mathematics Institute, each carrying a reward of one million dollars. On 20 November 2026, Levent Alpöge, a mathematician employed by the artificial intelligence company Anthropic since 2024, announced that he had found a proof — developed in collaboration with Claude, the company's AI model.\n\nWhat makes the announcement extraordinary is not only what was proved, but how. The Riemann hypothesis states that all the non-trivial zeros of the Riemann zeta function — the complex numbers at which the function equals zero — lie on a single vertical line, the so-called critical line, where the real part equals one half. Generations of mathematicians have verified this for trillions of individual cases, yet a general proof had eluded them all. Alpöge's proof does not exist as a paper that a reader could work through. Instead, it consists of roughly 17 million lines of code written in Lean, a proof assistant whose kernel checks every logical step mechanically. The archive runs to some 175,000 files and about a gigabyte of source code, accompanied only by a four-page explanatory note. Alpöge has remarked that a conventional written account would have run to more than 250,000 pages.\n\nVerification, however, has been swift. On 21 November, the Lean Focused Research Organisation and the Mathlib Initiative, which oversee the Lean system, announced that they had checked the proof and were entirely confident in its correctness. Andrew Sutherland of the Massachusetts Institute of Technology independently compiled the whole development and confirmed the result. A condensed version of about 300,000 lines, published on 25 November by Anthropic researcher Luke Sernau, was likewise verified the following day. Of those 300,000 lines, roughly 177,000 reproduce a library of established results, leaving a core of some 122,000 lines for the new argument itself.\n\nThe work was carried out between 6 October and 16 November 2026. Its central idea, according to Alpöge's note, is to transport methods from the Weil conjectures — results about analogous problems over finite fields, proved by Pierre Deligne in the 1970s — to the integers themselves. Alpöge chose the line of attack, combining two ideas first tested in a simpler setting, and guided Claude towards the analogous situation; the model then supplied much of the technical argument in areas such as automorphic forms on higher-rank groups, where Alpöge acknowledges he has little mastery. The achievement did not emerge from nowhere. In July, Alpöge had released a counterexample to the Jacobian conjecture credited to Claude, and in August the model improved the known lower bound on the proportion of zeta zeros lying on the critical line — an advance Anthropic itself concluded was unlikely to lead to a proof. Then, on 6 October, the rival company OpenAI released hundreds of manuscripts on mathematical problems, sharpening the race.\n\nYet the announcement has divided mathematicians, and the division exposes a fault line between two conceptions of proof. On one side, a machine-checked argument offers a certainty no human referee can match: every step has been verified, and there is no room for an overlooked gap. On the other, a proof has traditionally been expected to convey understanding — to explain why a statement is true, not merely to certify that it is. As of late November, no complete human-readable account of the argument exists, and no mathematician has read the proof in full. The shortened versions are a first step towards comprehension, but they remain forbiddingly long. There is also a question of scope: the verified result covers the generalised Riemann hypothesis only for Dirichlet L-functions, a particular family of related functions; the broader extended hypothesis has not been formalised.\n\nWhether or not a readable account ever appears, the episode marks a turning point. A problem that resisted the finest minds of two centuries has yielded to a partnership in which the human set the strategy and the machine supplied the labour. The Clay Institute has yet to rule on the prize, and the question of how credit should be shared between a mathematician and a model remains open. What is no longer in doubt is that mathematics has entered an era in which verification may outpace comprehension — and in which the oldest questions may finally be answered by arguments that nobody has read.",
+      "notes": [
+        {
+          "word": "conjecture",
+          "pos": "n.",
+          "meaning": "猜想；推测"
+        },
+        {
+          "word": "prime number",
+          "pos": "n.",
+          "meaning": "质数；素数"
+        },
+        {
+          "word": "Millennium Prize Problems",
+          "pos": "n.",
+          "meaning": "千禧年大奖难题"
+        },
+        {
+          "word": "proof assistant",
+          "pos": "n.",
+          "meaning": "证明辅助工具（软件）"
+        },
+        {
+          "word": "kernel",
+          "pos": "n.",
+          "meaning": "（软件的）核心；内核"
+        },
+        {
+          "word": "verify",
+          "pos": "v.",
+          "meaning": "验证；核实"
+        },
+        {
+          "word": "compile",
+          "pos": "v.",
+          "meaning": "编译（代码）"
+        },
+        {
+          "word": "condensed",
+          "pos": "adj.",
+          "meaning": "压缩的；精简的"
+        },
+        {
+          "word": "transport",
+          "pos": "v.",
+          "meaning": "迁移；移植（方法）"
+        },
+        {
+          "word": "automorphic forms",
+          "pos": "n.",
+          "meaning": "自守形式（数论概念）"
+        },
+        {
+          "word": "mastery",
+          "pos": "n.",
+          "meaning": "精通；掌握"
+        },
+        {
+          "word": "counterexample",
+          "pos": "n.",
+          "meaning": "反例"
+        },
+        {
+          "word": "consensus",
+          "pos": "n.",
+          "meaning": "共识；一致意见"
+        },
+        {
+          "word": "forbiddingly",
+          "pos": "adv.",
+          "meaning": "令人望而生畏地"
+        },
+        {
+          "word": "outpace",
+          "pos": "v.",
+          "meaning": "超过；胜过"
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to the passage, why is the Riemann hypothesis important?",
+          "options": [
+            "It would explain how prime numbers are distributed, and primes are the building blocks of whole numbers.",
+            "It would prove that prime numbers are infinite in number.",
+            "It would show that the Riemann zeta function has no zeros at all.",
+            "It would allow computers to factor large numbers instantly."
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What is unusual about Alpöge's proof?",
+          "options": [
+            "It was published as a single-page letter to a journal.",
+            "It exists as roughly 17 million lines of code in Lean, with no human-readable paper.",
+            "It was rejected by the Lean Focused Research Organisation.",
+            "It was written entirely by hand over a period of fifty years."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What was the central idea of the proof, according to Alpöge's note?",
+          "options": [
+            "To test trillions of individual cases by brute-force computation.",
+            "To transport methods from the Weil conjectures to the integers.",
+            "To abandon the zeta function and study prime numbers directly.",
+            "To prove the hypothesis by finding a counterexample."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What role did Claude play in the work, as described in the passage?",
+          "options": [
+            "It chose the line of attack and directed Alpöge's research.",
+            "It supplied much of the technical argument in areas where Alpöge has little mastery.",
+            "It merely checked spelling and formatting in the final note.",
+            "It independently proved the hypothesis before Alpöge joined the project."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The Lean Focused Research Organisation and the Mathlib Initiative verified the proof on 21 November 2026.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "A complete human-readable account of the proof had been published by late November 2026.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The verified result covers the extended Riemann hypothesis in full.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "title": "After COP31 Collapses, Electrification Becomes an Energy-Security Story",
+      "source": "Impakter, 30 November 2026; Reuters, 30 November 2026",
+      "passage": "The United Nations climate summit known as COP31 ended in Antalya, Turkey, on 22 November 2026 without a final agreement — the first time the annual talks have collapsed specifically over a refusal to retain language on phasing out fossil fuels. Roughly 130 of the 196 participating countries refused to endorse a draft text that had deleted earlier references to accelerating the phase-out of coal, oil and gas, and under the conference's consensus rules, no deal could be adopted. COP31 President Murat Kurum confirmed the failure, and with it the limits of a negotiating system in which a single objection can block the whole. Yet one initiative survived the wreckage, and it may prove more consequential than the summit itself: about 80 countries backed a voluntary pledge to raise electricity's share of global energy use to 35 per cent by 2035, up from 23 per cent today.\n\nThe pledge matters because electrification has ceased to be merely a climate policy and has become a question of energy security. The closure of the Strait of Hormuz exposed the region's vulnerability: about 66 per cent of Southeast Asia's crude oil imports passed through the strait in 2025, and Indonesia and Myanmar were forced to ration fuel. A report published on 9 November by the International Energy Agency found that using more local and regional power could cut the region's fuel import bill by almost 30 per cent a year by 2035. That gives governments a financial reason to act, and financial motives tend to work better than climate targets alone. The United Nations' chief climate negotiator, Simon Stiell, captured the mood at the summit's opening, describing the fossil fuel price crisis as \"spreading inflation like a cancer\": disruption to the strait had pushed petrol prices around the world up by about 50 per cent.\n\nThe pledge, however, has clear weak spots. It is voluntary, the full list of signatories has not been made public, and it measures how much electricity is consumed rather than how cleanly it is produced. Coal accounted for about 45 per cent of Southeast Asia's power mix in 2025, so a country could in principle meet the target while burning more coal. On 20 November, Singapore's environment minister, Grace Fu, said her country could not promise to meet the goal with green energy. The remedy proposed is the ASEAN Power Grid, a network of cross-border connections that would let clean power flow where it is needed. But the figures do not yet add up: the region needs more than 300 billion dollars for electricity grids by 2040, while the Asian Development Bank has pledged up to 10 billion dollars over ten years. The real barrier, experts argue, is not a shortage of money but a shortage of trust and of predictable returns for investors. Transport and low-heat industries such as textiles and food processing are identified as the quickest wins, and Singapore's chairmanship of ASEAN in 2027 will test whether separate bilateral deals can grow into a genuine regional market.\n\nThe same tensions were visible elsewhere in the week's climate diplomacy. On 30 November, the International Maritime Organization resumed talks in London on its Net Zero Framework, a plan to charge high-polluting ships and use the revenue to reward cleaner vessels and support climate-vulnerable countries. The vote had been blocked in October 2025 after sanctions threats from the United States, and Washington, Saudi Arabia and Russia still oppose the scheme; with the pricing element most likely to be cut, a weaker deal now seems probable. On 28 November, the European Commission said it would delay until 2030 an update to how it rates emissions from plug-in hybrid cars, a decision that keeps official figures far from real-world pollution: the campaign group Transport & Environment has calculated that actual emissions are six times higher than tests indicate. And on 27 November, British steelmakers urged their government to renegotiate its new emissions deal with the European Union, calling it \"fundamentally unequal\": Britain plans to exempt EU goods from its carbon border tax from 1 January 2027, yet British exports are expected to escape the EU's version only in 2028, leaving producers paying extra costs for a year in a market that took 78 per cent of their steel exports in 2024.\n\nCOP31's collapse is a setback, but it is not the whole story. The summit failed because governments could not agree on words; the electrification pledge advanced because governments could agree on interests. Climate action, it seems, is increasingly driven less by negotiation than by economics and security — by the price of fuel, the vulnerability of a shipping lane, and the cost of a power grid. Whether that shift produces cleaner energy, or merely more electricity, will depend on what fills the grids now being built.",
+      "notes": [
+        {
+          "word": "summit",
+          "pos": "n.",
+          "meaning": "峰会；首脑会议"
+        },
+        {
+          "word": "phase out",
+          "pos": "phrase",
+          "meaning": "逐步淘汰；分阶段停止"
+        },
+        {
+          "word": "consensus",
+          "pos": "n.",
+          "meaning": "共识；一致同意"
+        },
+        {
+          "word": "pledge",
+          "pos": "n.",
+          "meaning": "承诺；保证"
+        },
+        {
+          "word": "voluntary",
+          "pos": "adj.",
+          "meaning": "自愿的；非强制的"
+        },
+        {
+          "word": "electrification",
+          "pos": "n.",
+          "meaning": "电气化"
+        },
+        {
+          "word": "strait",
+          "pos": "n.",
+          "meaning": "海峡"
+        },
+        {
+          "word": "ration",
+          "pos": "v.",
+          "meaning": "定量配给；限量供应"
+        },
+        {
+          "word": "import bill",
+          "pos": "n.",
+          "meaning": "进口开支；进口账单"
+        },
+        {
+          "word": "signatory",
+          "pos": "n.",
+          "meaning": "签署方；签约国"
+        },
+        {
+          "word": "grid",
+          "pos": "n.",
+          "meaning": "电网"
+        },
+        {
+          "word": "carbon border tax",
+          "pos": "n.",
+          "meaning": "碳边境税"
+        },
+        {
+          "word": "exempt",
+          "pos": "v.",
+          "meaning": "免除；豁免"
+        },
+        {
+          "word": "vulnerable",
+          "pos": "adj.",
+          "meaning": "易受伤害的；脆弱的"
+        },
+        {
+          "word": "inflation",
+          "pos": "n.",
+          "meaning": "通货膨胀"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why did COP31 end without a final agreement?",
+          "options": [
+            "Delegates could not agree on the location of the next summit.",
+            "Roughly 130 countries refused to endorse a draft that had deleted references to phasing out fossil fuels.",
+            "The summit ran out of funding before the final vote.",
+            "Only 80 countries attended the conference."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "According to the International Energy Agency report, what could greater use of local and regional power achieve in Southeast Asia?",
+          "options": [
+            "It could cut the region's fuel import bill by almost 30 per cent a year by 2035.",
+            "It could eliminate the region's coal use entirely by 2030.",
+            "It could reduce petrol prices by 50 per cent within a year.",
+            "It could double the region's electricity exports to Europe."
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What is identified as a weakness of the electrification pledge?",
+          "options": [
+            "It requires countries to abandon coal immediately.",
+            "It measures how much electricity is used, not how cleanly it is produced.",
+            "It applies only to countries in Southeast Asia.",
+            "It has been rejected by the Asian Development Bank."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why do British steelmakers object to the new emissions deal with the EU?",
+          "options": [
+            "It bans all British steel exports to the EU from 2027.",
+            "It leaves British producers paying extra costs for a year while EU goods are exempt from the UK carbon border tax.",
+            "It requires British steelmakers to close their plants.",
+            "It doubles the price of British steel in the EU market."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "About 80 countries backed the voluntary electrification pledge.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The Asian Development Bank has pledged more than 300 billion dollars for electricity grids in Southeast Asia.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The International Maritime Organization's vote on shipping emissions was blocked in October 2025 after sanctions threats from the United States.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}

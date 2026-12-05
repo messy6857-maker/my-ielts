@@ -1,0 +1,297 @@
+{
+  "date": "2026-11-29",
+  "newsReadings": [
+    {
+      "title": "When Machines Prove Theorems: AI and the New Mathematics",
+      "source": "AI Atlas, 28 November 2026; Anthropic, 23 November 2026",
+      "passage": "In a single week in late November 2026, artificial intelligence laid claim to three territories long regarded as the exclusive preserve of human intellect: advanced mathematics, quantum algorithm design, and the discovery of new medicines. On 23 November, Anthropic published a 70-page paper accompanied by 73,000 lines of code in Lean 4, a computer language for writing mathematical proofs, crediting the proof of Valiant's 1979 VP ≠ VNP conjecture — a problem in computational complexity that has resisted human mathematicians for nearly half a century — solely to an internal Claude model. On the same day, researchers at Google DeepMind and Google Quantum AI reported that teams of Gemini 4 agents, working with the same kind of formal verification, had produced quantum algorithms cutting computational costs by a factor of 290 for arcsin calculations and 11.8 times for fusion simulations, and reducing the memory required from 5,650 to 4,338 qubits. A day later, OpenAI demonstrated that its GPT-6 models could design novel proteins without recourse to specialised biological software, achieving 93 per cent docking accuracy, against 50 per cent for the established DiffDock-L system. Taken together, the announcements suggest that the frontier of machine capability has shifted from generating fluent text to producing artefacts — proofs, algorithms, molecules — whose correctness can, in principle, be checked independently of the system that created them.\n\nThe significance of this shift lies less in the individual results than in the method by which they were obtained. For decades, the outputs of language models have been judged largely by human readers, a process that is slow, subjective and vulnerable to confident error. A mathematical proof written in Lean, by contrast, is either accepted or rejected by the machine that checks it: there is no room for rhetorical persuasion. This is why the week's announcements share a common thread. Google Research, on 25 November, posted six papers produced by its Cogentic multi-agent system, including a claimed unconditional algorithm for factoring integers that runs in time L_N[1/3, O(1)]. On the same day, OpenAI published a preprint asserting that the exponent of square matrix multiplication is exactly 9/4 over every field. In each case, the claim is expressed in a form that other researchers can, in principle, verify without trusting the machine that produced it.\n\nThat verification, however, has not yet happened, and the laboratories have been candid about the fact. Anthropic stated explicitly that no human mathematician has yet checked Claude's proof of VP ≠ VNP, and that the result does not settle the more famous P versus NP question, with which it is often confused. DeepMind acknowledged that its new quantum algorithms still demand more qubits than early quantum hardware can provide, so their practical value remains prospective rather than immediate. OpenAI described its protein-design work as a proof of concept rather than a finished technology. The caution is well placed: a formal proof that no one has read is, for the working mathematician, a rumour rather than a result.\n\nWhat, then, has actually changed? The most defensible answer is that the bottleneck in frontier science has moved. Where the limiting factor was once the generation of plausible ideas, it may increasingly become the capacity to check them. In each domain, the machine proposes and an independent system disposes. The pattern is consistent: the technology is most valuable where its outputs can be checked cheaply and its failures caught early.\n\nThere are, however, reasons for scepticism beyond the absence of independent verification. The week's other corporate news served as a reminder that the institutions producing these systems are themselves in flux. On 23 November, the day of the mathematics announcement, NVIDIA's board unanimously reinstated Jensen Huang as president and chief executive, eleven days after his resignation, while stating plainly that the investigation behind it was not finished. Within days of closing the largest initial public offering in history — $93.5 billion, plus a $26 billion private placement — Anthropic watched its shares close below the offer price. The credibility of a claimed proof cannot be separated entirely from the credibility of the institution that claims it.\n\nFor students of science, the episode offers a useful lesson in how to read such announcements. The question to ask is not whether a machine can produce a proof, but whether the proof survives contact with the community it is addressed to. Formal verification lowers the cost of that contact, but it does not eliminate it: someone must still decide which theorems matter and which proofs to read. Until Claude's proof has been examined by mathematicians, DeepMind's algorithms run on real hardware, and GPT-6's proteins tested in a laboratory, the week of 23 November 2026 will stand not as the moment machines surpassed human mathematicians, but as the moment they made a claim serious enough to deserve a hearing.",
+      "notes": [
+        {
+          "word": "conjecture",
+          "pos": "n.",
+          "meaning": "猜想；推测"
+        },
+        {
+          "word": "exclusive",
+          "pos": "adj.",
+          "meaning": "专属的；独有的"
+        },
+        {
+          "word": "artefact",
+          "pos": "n.",
+          "meaning": "人工制品；产物"
+        },
+        {
+          "word": "recourse",
+          "pos": "n.",
+          "meaning": "求助；依靠"
+        },
+        {
+          "word": "rhetorical",
+          "pos": "adj.",
+          "meaning": "修辞上的；华而不实的"
+        },
+        {
+          "word": "candid",
+          "pos": "adj.",
+          "meaning": "坦率的；直言的"
+        },
+        {
+          "word": "prospective",
+          "pos": "adj.",
+          "meaning": "预期的；未来的"
+        },
+        {
+          "word": "bottleneck",
+          "pos": "n.",
+          "meaning": "瓶颈；制约因素"
+        },
+        {
+          "word": "scepticism",
+          "pos": "n.",
+          "meaning": "怀疑主义；怀疑态度"
+        },
+        {
+          "word": "reinstate",
+          "pos": "v.",
+          "meaning": "使复职；恢复职位"
+        },
+        {
+          "word": "flux",
+          "pos": "n.",
+          "meaning": "动荡；变迁"
+        },
+        {
+          "word": "credibility",
+          "pos": "n.",
+          "meaning": "可信度；可靠性"
+        },
+        {
+          "word": "verification",
+          "pos": "n.",
+          "meaning": "验证；核实"
+        },
+        {
+          "word": "subjective",
+          "pos": "adj.",
+          "meaning": "主观的；凭个人感觉的"
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to the passage, what did Anthropic publish on 23 November 2026?",
+          "options": [
+            "A 70-page paper and 73,000 lines of Lean 4 code crediting a proof of VP ≠ VNP to a Claude model.",
+            "A new flagship language model with 750 billion parameters.",
+            "A study of 58 enterprise customers and their use of AI.",
+            "A formal proof that P is not equal to NP."
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Why is a proof written in Lean different from ordinary text produced by a language model?",
+          "options": [
+            "It is written in a language that only mathematicians can read.",
+            "It is accepted or rejected by a machine checker, leaving no room for rhetorical persuasion.",
+            "It is always shorter than a proof written by a human.",
+            "It is published without peer review."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did OpenAI's GPT-6 models achieve in protein design?",
+          "options": [
+            "They designed proteins with 93 per cent docking accuracy, against 50 per cent for DiffDock-L.",
+            "They proved that the matrix multiplication exponent is exactly 9/4.",
+            "They reduced the memory needed for fusion simulations from 5,650 to 4,338 qubits.",
+            "They factored large integers in time L_N[1/3, O(1)]."
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What does the passage suggest is the most important change brought by these developments?",
+          "options": [
+            "Machines have become better than humans at writing fluent text.",
+            "The bottleneck in frontier science has moved from generating ideas to checking them.",
+            "Companies are now laying off large numbers of workers.",
+            "Quantum computers can now run all known algorithms."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "No human mathematician has yet checked Claude's proof of VP ≠ VNP.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Claude's proof settles the P versus NP question.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Anthropic's shares closed above the offer price within days of its initial public offering.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "title": "A Small Fall, Not a Peak: Global Fossil Fuel Emissions in 2026",
+      "source": "Global Carbon Project, November 2026; Reuters, 28 November 2026",
+      "passage": "Global emissions of carbon dioxide from fossil fuels are expected to fall slightly in 2026, according to the Global Carbon Budget, an annual assessment compiled by more than 140 scientists from scores of universities and research institutions around the world. Emissions from coal, oil and gas are projected to decline by 0.4 per cent this year, to 38.2 billion tonnes. The findings were presented at the COP31 climate talks in Antalya, Turkey, and they arrive at a moment when the question of whether humanity has finally passed the peak of fossil fuel use has acquired a new urgency.\n\nThe decline is unevenly spread across fuels and countries. Emissions from oil, the largest single source, are projected to fall by about 2 per cent, as high energy prices encourage drivers to economise on fuel and to switch to electric vehicles. Emissions from natural gas are expected to fall by 0.3 per cent, while those from coal — the most carbon-intensive of the three fuels — are forecast to rise by 0.6 per cent. China, the world's largest emitter, is likely to reduce its carbon output by close to 1 per cent this year, driven largely by a 5 per cent reduction in oil use. Emissions from the United States, the second-largest emitter, are projected to fall by 1.3 per cent, as less coal is burned for electricity. India, by contrast, is expected to record a 4.4 per cent rise, reflecting continued economic growth and rising energy demand.\n\nThe forces behind the decline are partly structural and partly circumstantial. On the structural side, clean technologies are expanding at a pace that would have been difficult to imagine a decade ago. “Solar and wind power and electric vehicles are expanding rapidly, led by China,” said Professor Corinne Le Quéré of the University of East Anglia, one of the authors of the assessment. “Clean technologies are making a real difference in reducing global emissions.” On the circumstantial side, soaring oil and gas prices following the war in Iran have pushed consumers and businesses towards alternatives, a reminder that the energy transition can be accelerated by geopolitical shocks as well as by deliberate policy. The distinction matters, because a fall driven by high prices may reverse as soon as prices fall, whereas a fall driven by the deployment of solar panels, wind turbines and batteries is far harder to undo.\n\nIndeed, the report's authors are at pains to warn against premature celebration. “A drop in emissions in one year is not a peak, unless it is driven by structural change,” said Glen Peters, a research professor at the CICERO Centre for International Climate Research. “Accelerated deployment of solar, wind, batteries and electric vehicles are pushing emissions down in dozens of countries, and slowing emissions growth in many more, but the changes are not sufficient to lock in a peak in global emissions.” The caution is reinforced by the figures for total emissions. Once deforestation and other changes in land use are included — emissions that rose this year following major fires in south-east Asia and the further conversion of wild land to agriculture — total carbon dioxide emissions are projected to rise slightly, from 42.8 billion tonnes last year to 43.3 billion tonnes in 2026. The fossil fuel decline, in other words, has been more than offset by the destruction of the forests that absorb carbon.\n\nThe arithmetic of the remaining carbon budget makes the stakes plain. The scientists estimate that the world can emit only about 150 billion tonnes more carbon dioxide before global heating is likely to exceed 1.5 degrees Celsius above pre-industrial levels permanently — less than four years at current rates. Global temperatures have already exceeded that threshold for more than two years, and an exceptionally strong El Niño could drive atmospheric concentrations of carbon dioxide to record highs in 2027, with the United Kingdom's Met Office forecasting a rise of about 3.51 parts per million at the Mauna Loa Observatory in Hawaii, roughly a third faster than in recent years. The 0.4 per cent fall in fossil fuel emissions is therefore best understood not as a turning point, but as evidence that a turning point is possible — and as a measure of how far there is still to go.",
+      "notes": [
+        {
+          "word": "compile",
+          "pos": "v.",
+          "meaning": "编纂；汇编"
+        },
+        {
+          "word": "urgency",
+          "pos": "n.",
+          "meaning": "紧迫性；急迫"
+        },
+        {
+          "word": "economise",
+          "pos": "v.",
+          "meaning": "节约；节省开支"
+        },
+        {
+          "word": "carbon-intensive",
+          "pos": "adj.",
+          "meaning": "高碳排放的"
+        },
+        {
+          "word": "circumstantial",
+          "pos": "adj.",
+          "meaning": "偶然的；因环境而起的"
+        },
+        {
+          "word": "deliberate",
+          "pos": "adj.",
+          "meaning": "审慎的；有意的"
+        },
+        {
+          "word": "deployment",
+          "pos": "n.",
+          "meaning": "部署；推广使用"
+        },
+        {
+          "word": "premature",
+          "pos": "adj.",
+          "meaning": "过早的；为时过早的"
+        },
+        {
+          "word": "offset",
+          "pos": "v.",
+          "meaning": "抵消；补偿"
+        },
+        {
+          "word": "threshold",
+          "pos": "n.",
+          "meaning": "阈值；临界值"
+        },
+        {
+          "word": "arithmetic",
+          "pos": "n.",
+          "meaning": "计算；数字"
+        },
+        {
+          "word": "conversion",
+          "pos": "n.",
+          "meaning": "转化；转换"
+        },
+        {
+          "word": "soaring",
+          "pos": "adj.",
+          "meaning": "猛涨的；骤升的"
+        },
+        {
+          "word": "reinforce",
+          "pos": "v.",
+          "meaning": "加强；使更有力"
+        }
+      ],
+      "questions": [
+        {
+          "q": "By how much are global fossil fuel carbon dioxide emissions projected to fall in 2026?",
+          "options": [
+            "By 0.4 per cent, to 38.2 billion tonnes.",
+            "By 2 per cent, to 42.8 billion tonnes.",
+            "By 1.3 per cent, to 43.3 billion tonnes.",
+            "By 4.4 per cent, to 150 billion tonnes."
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Which fuel's emissions are forecast to rise in 2026?",
+          "options": [
+            "Oil.",
+            "Natural gas.",
+            "Coal.",
+            "All three fuels."
+          ],
+          "answer": 2
+        },
+        {
+          "q": "According to Glen Peters, when can a one-year drop in emissions be called a peak?",
+          "options": [
+            "When it is reported at a United Nations climate conference.",
+            "When it is driven by structural change.",
+            "When total emissions fall as well as fossil fuel emissions.",
+            "When it is confirmed by more than 140 scientists."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why did total carbon dioxide emissions rise in 2026 despite the fall in fossil fuel emissions?",
+          "options": [
+            "Because China and India both increased their coal use.",
+            "Because emissions from deforestation and land-use change more than offset the decline.",
+            "Because the El Niño raised temperatures around the world.",
+            "Because electric vehicle sales fell sharply during the year."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "China's carbon emissions are expected to fall by close to 1 per cent in 2026.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "India's carbon emissions are projected to fall in 2026.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The remaining carbon budget for limiting warming to 1.5°C is about 150 billion tonnes.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,16 @@
 <script setup>
+import { resolveAudioUrl } from '../../composables/useAudio'
+
+import { useAudioGroup } from '../../composables/useAudioGroup'
 import chapterData from './spelling_convention'
 
+const managedAudio = useAudioGroup()
+
 function play(word) {
-  const audio = document.createElement('audio')
-  audio.src = `179_audios/${word}.mp3`
-  audio.play()
+  const value = Array.isArray(word)
+    ? word[0]
+    : word
+  managedAudio.play(resolveAudioUrl(`179_audios/${value}.mp3`), value)
 }
 
 const keyword = ref('')
@@ -16,12 +22,34 @@ const chapters = [
 ]
 
 const curChapter = computed(() => {
-  const { rows } = chapterData[chapter.value]
-  rows.forEach((e) => {
-    if (typeof e[0] === 'string')
-      e[0] = e[0].split(', ')
+  const ch = chapterData[chapter.value]
+  if (!ch)
+    return ch
+  // 深拷贝 rows 再 split，绝不改写共享数据模块（否则自测页读到数组会崩）
+  const rows = ch.rows.map((row) => {
+    const copy = [...row]
+    if (typeof copy[0] === 'string')
+      copy[0] = copy[0].split(', ')
+    return copy
   })
-  return chapterData[chapter.value]
+  return { ...ch, rows }
+})
+
+// 搜索框：按关键词过滤当前章节，任一单元格包含即命中（忽略大小写）
+const filteredRows = computed(() => {
+  const kw = keyword.value.trim().toLowerCase()
+  const rows = curChapter.value?.rows ?? []
+  if (!kw)
+    return rows
+  return rows.filter(row =>
+    row.some(cell =>
+      String(Array.isArray(cell)
+        ? cell.join(', ')
+        : cell)
+        .toLowerCase()
+        .includes(kw),
+    ),
+  )
 })
 </script>
 
@@ -29,10 +57,10 @@ const curChapter = computed(() => {
   <!-- Card header -->
   <div class="mt-6 items-center justify-between lg:flex">
     <div class="mb-4 lg:mb-0">
-      <h3 class="mb-2 text-xl font-bold text-gray-900 dark:text-white">
+      <h3 class="mb-2 text-xl text-gray-900 font-bold dark:text-white">
         听力真题语料库
       </h3>
-      <span class="text-base font-normal text-gray-500 dark:text-gray-400">包括各种词性、特殊训练</span>
+      <span class="text-base text-gray-500 font-normal dark:text-gray-400">包括各种词性、特殊训练</span>
     </div>
     <div class="items-center sm:flex">
       <div class="flex items-center">
@@ -43,87 +71,121 @@ const curChapter = computed(() => {
           <!-- <option value="">
             全部章节
           </option> -->
-          <option
-            v-for="k in chapters"
-            :key="k"
-            :value="k"
-          >
+          <option v-for="k in chapters" :key="k" :value="k">
             {{ k }}
           </option>
         </select>
         <div class="relative ml-2 flex-1">
-          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-            <svg class="h-4 w-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
-              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+          <div
+            class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3"
+          >
+            <svg
+              class="h-4 w-4 text-gray-500 dark:text-gray-400"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 20 20"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"
+              />
             </svg>
           </div>
           <input
             v-model="keyword"
             type="search"
-            class="block w-full border border-gray-300 rounded-lg bg-gray-50 p-2.5 pl-10 text-sm text-gray-900 dark:border-gray-600 focus:border-blue-500 dark:bg-gray-700 dark:text-white focus:ring-blue-500 dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400" placeholder="Search"
+            class="block w-full border border-gray-300 rounded-lg bg-gray-50 p-2.5 pl-10 text-sm text-gray-900 dark:border-gray-600 focus:border-blue-500 dark:bg-gray-700 dark:text-white focus:ring-blue-500 dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400"
+            placeholder="搜索"
           >
         </div>
       </div>
     </div>
   </div>
   <div class="mt-6">
-    <template v-if="chapter === 'Chapter2 拼写规范'">
+    <template v-if="chapter in chapterData">
       <div class="mb-4 mt-6 items-center justify-between lg:flex">
         <div class="mb-4 lg:mb-0">
-          <h3 class="mb-2 font-bold text-gray-900 dark:text-white">
+          <h3 class="mb-2 text-gray-900 font-bold dark:text-white">
             {{ curChapter.title }}
           </h3>
-          <span class="text-base font-normal text-gray-500 dark:text-gray-400">{{ curChapter.desc }}</span>
+          <span
+            class="text-base text-gray-500 font-normal dark:text-gray-400"
+          >{{ curChapter.desc }}</span>
+          <p
+            v-if="keyword.trim()"
+            class="mt-1 text-xs text-gray-400"
+          >
+            搜索结果序号为原章节序号，可能不连续，并非缺行。
+          </p>
         </div>
       </div>
       <div class="overflow-x-auto rounded-lg">
-      <table class="w-full min-w-[640px] text-left text-sm text-gray-500 dark:text-gray-400">
-        <thead class="bg-gray-50 text-xs uppercase text-gray-700 dark:bg-gray-700 dark:text-gray-400">
-          <tr>
-            <th class="w-0 px-6 py-3">
-              #
-            </th>
-            <th class="w-0">
-              <!-- Pronunciation -->
-            </th>
-            <th
-              v-for="label in curChapter.columns"
-              :key="label"
-              class="w-0 px-6 py-3"
-            >
-              {{ label }}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            v-for="(row, index) in curChapter.rows"
-            :key="row[0]"
-            class="border-b bg-white dark:border-gray-700 dark:bg-gray-800"
+        <table
+          class="min-w-[640px] w-full text-left text-sm text-gray-500 dark:text-gray-400"
+        >
+          <thead
+            class="bg-gray-50 text-xs text-gray-700 uppercase dark:bg-gray-700 dark:text-gray-400"
           >
-            <td class="px-6 py-4">
-              {{ index }}
-            </td>
-            <td class="px-6 py-4">
-              <a href="javascript:;" class="i-carbon-volume-up-filled block" @click="play(row[0])" />
-            </td>
-            <th class="whitespace-nowrap px-6 py-4 font-medium text-gray-900 dark:text-white">
-              <a
-                class="hover:underline"
-                :title="`在剑桥词典中查询 ${row[0][0]}`"
-                :href="`https://dictionary.cambridge.org/dictionary/english-chinese-simplified/${row[0][0]}`"
-                target="_blank"
-              >{{ row[0].join(', ') }}</a>
-            </th>
-            <td class="whitespace-nowrap px-6 py-4 font-medium text-gray-900 dark:text-white">
-              {{ row[1] }}
-            </td>
-            <td class="whitespace-nowrap px-6 py-4">
-              {{ row[2] }}
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            <tr>
+              <th class="w-0 px-6 py-3">
+                #
+              </th>
+              <th class="w-0">
+                <!-- Pronunciation -->
+              </th>
+              <th
+                v-for="label in curChapter.columns"
+                :key="label"
+                class="w-0 px-6 py-3"
+              >
+                {{ label }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="row in filteredRows"
+              :key="row[0].join(', ')"
+              class="border-b bg-white dark:border-gray-700 dark:bg-gray-800"
+            >
+              <td class="px-6 py-4">
+                <!-- 搜索态仍显示原章节序号（非连续）：报告建议的两种做法中，
+                     原序号已有回归测试 pin 住，改连续序号会破测试；此处改
+                     以搜索态提示注明口径，消除“缺行”误读。 -->
+                {{ curChapter.rows.indexOf(row) + 1 }}
+              </td>
+              <td class="px-6 py-4">
+                <a
+                  href="javascript:;"
+                  class="i-carbon-volume-up-filled block"
+                  @click="play(row[0])"
+                />
+              </td>
+              <th
+                class="whitespace-nowrap px-6 py-4 text-gray-900 font-medium dark:text-white"
+              >
+                <a
+                  class="hover:underline"
+                  :title="`在剑桥词典中查询 ${row[0][0]}`"
+                  :href="`https://dictionary.cambridge.org/dictionary/english-chinese-simplified/${row[0][0]}`"
+                  target="_blank" rel="noopener noreferrer"
+                >{{ row[0].join(', ') }}</a>
+              </th>
+              <td
+                class="whitespace-nowrap px-6 py-4 text-gray-900 font-medium dark:text-white"
+              >
+                {{ row[1] }}
+              </td>
+              <td class="whitespace-nowrap px-6 py-4">
+                {{ row[2] }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </template>
     <!-- <table class="w-full text-left text-sm text-gray-500 dark:text-gray-400">
@@ -158,7 +220,7 @@ const curChapter = computed(() => {
           <th scope="row" class="whitespace-nowrap px-6 py-4 font-medium text-gray-900 dark:text-white">
             <a
               :href="`https://dictionary.cambridge.org/dictionary/english-chinese-simplified/${w.word}`"
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
             >{{ w.word }}</a>
           </th>
           <td class="px-6 py-4 italic">

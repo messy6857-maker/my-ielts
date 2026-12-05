@@ -19,7 +19,9 @@ describe('parseExtra', () => {
   })
 
   it('。分隔多个并列条目', () => {
-    const r = parseExtra('horizontal adj. 水平的。broaden sb.\'s horizons 开阔眼界')
+    const r = parseExtra(
+      'horizontal adj. 水平的。broaden sb.\'s horizons 开阔眼界',
+    )
     expect(r).toEqual([
       { word: 'horizontal', pos: 'adj.', meaning: '水平的' },
       { word: 'broaden sb.\'s horizons', pos: '', meaning: '开阔眼界' },
