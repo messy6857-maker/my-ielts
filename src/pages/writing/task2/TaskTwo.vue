@@ -152,7 +152,7 @@ function checklist(s: EssayStats): { ok: boolean, text: string }[] {
       </section>
       <!-- 评分标准 -->
       <div
-        class="mb-6 border border-gray-200 rounded-xl bg-white dark:border-gray-700 dark:bg-gray-800"
+        class="mb-6 card"
       >
         <button
           class="w-full flex items-center justify-between px-5 py-4"
@@ -190,7 +190,7 @@ function checklist(s: EssayStats): { ok: boolean, text: string }[] {
         <div
           v-for="p in TASK2_QUESTIONS"
           :key="p.id"
-          class="flex flex-col border border-gray-200 rounded-xl bg-white p-5 dark:border-gray-700 dark:bg-gray-800"
+          class="flex flex-col card p-5"
         >
           <span
             class="mb-2 w-fit rounded-full bg-purple-100 px-2.5 py-0.5 text-xs text-purple-700 font-bold dark:bg-purple-900/40 dark:text-purple-300"
@@ -215,7 +215,7 @@ function checklist(s: EssayStats): { ok: boolean, text: string }[] {
         <div
           v-for="p in EXTRA_TASK2"
           :key="p.id"
-          class="flex flex-col border border-gray-200 rounded-xl bg-white p-5 dark:border-gray-700 dark:bg-gray-800"
+          class="flex flex-col card p-5"
         >
           <span
             class="mb-2 w-fit rounded-full bg-teal-100 px-2.5 py-0.5 text-xs text-teal-700 font-bold dark:bg-teal-900/40 dark:text-teal-300"
@@ -246,7 +246,7 @@ function checklist(s: EssayStats): { ok: boolean, text: string }[] {
         <div
           v-for="e in history"
           :key="e.id"
-          class="flex items-center gap-3 border border-gray-200 rounded-xl bg-white px-4 py-3 dark:border-gray-700 dark:bg-gray-800"
+          class="flex items-center gap-3 card px-4 py-3"
         >
           <div class="flex-1 text-sm">
             <div class="font-medium dark:text-white">
@@ -287,7 +287,7 @@ function checklist(s: EssayStats): { ok: boolean, text: string }[] {
       <div class="lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">
         <!-- 左：题目（桌面端吸顶，写的时候一直看得见） -->
         <div
-          class="mb-4 border border-gray-200 rounded-xl bg-white p-5 lg:sticky lg:top-20 lg:mb-0 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto dark:border-gray-700 dark:bg-gray-800"
+          class="mb-4 card p-5 lg:sticky lg:top-20 lg:mb-0 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto"
         >
           <div class="mb-1 flex items-center gap-2">
             <span
@@ -396,7 +396,7 @@ function checklist(s: EssayStats): { ok: boolean, text: string }[] {
       </button>
 
       <div
-        class="mb-6 border border-gray-200 rounded-xl bg-white p-6 dark:border-gray-700 dark:bg-gray-800"
+        class="mb-6 card p-6"
       >
         <div class="mb-4 text-sm text-gray-400">
           {{ resultPrompt ? promptTitleCn(resultPrompt) : "" }} ·
@@ -429,7 +429,7 @@ function checklist(s: EssayStats): { ok: boolean, text: string }[] {
       </div>
 
       <div
-        class="mb-6 border border-gray-200 rounded-xl bg-white p-5 dark:border-gray-700 dark:bg-gray-800"
+        class="mb-6 card p-5"
       >
         <h4 class="mb-2 text-sm text-gray-500 font-bold dark:text-gray-400">
           我的作文

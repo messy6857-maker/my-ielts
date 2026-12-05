@@ -136,7 +136,7 @@ function rewrittenParagraphs(text: string): string[] {
       <div
         v-for="r in records"
         :key="r.key"
-        class="border border-gray-200 rounded-xl bg-white dark:border-gray-700 dark:bg-gray-800"
+        class="card"
       >
         <button
           class="w-full flex items-center justify-between px-5 py-4 text-left"

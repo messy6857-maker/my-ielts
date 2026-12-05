@@ -242,14 +242,14 @@ onMounted(loadLists)
 </script>
 
 <template>
-  <div class="px-4 pt-6 2xl:px-0">
-    <div class="mx-auto max-w-2xl text-gray-900 dark:text-white">
+  <div class="page-narrow">
+    <div class="text-gray-900 dark:text-white">
       <!-- 词表列表 -->
       <template v-if="!selected">
         <div class="mb-4 flex items-center gap-3">
           <StudyBack to="/study" label="背单词" />
           <div>
-            <h3 class="text-xl font-bold">
+            <h3 class="page-title">
               我的词表
             </h3>
             <p class="text-sm text-gray-600 dark:text-gray-300">
@@ -277,7 +277,7 @@ onMounted(loadLists)
             v-for="l in lists"
             :key="l.id"
             :data-list="l.id"
-            class="block border border-gray-200 rounded-lg bg-white p-4 text-left shadow-sm dark:border-gray-700 dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700"
+            class="block card p-4 text-left hover:bg-gray-50 dark:hover:bg-gray-700"
             @click="open(l.id)"
           >
             <span class="font-bold">{{ l.name }} →</span>
@@ -332,7 +332,7 @@ onMounted(loadLists)
           </button>
         </div>
 
-        <div class="mb-4 border border-gray-200 rounded-lg bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+        <div class="mb-4 card p-4">
           <div class="mb-3 flex flex-wrap gap-2">
             <button
               v-for="m in ([['paste', '粘贴单词'], ['file', '上传文件'], ['site', '从网站词库里选']] as const)"
@@ -405,7 +405,7 @@ onMounted(loadLists)
           <li
             v-for="(w, i) in selected.words.slice(0, shown)"
             :key="entryId(w.word)"
-            class="flex flex-wrap items-center gap-2 border border-gray-200 rounded-lg bg-white px-3 py-2 dark:border-gray-700 dark:bg-gray-800"
+            class="flex flex-wrap items-center gap-2 card px-3 py-2"
           >
             <span class="font-bold">{{ w.word }}</span>
             <span v-if="w.pos" class="text-sm text-gray-400 italic" style="font-family: times">{{ w.pos }}</span>

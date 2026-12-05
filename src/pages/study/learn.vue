@@ -218,12 +218,12 @@ const SUBTITLE: Record<DeckId, string> = {
       ｜ {{ DECK_META[deck].name }}今日新词 {{ store.dailyCount() }} / {{ store.goal() }}
     </template>
   </StudyCardSession>
-  <div v-else class="px-4 pt-6 2xl:px-0" data-setup>
-    <div class="mx-auto max-w-2xl">
+  <div v-else class="page-narrow" data-setup>
+    <div>
       <div class="mb-4 flex items-center gap-3">
         <StudyBack to="/study" label="背单词" />
         <div>
-          <h3 class="text-xl text-gray-900 font-bold dark:text-white">
+          <h3 class="page-title">
             学新词
           </h3>
           <p class="text-sm text-gray-600 dark:text-gray-300">
@@ -232,7 +232,7 @@ const SUBTITLE: Record<DeckId, string> = {
         </div>
       </div>
 
-      <div class="border border-gray-200 rounded-lg bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800 sm:p-6">
+      <div class="card p-4 sm:p-6">
         <div class="mb-2 text-sm text-gray-700 font-bold dark:text-gray-200">
           词库
         </div>

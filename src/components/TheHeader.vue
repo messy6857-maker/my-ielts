@@ -139,35 +139,36 @@ async function onManualSync() {
   <header>
     <nav
       aria-label="主导航"
-      class="fixed left-0 top-0 z-30 w-full border-b border-gray-200 bg-white px-4 py-3 dark:border-gray-700 dark:bg-gray-800"
+      class="fixed left-0 top-0 z-30 h-16 w-full flex items-center border-b border-gray-200/80 bg-white/85 px-3 backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/85 sm:px-4"
     >
-      <div class="mx-auto max-w-screen-2xl flex items-center justify-between">
+      <div class="mx-auto w-full max-w-screen-2xl flex items-center justify-between">
         <div class="min-w-0 flex flex-1 items-center justify-start">
-          <router-link to="/" class="mr-8 flex shrink-0">
+          <router-link to="/" class="mr-6 flex shrink-0 items-center gap-2 lg:mr-10" aria-label="我的 IELTS 首页">
             <span
-              class="self-center whitespace-nowrap text-xl font-semibold sm:text-2xl dark:text-white"
-            >我的
-              <!-- 320px 实测：logo 与右侧簇交叠约 38px，故 ≤400px 时隐藏后缀 -->
-              <span class="logo-suffix ml-1 text-red-600"> IELTS™</span>
-            </span>
+              class="grid h-8 w-8 place-items-center rounded-lg from-primary-500 to-indigo-600 bg-gradient-to-br text-white shadow-sm"
+              aria-hidden="true"
+            ><i class="i-ph-graduation-cap-fill text-lg" /></span>
+            <span
+              class="whitespace-nowrap text-lg text-gray-900 font-bold tracking-tight dark:text-white"
+            ><!-- 窄屏（≤360px）只留图标 + IELTS，给右侧按钮让位 --><span class="logo-prefix">我的 </span><span class="text-primary-600 dark:text-primary-400">IELTS</span></span>
           </router-link>
           <!-- Desktop menu -->
           <div
             class="hidden min-w-0 w-full items-center justify-between overflow-x-auto lg:order-1 lg:w-auto lg:flex"
           >
             <ul
-              class="mt-4 flex flex-col items-center justify-items-center text-center align-middle text-sm font-medium lg:mt-0 lg:flex-row lg:flex-nowrap space-x-4 xl:space-x-6"
+              class="flex flex-row flex-nowrap items-center gap-1 text-sm font-medium"
             >
               <li v-for="m in menus" :key="m.label" class="shrink-0">
                 <router-link
                   :class="
                     isActive(m.link)
-                      ? 'block flex flex-row items-center whitespace-nowrap rounded text-primary-700 dark:text-primary-500'
-                      : 'block flex flex-row items-center whitespace-nowrap text-gray-700 dark:text-gray-400 hover:text-primary-700 dark:hover:text-white'
+                      ? 'flex flex-row items-center whitespace-nowrap rounded-lg bg-primary-50 px-3 py-2 text-primary-700 dark:bg-primary-500/15 dark:text-primary-300'
+                      : 'flex flex-row items-center whitespace-nowrap rounded-lg px-3 py-2 text-gray-600 transition dark:text-gray-400 hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-800 dark:hover:text-white'
                   "
                   :to="m.link"
                 >
-                  <i class="mr-1 inline-block" :class="m.icon" /> {{ m.label }}
+                  <i class="mr-1.5 inline-block" :class="m.icon" /> {{ m.label }}
                   <span
                     v-if="m.link === '/' && mistakeCount > 0"
                     class="ml-1 rounded-full bg-red-600 px-1.5 py-0.5 text-xs text-white font-bold"
@@ -222,7 +223,7 @@ async function onManualSync() {
               class="mr-1 hidden text-sm text-gray-700 sm:inline dark:text-gray-300"
             >{{ currentUser }}</span>
             <button
-              class="rounded-lg px-3 py-2 text-sm text-gray-500 hover:bg-gray-100 dark:text-gray-400 hover:text-gray-900 focus:ring-4 focus:ring-gray-300 dark:hover:bg-gray-700 dark:hover:text-white dark:focus:ring-gray-600"
+              class="btn-ghost px-3 py-1.5"
               :disabled="loggingOut"
               @click="onLogout"
             >
@@ -232,41 +233,46 @@ async function onManualSync() {
           <router-link
             v-else
             to="/login"
-            class="mr-1 rounded-lg bg-blue-700 px-3 py-2 text-sm text-white font-medium dark:bg-blue-600 hover:bg-blue-800 dark:hover:bg-blue-700"
+            class="mr-1 btn-primary px-3.5 py-1.5"
           >
             登录
           </router-link>
           <router-link
             to="/settings"
             title="设置"
-            class="rounded-lg p-2 text-gray-500 hover:bg-gray-100 dark:text-gray-400 hover:text-gray-900 focus:ring-4 focus:ring-gray-300 dark:hover:bg-gray-700 dark:hover:text-white dark:focus:ring-gray-600"
+            aria-label="设置"
+            class="icon-btn"
           >
-            <div i-carbon-settings />
+            <div i-ph-gear-six text-lg />
           </router-link>
           <a
             href="https://github.com/messy6857-maker/my-ielts"
             target="_blank" rel="noopener noreferrer"
-            class="rounded-lg p-2 text-gray-500 hover:bg-gray-100 dark:text-gray-400 hover:text-gray-900 focus:ring-4 focus:ring-gray-300 dark:hover:bg-gray-700 dark:hover:text-white dark:focus:ring-gray-600"
+            title="GitHub"
+            aria-label="GitHub"
+            class="hidden icon-btn sm:inline-flex"
           >
             <div i-simple-icons-github />
           </a>
           <button
-            class="ml-2 rounded-lg p-2 text-gray-500 hover:bg-gray-100 dark:text-gray-400 hover:text-gray-900 focus:ring-4 focus:ring-gray-300 dark:hover:bg-gray-700 dark:hover:text-white dark:focus:ring-gray-600"
+            class="icon-btn"
+            title="切换深色模式"
+            aria-label="切换深色模式"
             @click="toggleDark()"
           >
-            <div i-carbon-sun dark:i-carbon-moon />
+            <div i-ph-sun text-lg dark:i-ph-moon />
           </button>
 
           <button
             type="button"
-            class="items-center rounded-lg p-2 text-gray-500 md:ml-2 lg:hidden hover:bg-gray-100 dark:text-gray-400 hover:text-gray-900 focus:ring-4 focus:ring-gray-300 dark:hover:bg-gray-700 dark:hover:text-white dark:focus:ring-gray-600"
+            class="icon-btn lg:hidden"
             :aria-expanded="showMobileMenu"
             aria-controls="mobile-menu"
             @click="showMobileMenu = !showMobileMenu"
           >
             <span class="sr-only">{{ showMobileMenu ? '关闭菜单' : '打开菜单' }}</span>
             <svg
-              class="h-6 w-6"
+              class="h-5 w-5"
               aria-hidden="true"
               fill="currentColor"
               viewBox="0 0 20 20"
@@ -282,7 +288,7 @@ async function onManualSync() {
         </div>
       </div>
     </nav>
-    <nav aria-label="移动端菜单" class="bg-white dark:bg-gray-900">
+    <nav aria-label="移动端菜单" class="bg-white shadow-sm dark:bg-gray-900">
       <!-- Mobile menu -->
       <ul
         v-show="showMobileMenu"
@@ -292,7 +298,7 @@ async function onManualSync() {
         <li
           v-for="m in menus"
           :key="m.label"
-          class="block border-b dark:border-gray-700"
+          class="block border-b border-gray-100 dark:border-gray-800"
         >
           <router-link
             class="block px-4 py-3 text-gray-900 lg:px-0 lg:py-0 dark:text-white lg:hover:underline"
@@ -308,7 +314,7 @@ async function onManualSync() {
           </router-link>
         </li>
         <!-- 小屏同步状态行：复用桌面端同一 statusText/needsRelogin，过期时显示“请重新登录”，点按走同一 onManualSync 重登分支 -->
-        <li v-if="currentUser && syncEnabled" class="block border-b dark:border-gray-700">
+        <li v-if="currentUser && syncEnabled" class="block border-b border-gray-100 dark:border-gray-800">
           <button
             type="button"
             class="block px-4 py-3 text-gray-900 lg:px-0 lg:py-0 dark:text-white lg:hover:underline"
@@ -328,7 +334,7 @@ async function onManualSync() {
             {{ needsRelogin ? '请重新登录' : statusText }}
           </button>
         </li>
-        <li v-if="!currentUser" class="block border-b dark:border-gray-700">
+        <li v-if="!currentUser" class="block border-b border-gray-100 dark:border-gray-800">
           <router-link
             class="block px-4 py-3 text-gray-900 lg:px-0 lg:py-0 dark:text-white lg:hover:underline"
             to="/login"
@@ -337,7 +343,7 @@ async function onManualSync() {
             <i class="i-carbon-login mr-1 inline-block" /> 登录
           </router-link>
         </li>
-        <li v-else class="block border-b dark:border-gray-700">
+        <li v-else class="block border-b border-gray-100 dark:border-gray-800">
           <button
             type="button"
             class="block px-4 py-3 text-gray-900 lg:px-0 lg:py-0 dark:text-white lg:hover:underline"
@@ -355,8 +361,8 @@ async function onManualSync() {
 </template>
 
 <style scoped>
-@media (max-width: 400px) {
-  .logo-suffix {
+@media (max-width: 360px) {
+  .logo-prefix {
     display: none;
   }
 }

@@ -27,11 +27,11 @@ function choose(id: TabId) {
 </script>
 
 <template>
-  <div class="px-4 pt-6 2xl:px-0">
-    <div class="mx-auto max-w-3xl">
+  <div class="page-narrow">
+    <div>
       <div class="mb-4 flex items-center gap-3">
         <StudyBack to="/ielts" label="雅思考试" />
-        <h3 class="text-xl text-gray-900 font-bold dark:text-white">
+        <h3 class="page-title">
           做题方法
         </h3>
       </div>
@@ -49,7 +49,7 @@ function choose(id: TabId) {
           {{ t.label }}
         </button>
       </div>
-      <div class="border border-gray-200 rounded-lg bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800 sm:p-6">
+      <div class="card p-4 sm:p-6">
         <ListeningGuide v-if="tab === 'listening'" />
         <ReadingGuide v-else-if="tab === 'reading'" />
         <WritingGuide v-else-if="tab === 'writing'" />

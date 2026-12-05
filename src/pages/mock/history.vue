@@ -67,7 +67,7 @@ async function handleClear() {
       <div
         v-for="(r, i) in records"
         :key="i"
-        class="flex items-center justify-between border border-gray-200 rounded-xl bg-white px-5 py-4 dark:border-gray-700 dark:bg-gray-800"
+        class="flex items-center justify-between card px-5 py-4"
       >
         <div>
           <div class="text-gray-900 font-medium dark:text-white">

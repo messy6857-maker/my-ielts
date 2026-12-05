@@ -489,7 +489,7 @@ defineExpose({ restart })
       </p>
 
       <div v-if="!finished" class="grid grid-cols-4 mb-6 gap-3 text-center">
-        <div class="border border-gray-200 rounded-xl bg-white p-3 dark:border-gray-700 dark:bg-gray-800">
+        <div class="card p-3">
           <div class="mb-1 text-xs text-gray-500">
             本轮剩余
           </div>
@@ -497,7 +497,7 @@ defineExpose({ restart })
             {{ remaining }}
           </div>
         </div>
-        <div class="border border-gray-200 rounded-xl bg-white p-3 dark:border-gray-700 dark:bg-gray-800">
+        <div class="card p-3">
           <div class="mb-1 text-xs text-gray-500">
             认识
           </div>
@@ -505,7 +505,7 @@ defineExpose({ restart })
             {{ stats.known }}
           </div>
         </div>
-        <div class="border border-gray-200 rounded-xl bg-white p-3 dark:border-gray-700 dark:bg-gray-800">
+        <div class="card p-3">
           <div class="mb-1 text-xs text-gray-500">
             不认识
           </div>
@@ -513,7 +513,7 @@ defineExpose({ restart })
             {{ stats.unknown }}
           </div>
         </div>
-        <div class="border border-gray-200 rounded-xl bg-white p-3 dark:border-gray-700 dark:bg-gray-800">
+        <div class="card p-3">
           <div class="mb-1 text-xs text-gray-500">
             模糊
           </div>
@@ -667,7 +667,7 @@ defineExpose({ restart })
                 {{ studying.note }}
               </p>
             </div>
-            <div v-if="studying.remark" class="mb-6 border border-gray-200 rounded-xl bg-white p-4 dark:border-gray-700 dark:bg-gray-800" data-remark>
+            <div v-if="studying.remark" class="mb-6 card p-4" data-remark>
               <div class="mb-2 text-sm text-gray-500 font-bold dark:text-gray-400">
                 📝 备注
               </div>

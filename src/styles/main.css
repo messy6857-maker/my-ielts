@@ -4,6 +4,14 @@ html {
 }
 html.dark {
   background-color: #111827;
+  /* 深色模式下没写颜色的 border（如表格 border-1）默认用 gray-700，避免亮白描边 */
+  --un-default-border-color: #374151;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 #app {

@@ -135,7 +135,7 @@ onUnmounted(() => {
 
     <!-- 阶段控制 -->
     <div
-      class="border border-gray-200 rounded-xl bg-white p-5 dark:border-gray-700 dark:bg-gray-800"
+      class="card p-5"
     >
       <div class="mb-4 flex items-center justify-between">
         <span class="text-sm font-bold dark:text-white">{{ phaseLabel }}</span>

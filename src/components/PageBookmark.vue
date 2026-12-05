@@ -167,7 +167,7 @@ function onRemove(id: string) {
     >
       <button
         type="button"
-        class="border border-gray-200 rounded-full bg-white/90 px-3.5 py-1.5 text-xs text-gray-600 font-medium shadow-md backdrop-blur transition-colors dark:border-gray-600 hover:border-blue-400 dark:bg-gray-800/90 hover:bg-blue-50 dark:text-gray-300 hover:text-blue-700 dark:hover:border-blue-500 dark:hover:bg-blue-900/40 dark:hover:text-blue-300"
+        class="border border-gray-200 rounded-full bg-white/90 px-3.5 py-1.5 text-xs text-gray-600 font-medium shadow-md backdrop-blur transition-colors dark:border-gray-700 hover:border-primary-300 dark:bg-gray-800/90 hover:bg-primary-50 dark:text-gray-300 hover:text-primary-700 dark:hover:border-primary-500/60 dark:hover:bg-primary-500/15 dark:hover:text-primary-300"
         :title="`回到书签 ${i + 1}（页面 ${bookmarkPercent(bm)}% 处）`"
         :aria-label="`回到书签 ${i + 1}`"
         @click="onJump(bm.id)"
@@ -186,23 +186,23 @@ function onRemove(id: string) {
     </div>
     <button
       type="button"
-      class="flex items-center gap-1 rounded-full bg-blue-600 px-3 py-2 text-sm text-white font-medium shadow-lg transition-colors disabled:cursor-not-allowed hover:bg-blue-700 sm:px-4 sm:py-2.5 disabled:opacity-50 disabled:hover:bg-blue-600"
+      class="h-10 w-10 flex items-center justify-center gap-1 border border-gray-200 rounded-full bg-white/90 text-sm text-gray-600 font-medium shadow-md backdrop-blur transition sm:h-auto sm:w-auto disabled:cursor-not-allowed dark:border-gray-700 hover:border-primary-300 dark:bg-gray-800/90 sm:px-3.5 sm:py-2 dark:text-gray-300 hover:text-primary-700 disabled:opacity-50 dark:hover:border-primary-500/60 dark:hover:text-primary-300"
       :title="props.addDisabled ? '文章加载中，加载完成后再加书签' : '在当前位置增加一个书签'"
       aria-label="增加书签"
       :disabled="props.addDisabled"
       @click="onAdd"
     >
-      ＋<span class="hidden sm:inline"> 书签</span><span class="sm:hidden">🔖</span>
+      <i class="i-ph-bookmark-simple-duotone text-base" aria-hidden="true" /><span class="hidden sm:inline">书签</span>
     </button>
     <button
       v-if="showBackToTop"
       type="button"
-      class="flex items-center gap-1 border border-gray-200 rounded-full bg-white/90 px-4 py-2.5 text-sm text-gray-600 font-medium shadow-lg backdrop-blur transition-colors dark:border-gray-600 hover:border-blue-400 dark:bg-gray-800/90 dark:text-gray-300 hover:text-blue-700 dark:hover:border-blue-500 dark:hover:text-blue-300"
+      class="h-10 w-10 flex items-center justify-center gap-1 border border-gray-200 rounded-full bg-white/90 text-sm text-gray-600 font-medium shadow-md backdrop-blur transition sm:h-auto sm:w-auto dark:border-gray-700 hover:border-primary-300 dark:bg-gray-800/90 sm:px-3.5 sm:py-2 dark:text-gray-300 hover:text-primary-700 dark:hover:border-primary-500/60 dark:hover:text-primary-300"
       title="回到页面顶部"
       aria-label="回到顶部"
       @click="backToTop"
     >
-      ↑<span class="hidden sm:inline"> 顶部</span>
+      <i class="i-ph-arrow-up" aria-hidden="true" /><span class="hidden sm:inline">顶部</span>
     </button>
   </div>
 </template>

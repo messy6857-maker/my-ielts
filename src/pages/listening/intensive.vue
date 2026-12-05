@@ -658,7 +658,7 @@ const testLabel = computed(
     <!-- 音频播放器（精听模式显示整段；听写模式隐藏整段控件，改用句级原音） -->
     <div
       v-if="mode === 'intensive'"
-      class="mb-4 border border-gray-200 rounded-xl bg-white p-4 dark:border-gray-700 dark:bg-gray-800"
+      class="mb-4 card p-4"
     >
       <audio
         ref="audioEl"
@@ -708,7 +708,7 @@ const testLabel = computed(
     <!-- 听写模式 -->
     <div
       v-if="mode === 'dictation'"
-      class="mb-4 border border-gray-200 rounded-xl bg-white p-4 dark:border-gray-700 dark:bg-gray-800"
+      class="mb-4 card p-4"
     >
       <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
         <p class="text-sm text-gray-600 dark:text-gray-300">
@@ -883,7 +883,7 @@ const testLabel = computed(
     <!-- 原文对照（精听模式） -->
     <div
       v-if="mode === 'intensive'"
-      class="border border-gray-200 rounded-xl bg-white dark:border-gray-700 dark:bg-gray-800"
+      class="card"
     >
       <button
         class="w-full flex items-center justify-between p-4 text-left"

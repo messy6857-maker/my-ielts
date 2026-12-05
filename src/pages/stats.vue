@@ -175,12 +175,12 @@ const last14Checkin = computed(() => {
 </script>
 
 <template>
-  <div class="px-4 pt-6 2xl:px-0">
-    <div class="mx-auto max-w-screen-xl">
+  <div class="page">
+    <div>
       <div class="mb-4">
         <StudyBack to="/" label="首页" />
       </div>
-      <h1 class="mb-2 text-2xl text-gray-900 font-bold dark:text-white">
+      <h1 class="mb-2 page-title">
         学习统计
       </h1>
       <p class="mb-6 text-sm text-gray-500 dark:text-gray-400">
@@ -191,7 +191,7 @@ const last14Checkin = computed(() => {
       <!-- 今日概览 -->
       <div class="grid mb-6 gap-4 lg:grid-cols-4 sm:grid-cols-2">
         <div
-          class="border border-gray-200 rounded-xl bg-white p-4 dark:border-gray-700 dark:bg-gray-800"
+          class="card p-4"
         >
           <p class="text-sm text-gray-500 dark:text-gray-400">
             今日学习时长
@@ -209,7 +209,7 @@ const last14Checkin = computed(() => {
           </p>
         </div>
         <div
-          class="border border-gray-200 rounded-xl bg-white p-4 dark:border-gray-700 dark:bg-gray-800"
+          class="card p-4"
         >
           <p class="text-sm text-gray-500 dark:text-gray-400">
             连续打卡
@@ -222,7 +222,7 @@ const last14Checkin = computed(() => {
           </p>
         </div>
         <div
-          class="border border-gray-200 rounded-xl bg-white p-4 dark:border-gray-700 dark:bg-gray-800"
+          class="card p-4"
         >
           <p class="text-sm text-gray-500 dark:text-gray-400">
             错词本
@@ -240,7 +240,7 @@ const last14Checkin = computed(() => {
           </p>
         </div>
         <div
-          class="border border-gray-200 rounded-xl bg-white p-4 dark:border-gray-700 dark:bg-gray-800"
+          class="card p-4"
         >
           <p class="text-sm text-gray-500 dark:text-gray-400">
             模考次数
@@ -256,7 +256,7 @@ const last14Checkin = computed(() => {
 
       <!-- 各模块进度 -->
       <section
-        class="mb-6 border border-gray-200 rounded-xl bg-white p-6 dark:border-gray-700 dark:bg-gray-800"
+        class="mb-6 card p-6"
       >
         <h2 class="mb-4 text-lg text-gray-900 font-bold dark:text-white">
           各模块进度
@@ -286,7 +286,7 @@ const last14Checkin = computed(() => {
 
       <!-- 自测正确率 + 每日量 -->
       <section
-        class="mb-6 border border-gray-200 rounded-xl bg-white p-6 dark:border-gray-700 dark:bg-gray-800"
+        class="mb-6 card p-6"
       >
         <h2 class="mb-4 text-lg text-gray-900 font-bold dark:text-white">
           自测正确率
@@ -355,7 +355,7 @@ const last14Checkin = computed(() => {
       <!-- 词汇掌握 + 模考 -->
       <div class="grid mb-6 gap-6 lg:grid-cols-2">
         <section
-          class="border border-gray-200 rounded-xl bg-white p-6 dark:border-gray-700 dark:bg-gray-800"
+          class="card p-6"
         >
           <h2 class="mb-4 text-lg text-gray-900 font-bold dark:text-white">
             词汇掌握（SM-2 现状）
@@ -397,7 +397,7 @@ const last14Checkin = computed(() => {
         </section>
 
         <section
-          class="border border-gray-200 rounded-xl bg-white p-6 dark:border-gray-700 dark:bg-gray-800"
+          class="card p-6"
         >
           <h2 class="mb-4 text-lg text-gray-900 font-bold dark:text-white">
             模考成绩
@@ -457,7 +457,7 @@ const last14Checkin = computed(() => {
       </p>
       <div class="grid gap-6 pb-8 lg:grid-cols-2">
         <section
-          class="border border-gray-200 rounded-xl bg-white p-6 dark:border-gray-700 dark:bg-gray-800"
+          class="card p-6"
         >
           <h2 class="mb-4 text-lg text-gray-900 font-bold dark:text-white">
             错得最多的词
@@ -488,7 +488,7 @@ const last14Checkin = computed(() => {
         </section>
 
         <section
-          class="border border-gray-200 rounded-xl bg-white p-6 dark:border-gray-700 dark:bg-gray-800"
+          class="card p-6"
         >
           <h2 class="mb-4 text-lg text-gray-900 font-bold dark:text-white">
             打卡（最近 14 天）

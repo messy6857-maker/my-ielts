@@ -482,7 +482,7 @@ async function fetchTranscript() {
               class="sticky top-20 z-10 mb-6 lg:top-24 lg:mb-0"
             >
               <div
-                class="border border-gray-200 rounded-xl bg-white p-2 shadow-sm dark:border-gray-700 dark:bg-gray-800"
+                class="card p-2"
               >
                 <img
                   v-if="!partImageFailed[pi]"
