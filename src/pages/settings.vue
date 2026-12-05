@@ -359,87 +359,60 @@ async function onDetect() {
 </script>
 
 <template>
-  <section class="mx-auto mt-4 max-w-2xl border rounded p-4">
-    <h3 class="font-bold">
-      恢复学习备份
-    </h3>
-    <input type="file" accept="application/json,.json" @change="chooseBackup">
-    <label class="my-2 flex gap-2"><input
-      v-model="importGuest"
-      type="checkbox"
-    >读取备份中的游客原始记录</label>
-    <p v-if="importPreview">
-      来源：{{ importPreview.source || "游客" }}；目标：{{
-        currentUser || "当前游客"
-      }}；可合并 {{ Object.keys(importPreview.entries).length }} 条，跳过
-      {{ importPreview.skipped }}
-      条。较新的本机记录及删除标记优先；草稿分别保留。
-    </p>
+  <div class="page-narrow">
     <button
-      v-if="importPreview"
-      class="my-2 rounded bg-blue-600 px-3 py-1 text-white"
-      @click="restoreBackup"
-    >
-      合并到当前身份
-    </button>
-    <p role="status">
-      {{ importMessage }}
-    </p>
-  </section>
-  <div class="mx-auto max-w-2xl px-4 pt-6 2xl:px-0">
-    <button
-      class="mb-4 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-800"
+      class="mb-2 btn-ghost px-2.5 py-1.5 text-gray-500 -ml-2.5 dark:text-gray-400"
       @click="goBack"
     >
-      ← 返回
+      <i class="i-ph-arrow-left" aria-hidden="true" />返回
     </button>
-    <h2 class="mb-6 text-xl font-bold dark:text-white">
+    <h2 class="mb-6 page-title">
       设置
     </h2>
 
     <section
-      class="mb-6 border border-gray-200 rounded-xl p-5 dark:border-gray-700"
+      class="mb-6 card p-5 sm:p-6"
       data-settings-lists
     >
-      <h3 class="mb-2 font-bold">
-        我的词表
+      <h3 class="mb-2 flex items-center gap-2 card-title">
+        <i class="i-ph-folders-duotone text-lg text-primary-500" aria-hidden="true" />我的词表
       </h3>
-      <p class="mb-3 text-sm text-gray-500">
+      <p class="mb-4 text-sm text-gray-500 leading-6 dark:text-gray-400">
         自己建的词表：粘贴、上传单词，或从网站词库里选。建好后在背单词的学新词、复习、练拼写和单词地牢里用。
       </p>
-      <RouterLink to="/study/lists" class="inline-block border rounded px-3 py-2 text-sm">
+      <RouterLink to="/study/lists" class="btn-secondary">
         管理我的词表 →
       </RouterLink>
     </section>
 
     <section
-      class="mb-6 border border-gray-200 rounded-xl p-5 dark:border-gray-700"
+      class="mb-6 card p-5 sm:p-6"
     >
-      <h3 class="mb-2 font-bold">
-        学习记录与朗读
+      <h3 class="mb-2 flex items-center gap-2 card-title">
+        <i class="i-ph-floppy-disk-duotone text-lg text-primary-500" aria-hidden="true" />学习记录与朗读
       </h3>
-      <p class="mb-3 text-sm text-gray-500">
+      <p class="mb-4 text-sm text-gray-500 leading-6 dark:text-gray-400">
         备份包含当前身份的学习记录及作文草稿，不包含密码、登录令牌或 API
         Key。AI评分存档：新版写作保留最近30份、不超过1 MiB；口语与旧版作文评分永久保留，可手动清理。导出后可清理旧存档。
       </p>
-      <button class="mr-3 border rounded px-3 py-2 text-sm" @click="backup">
+      <button class="mr-2 btn-secondary" @click="backup">
         导出学习备份
       </button>
-      <button class="border rounded px-3 py-2 text-sm" @click="cleanupArchives">
+      <button class="btn-secondary" @click="cleanupArchives">
         整理旧评分存档
       </button>
-      <label class="mt-4 block text-sm">每日学习目标
+      <label class="mt-5 block text-sm text-gray-700 dark:text-gray-200">每日学习目标
         <input
           v-model.number="goalMinutesInput"
           type="number"
           min="15"
           max="480"
           step="5"
-          class="ml-2 w-20 border rounded bg-transparent p-2"
+          class="ml-2 w-24 field"
         >
         分钟
       </label>
-      <p class="mt-2 text-xs text-gray-500">
+      <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
         各页计时进度按此目标计算（15–480 分钟，默认 120 分钟），改完立即生效并同步到其他设备。
       </p>
       <div
@@ -487,25 +460,55 @@ async function onDetect() {
           我知道了
         </button>
       </div>
-      <label class="mt-4 block text-sm">朗读偏好
+      <label class="mt-5 block text-sm text-gray-700 dark:text-gray-200">朗读偏好
         <select
           v-model="language"
-          class="ml-2 border rounded bg-transparent p-2"
+          class="ml-2 field"
         >
           <option value="en-US">美式英语</option>
           <option value="en-GB">英式英语</option>
         </select></label>
-      <p class="mt-2 text-xs text-gray-500">
+      <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
         实际声音由浏览器和系统已安装的语音决定。
       </p>
     </section>
-    <div
-      class="card p-6"
-    >
-      <h3 class="mb-1 font-bold dark:text-white">
-        🤖 AI 批改 / 口语评分
+    <section class="mb-6 card p-5 sm:p-6">
+      <h3 class="mb-2 flex items-center gap-2 card-title">
+        <i class="i-ph-upload-simple-duotone text-lg text-primary-500" aria-hidden="true" />恢复学习备份
       </h3>
-      <p class="mb-5 text-sm text-gray-500 dark:text-gray-400">
+      <p class="mb-3 text-sm text-gray-500 dark:text-gray-400">
+        选一个之前导出的备份文件（.json），预览后再合并到当前身份。
+      </p>
+      <input type="file" accept="application/json,.json" class="file-input" @change="chooseBackup">
+      <label class="my-3 flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300"><input
+        v-model="importGuest"
+        type="checkbox"
+      >读取备份中的游客原始记录</label>
+      <p v-if="importPreview" class="rounded-lg bg-gray-50 p-3 text-sm text-gray-600 dark:bg-gray-900/40 dark:text-gray-300">
+        来源：{{ importPreview.source || "游客" }}；目标：{{
+          currentUser || "当前游客"
+        }}；可合并 {{ Object.keys(importPreview.entries).length }} 条，跳过
+        {{ importPreview.skipped }}
+        条。较新的本机记录及删除标记优先；草稿分别保留。
+      </p>
+      <button
+        v-if="importPreview"
+        class="my-3 btn-primary"
+        @click="restoreBackup"
+      >
+        合并到当前身份
+      </button>
+      <p role="status" class="text-sm text-gray-600 dark:text-gray-300">
+        {{ importMessage }}
+      </p>
+    </section>
+    <div
+      class="card p-5 sm:p-6"
+    >
+      <h3 class="mb-2 flex items-center gap-2 card-title">
+        <i class="i-ph-robot-duotone text-lg text-primary-500" aria-hidden="true" />AI 批改 / 口语评分
+      </h3>
+      <p class="mb-5 text-sm text-gray-500 leading-6 dark:text-gray-400">
         填好自己的 Key 后可点“按格式识别服务商”（只在本机看 Key 的格式，不会把 Key 发给任何服务商）；认不出时请手动选服务商、挑模型，再点“测试连接”验证。
         可用于大小作文批改、口语转写评分和每日阅读翻译。
         三项都要填齐（API 地址、密钥、模型）才会启用；未配置时口语页会提示并提供本地 4 项自评清单。
@@ -547,16 +550,16 @@ async function onDetect() {
       </p>
 
       <div class="mb-4">
-        <span class="mb-1 block text-sm font-medium dark:text-gray-200">服务商</span>
+        <span class="mb-1.5 block text-sm text-gray-700 font-medium dark:text-gray-200">服务商</span>
         <div class="flex flex-wrap gap-2">
           <button
             v-for="p in AI_PROVIDERS"
             :key="p.id"
             type="button"
-            class="border rounded-lg px-3 py-1.5 text-sm"
+            class="border rounded-lg px-3 py-1.5 text-sm font-medium transition"
             :class="selectedProvider?.id === p.id
-              ? 'border-blue-600 bg-blue-600 text-white'
-              : 'border-gray-300 dark:border-gray-600 dark:text-white'"
+              ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
+              : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200'"
             @click="selectProvider(p)"
           >
             {{ p.label }}
@@ -569,25 +572,25 @@ async function onDetect() {
       </div>
 
       <label class="mb-4 block">
-        <span class="mb-1 block text-sm font-medium dark:text-gray-200">API 地址</span>
+        <span class="mb-1.5 block text-sm text-gray-700 font-medium dark:text-gray-200">API 地址</span>
         <input
           :value="form.baseUrl"
           placeholder="https://api-cdn.thehive.ai/api/v3"
-          class="w-full border border-gray-300 rounded-lg bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+          class="w-full field"
           @input="onBaseUrlInput"
         >
         <span class="mt-1 block text-xs text-gray-400">地址不带 /chat/completions；中转只允许 Hive、OpenAI、DeepSeek 官方三个域名<span v-if="selectedProvider">；{{ selectedProvider.label }} 的 Key 去 {{ selectedProvider.keyHint }} 拿</span></span>
       </label>
 
       <label class="mb-4 block">
-        <span class="mb-1 block text-sm font-medium dark:text-gray-200">API 密钥</span>
+        <span class="mb-1.5 block text-sm text-gray-700 font-medium dark:text-gray-200">API 密钥</span>
         <div class="relative">
           <input
             v-model="form.apiKey"
             :type="showKey ? 'text' : 'password'"
             placeholder="sk-..."
             autocomplete="off"
-            class="w-full border border-gray-300 rounded-lg bg-white px-3 py-2 pr-12 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+            class="w-full field pr-12"
           >
           <button
             class="absolute right-2 top-1/2 text-xs text-gray-400 -translate-y-1/2 hover:text-gray-600"
@@ -601,11 +604,11 @@ async function onDetect() {
       <div class="mb-4 flex flex-wrap items-center gap-3">
         <button
           type="button"
-          class="rounded-lg bg-blue-600 px-4 py-2 text-sm text-white font-medium hover:bg-blue-700 disabled:opacity-50"
+          class="btn-secondary"
           :disabled="detecting || !form.apiKey.trim()"
           @click="onDetect"
         >
-          {{ detecting ? "识别中…" : "🔍 按格式识别服务商" }}
+          <i class="i-ph-magnifying-glass" aria-hidden="true" />{{ detecting ? "识别中…" : "按格式识别服务商" }}
         </button>
         <span
           v-if="detectMsg"
@@ -615,11 +618,11 @@ async function onDetect() {
       </div>
 
       <div class="mb-4">
-        <span class="mb-1 block text-sm font-medium dark:text-gray-200">模型</span>
+        <span class="mb-1.5 block text-sm text-gray-700 font-medium dark:text-gray-200">模型</span>
         <select
           v-if="providerModels.length"
           :value="modelSelectValue"
-          class="w-full border border-gray-300 rounded-lg bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+          class="w-full field"
           @change="onModelSelect(($event.target as HTMLSelectElement).value)"
         >
           <option
@@ -637,7 +640,7 @@ async function onDetect() {
           v-if="modelSelectValue === '__custom__'"
           v-model="form.model"
           placeholder="输入模型名，如 deepseek-v4-flash"
-          class="mt-2 w-full border border-gray-300 rounded-lg bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+          class="mt-2 w-full field"
         >
         <p v-if="modelOption" class="mt-1 text-xs text-gray-400">
           强度：{{ MODEL_STRENGTH_LABELS[modelOption.strength] }}——{{ modelOption.note }}
@@ -648,10 +651,10 @@ async function onDetect() {
       </div>
 
       <label v-if="showReasoningEffort" class="mb-6 block">
-        <span class="mb-1 block text-sm font-medium dark:text-gray-200">推理强度</span>
+        <span class="mb-1.5 block text-sm text-gray-700 font-medium dark:text-gray-200">推理强度</span>
         <select
           v-model="reasoningEffortInput"
-          class="w-full border border-gray-300 rounded-lg bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+          class="w-full field"
         >
           <option value="low">低——想得少，回答快</option>
           <template v-if="selectedProvider?.id === 'deepseek'">
@@ -668,13 +671,13 @@ async function onDetect() {
 
       <div class="flex flex-wrap items-center gap-3">
         <button
-          class="rounded-xl bg-blue-700 px-5 py-2.5 text-sm text-white font-bold dark:bg-blue-600 hover:bg-blue-800"
+          class="btn-primary px-5"
           @click="onSave"
         >
           保存
         </button>
         <button
-          class="border border-gray-300 rounded-xl px-5 py-2.5 text-sm dark:border-gray-600 dark:text-white"
+          class="btn-secondary px-5"
           :disabled="testing"
           @click="onTest"
         >
@@ -690,3 +693,12 @@ async function onDetect() {
     </div>
   </div>
 </template>
+
+<style scoped>
+.file-input {
+  @apply block w-full text-sm text-gray-500 dark:text-gray-400;
+}
+.file-input::file-selector-button {
+  @apply mr-3 cursor-pointer rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm text-gray-700 font-medium transition hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700;
+}
+</style>

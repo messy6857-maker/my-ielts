@@ -30,6 +30,9 @@ export default defineConfig({
     ['btn-secondary', 'btn border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700'],
     ['btn-ghost', 'btn text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700/60'],
     ['icon-btn', 'inline-flex items-center justify-center rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-700/60 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500'],
+    // 表单控件：输入框 / 下拉框统一样式（宽度按需另加 w-*）
+    ['field', 'rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm transition focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/30 dark:border-gray-600 dark:bg-gray-800 dark:text-white'],
+    ['card-title', 'text-base text-gray-900 font-semibold dark:text-white'],
     ['link', 'text-primary-600 font-medium hover:text-primary-700 hover:underline dark:text-primary-400 dark:hover:text-primary-300'],
   ],
   theme: {

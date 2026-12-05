@@ -298,19 +298,19 @@ function detailLines(detail: string) {
 </script>
 
 <template>
-  <div class="px-4 pt-6 2xl:px-0">
+  <div class="page">
+    <div class="mb-2">
+      <StudyBack to="/" label="首页" />
+    </div>
     <div
       class="card p-4 sm:p-6"
     >
-      <div class="mb-4">
-        <StudyBack to="/" label="首页" />
-      </div>
       <div class="items-center justify-between gap-3 lg:flex">
         <div class="mb-4 lg:mb-0">
-          <h3 class="mb-2 text-xl text-gray-900 font-bold dark:text-white">
+          <h3 class="mb-1.5 page-title">
             错词本
           </h3>
-          <span class="text-base text-gray-500 font-normal dark:text-gray-400">
+          <span class="text-sm text-gray-500 font-normal dark:text-gray-400">
             词汇、模考、听写等记错项会自动收录（共 {{ totalCount }} 个；当前筛选
             {{ filteredItems.length }} 个）
           </span>
@@ -319,7 +319,7 @@ function detailLines(detail: string) {
           <button
             v-if="filteredItems.length > 0 && !isReviewing"
             type="button"
-            class="rounded-lg bg-blue-700 px-5 py-2.5 text-sm text-white font-medium dark:bg-blue-600 hover:bg-blue-800"
+            class="btn-primary"
             @click="startReview(true)"
           >
             只做错题重练（{{ filteredItems.length }}）
@@ -327,7 +327,7 @@ function detailLines(detail: string) {
           <button
             v-if="legacyListeningKeys.length > 0"
             type="button"
-            class="rounded-lg bg-amber-100 px-5 py-2.5 text-sm text-amber-800 font-medium dark:bg-amber-900/30 dark:text-amber-200"
+            class="btn bg-amber-100 text-amber-800 dark:bg-amber-500/15 hover:bg-amber-200 dark:text-amber-200"
             @click="confirmClearLegacyListening"
           >
             清理旧听力键（{{ legacyListeningKeys.length }} 条）
@@ -335,7 +335,7 @@ function detailLines(detail: string) {
           <button
             v-if="totalCount > 0"
             type="button"
-            class="rounded-lg bg-gray-200 px-5 py-2.5 text-sm text-gray-700 font-medium dark:bg-gray-700 dark:text-gray-200"
+            class="btn-ghost text-gray-500 hover:text-red-600 dark:hover:text-red-400"
             @click="confirmClearAll"
           >
             清空全部
@@ -346,13 +346,13 @@ function detailLines(detail: string) {
       <!-- filters -->
       <div
         v-if="totalCount > 0 && !isReviewing"
-        class="mt-4 flex flex-wrap gap-3"
+        class="mt-5 flex flex-wrap gap-3 border-t border-gray-100 pt-4 dark:border-gray-700/60"
       >
         <label class="text-sm text-gray-600 dark:text-gray-300">
           分组
           <select
             v-model="filterModule"
-            class="ml-2 border border-gray-300 rounded-lg bg-white px-2 py-1.5 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+            class="ml-2 field py-1.5"
           >
             <option value="all">
               全部
@@ -373,7 +373,7 @@ function detailLines(detail: string) {
           套卷
           <select
             v-model="filterTestId"
-            class="ml-2 border border-gray-300 rounded-lg bg-white px-2 py-1.5 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+            class="ml-2 field py-1.5"
           >
             <option value="all">
               全部套卷
@@ -390,7 +390,7 @@ function detailLines(detail: string) {
           Part
           <select
             v-model="filterPart"
-            class="ml-2 border border-gray-300 rounded-lg bg-white px-2 py-1.5 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+            class="ml-2 field py-1.5"
           >
             <option value="all">
               全部 Part
@@ -405,7 +405,7 @@ function detailLines(detail: string) {
       <!-- 复习模式 -->
       <div v-if="isReviewing && reviewItem" class="mt-6">
         <div
-          class="mx-auto max-w-xl border border-gray-200 rounded-xl bg-gray-50 p-6 text-center dark:border-gray-700 dark:bg-gray-900 sm:p-8"
+          class="mx-auto max-w-xl border border-gray-200/80 rounded-2xl bg-gray-50/70 p-6 text-center dark:border-gray-700/60 dark:bg-gray-900/40 sm:p-8"
         >
           <div class="mb-2 text-xs text-gray-500 tracking-wider uppercase">
             {{ MISTAKE_MODULE_LABEL[reviewItem.module] || reviewItem.module }} · 剩余
@@ -429,7 +429,7 @@ function detailLines(detail: string) {
             <audio ref="reviewAudioEl" class="hidden" preload="none" />
             <button
               type="button"
-              class="rounded-lg bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700"
+              class="btn-primary"
               @click="playReviewAudio"
             >
               播放听力原音
@@ -459,12 +459,12 @@ function detailLines(detail: string) {
               autocomplete="off"
               spellcheck="false"
               :placeholder="isMockItem(reviewItem) ? '输入正确答案（选项字母或原文）' : '输入这个单词'"
-              class="flex-1 border border-gray-300 rounded-lg bg-white p-2.5 text-gray-900 dark:border-gray-600 focus:border-blue-500 dark:bg-gray-700 dark:text-white focus:ring-blue-500"
+              class="flex-1 field px-3 py-2.5 text-base"
               @keydown.enter="submitAnswer"
             >
             <button
               type="button"
-              class="rounded-lg bg-blue-700 px-5 py-2.5 text-sm text-white font-medium dark:bg-blue-600 hover:bg-blue-800"
+              class="btn-primary px-5"
               @click="submitAnswer"
             >
               确认
@@ -488,7 +488,7 @@ function detailLines(detail: string) {
       <!-- 列表模式 -->
       <div v-else class="mt-6">
         <div v-if="totalCount === 0" class="py-16 text-center text-gray-400">
-          <i class="i-carbon-notebook mx-auto mb-4 block text-5xl" />
+          <span class="tile mx-auto mb-4 h-14 w-14 rounded-2xl tile-emerald text-3xl" aria-hidden="true"><i class="i-ph-check-circle-duotone" /></span>
           <p>
             错词本还是空的。词汇 / 打字 / 听力 179 / 模考 / 听写 / 写作练习里记错后会自动收录。
           </p>
@@ -501,7 +501,7 @@ function detailLines(detail: string) {
         </div>
         <template v-for="group in pagedGrouped" :key="group.module">
           <div class="mb-2 mt-6 flex items-center justify-between">
-            <h4 class="text-lg text-gray-900 font-bold dark:text-white">
+            <h4 class="card-title">
               {{ group.label }}（{{ group.total }}）
             </h4>
             <button
@@ -511,12 +511,12 @@ function detailLines(detail: string) {
               清空本组
             </button>
           </div>
-          <div class="overflow-x-auto rounded-lg">
+          <div class="overflow-x-auto border border-gray-100 rounded-lg dark:border-gray-700/60">
             <table
               class="w-full text-left text-sm text-gray-500 dark:text-gray-400"
             >
               <thead
-                class="bg-gray-50 text-xs text-gray-700 uppercase dark:bg-gray-700 dark:text-gray-400"
+                class="bg-gray-50 text-xs text-gray-500 font-medium dark:bg-gray-900/40 dark:text-gray-400"
               >
                 <tr>
                   <th class="px-4 py-3 sm:px-6">
@@ -538,7 +538,7 @@ function detailLines(detail: string) {
                 <tr
                   v-for="item in group.items"
                   :key="item.key"
-                  class="border-b bg-white dark:border-gray-700 dark:bg-gray-800"
+                  class="border-b border-gray-100 bg-white transition last:border-b-0 dark:border-gray-700/60 dark:bg-gray-800 hover:bg-gray-50/70 dark:hover:bg-gray-700/30"
                 >
                   <td
                     class="px-4 py-4 text-gray-900 font-medium sm:px-6 dark:text-white"
@@ -601,7 +601,7 @@ function detailLines(detail: string) {
           >
             <span class="text-gray-500 dark:text-gray-400">本组还有 {{ group.hidden }} 条未显示</span>
             <button
-              class="border border-gray-300 rounded-lg px-4 py-2 dark:border-gray-600 dark:text-white"
+              class="btn-secondary"
               @click="showMore(group.module)"
             >
               再显示 {{ Math.min(PAGE_SIZE, group.hidden) }} 条
