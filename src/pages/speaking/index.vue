@@ -206,10 +206,10 @@ function tabBtn(t: Tab) {
           <button
             v-for="c in p2Categories"
             :key="c"
-            class="rounded-full px-3 py-1 text-xs font-bold transition"
+            class="rounded-full px-3 py-1 text-xs font-medium transition"
             :class="
               p2Category === c
-                ? 'bg-amber-500 text-white'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'bg-white text-gray-600 ring-1 ring-gray-200 hover:text-gray-900 hover:ring-gray-300 dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-700 dark:hover:text-white'
             "
             @click="p2Category = c"
@@ -224,10 +224,10 @@ function tabBtn(t: Tab) {
           <button
             v-for="card in p2Filtered"
             :key="card.id"
-            class="card p-4 text-left hover:border-amber-400 hover:shadow-sm"
+            class="card p-4 text-left transition hover:border-primary-300 hover:shadow-md dark:hover:border-primary-500/50"
             @click="activeCard = card"
           >
-            <div class="mb-1 text-xs text-amber-600 dark:text-amber-400">
+            <div class="mb-1 text-xs text-primary-600 font-medium dark:text-primary-400">
               {{ card.category }}
             </div>
             <div class="text-sm font-bold leading-6 dark:text-white">

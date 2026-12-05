@@ -158,15 +158,15 @@ function checklist(s: EssayStats): { ok: boolean, text: string }[] {
           class="w-full flex items-center justify-between px-5 py-4"
           @click="showGuide = !showGuide"
         >
-          <span class="font-bold dark:text-white">📏 雅思大作文四项评分标准
+          <span class="flex flex-wrap items-center gap-x-1.5 text-left font-bold dark:text-white"><i class="i-ph-ruler-duotone text-lg text-primary-500" aria-hidden="true" />雅思大作文四项评分标准
             <span class="text-xs text-gray-400 font-normal">（了解规则才能拿分）</span></span>
-          <span class="text-gray-400">{{ showGuide ? "▲" : "▼" }}</span>
+          <i class="i-ph-caret-down shrink-0 text-gray-400 transition-transform" :class="showGuide ? 'rotate-180' : ''" aria-hidden="true" />
         </button>
         <div v-if="showGuide" class="grid gap-4 px-5 pb-5 md:grid-cols-2">
           <div
             v-for="g in TASK2_GUIDE"
             :key="g.title"
-            class="rounded-lg bg-gray-50 p-4 dark:bg-gray-700/50"
+            class="rounded-lg bg-gray-50 p-4 dark:bg-gray-900/40"
           >
             <div class="mb-2 text-sm font-bold dark:text-white">
               {{ g.title }}
@@ -180,8 +180,8 @@ function checklist(s: EssayStats): { ok: boolean, text: string }[] {
         </div>
       </div>
 
-      <p class="mb-4 text-sm text-gray-500 dark:text-gray-400">
-        📚 剑桥真题（剑18–剑21，共 16 题）· 建议 40 分钟、250+ 词
+      <p class="mb-4 flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
+        <i class="i-ph-books-duotone shrink-0 text-base text-primary-500" aria-hidden="true" />剑桥真题（剑18–剑21，共 16 题）· 建议 40 分钟、250+ 词
       </p>
       <h3 class="mb-3 text-lg font-bold dark:text-white">
         选择一道题开始写作
@@ -190,7 +190,7 @@ function checklist(s: EssayStats): { ok: boolean, text: string }[] {
         <div
           v-for="p in TASK2_QUESTIONS"
           :key="p.id"
-          class="flex flex-col card p-5"
+          class="flex flex-col card p-5 transition hover:border-primary-300 hover:shadow-md dark:hover:border-primary-500/50"
         >
           <span
             class="mb-2 w-fit rounded-full bg-purple-100 px-2.5 py-0.5 text-xs text-purple-700 font-bold dark:bg-purple-900/40 dark:text-purple-300"
@@ -199,23 +199,23 @@ function checklist(s: EssayStats): { ok: boolean, text: string }[] {
             {{ p.promptCn }}
           </div>
           <button
-            class="rounded-lg bg-purple-700 px-4 py-2 text-sm text-white font-medium dark:bg-purple-600 hover:bg-purple-800"
+            class="w-full btn-secondary"
             @click="startWrite(p)"
           >
-            开始写作
+            <i class="i-ph-pencil-simple-line" aria-hidden="true" />开始写作
           </button>
         </div>
       </div>
 
-      <h3 class="mb-3 text-lg font-bold dark:text-white">
-        📝 更多真题
+      <h3 class="mb-3 flex flex-wrap items-center gap-x-1.5 text-lg font-bold dark:text-white">
+        <i class="i-ph-note-pencil-duotone text-primary-500" aria-hidden="true" />更多真题
         <span class="text-sm text-gray-400 font-normal">（剑14/15/17，共 12 题）</span>
       </h3>
       <div class="grid mb-8 gap-4 lg:grid-cols-3 md:grid-cols-2">
         <div
           v-for="p in EXTRA_TASK2"
           :key="p.id"
-          class="flex flex-col card p-5"
+          class="flex flex-col card p-5 transition hover:border-primary-300 hover:shadow-md dark:hover:border-primary-500/50"
         >
           <span
             class="mb-2 w-fit rounded-full bg-teal-100 px-2.5 py-0.5 text-xs text-teal-700 font-bold dark:bg-teal-900/40 dark:text-teal-300"
@@ -224,10 +224,10 @@ function checklist(s: EssayStats): { ok: boolean, text: string }[] {
             {{ p.promptCn }}
           </div>
           <button
-            class="rounded-lg bg-teal-700 px-4 py-2 text-sm text-white font-medium dark:bg-teal-600 hover:bg-teal-800"
+            class="w-full btn-secondary"
             @click="startWrite(p)"
           >
-            开始写作
+            <i class="i-ph-pencil-simple-line" aria-hidden="true" />开始写作
           </button>
         </div>
       </div>

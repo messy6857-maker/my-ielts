@@ -123,15 +123,18 @@ const filteredRows = computed(() => {
           </p>
         </div>
       </div>
+      <p class="mb-2 flex items-center gap-1 text-xs text-gray-400 sm:hidden">
+        <i class="i-ph-hand-swipe-left inline-block" aria-hidden="true" />表格可左右滑动，查看完整内容
+      </p>
       <div class="overflow-x-auto rounded-lg">
         <table
-          class="min-w-[640px] w-full text-left text-sm text-gray-500 dark:text-gray-400"
+          class="min-w-[720px] w-full text-left text-sm text-gray-500 dark:text-gray-400"
         >
           <thead
             class="bg-gray-50 text-xs text-gray-700 uppercase dark:bg-gray-900/50 dark:text-gray-400"
           >
             <tr>
-              <th class="w-0 px-6 py-3">
+              <th class="w-0 px-3 py-3 sm:px-6">
                 #
               </th>
               <th class="w-0">
@@ -140,7 +143,7 @@ const filteredRows = computed(() => {
               <th
                 v-for="label in curChapter.columns"
                 :key="label"
-                class="w-0 px-6 py-3"
+                class="w-0 px-3 py-3 sm:px-6"
               >
                 {{ label }}
               </th>
@@ -152,13 +155,13 @@ const filteredRows = computed(() => {
               :key="row[0].join(', ')"
               class="border-b bg-white dark:border-gray-700 dark:bg-gray-800"
             >
-              <td class="px-6 py-4">
+              <td class="px-3 py-3 sm:px-6 sm:py-4">
                 <!-- 搜索态仍显示原章节序号（非连续）：报告建议的两种做法中，
                      原序号已有回归测试 pin 住，改连续序号会破测试；此处改
                      以搜索态提示注明口径，消除“缺行”误读。 -->
                 {{ curChapter.rows.indexOf(row) + 1 }}
               </td>
-              <td class="px-6 py-4">
+              <td class="px-3 py-3 sm:px-6 sm:py-4">
                 <a
                   href="javascript:;"
                   class="i-carbon-volume-up-filled block"
@@ -166,7 +169,7 @@ const filteredRows = computed(() => {
                 />
               </td>
               <th
-                class="whitespace-nowrap px-6 py-4 text-gray-900 font-medium dark:text-white"
+                class="whitespace-nowrap px-3 py-3 text-gray-900 font-medium sm:px-6 sm:py-4 dark:text-white"
               >
                 <a
                   class="hover:underline"
@@ -176,11 +179,11 @@ const filteredRows = computed(() => {
                 >{{ row[0].join(', ') }}</a>
               </th>
               <td
-                class="whitespace-nowrap px-6 py-4 text-gray-900 font-medium dark:text-white"
+                class="whitespace-nowrap px-3 py-3 text-gray-900 font-medium sm:px-6 sm:py-4 dark:text-white"
               >
                 {{ row[1] }}
               </td>
-              <td class="whitespace-nowrap px-6 py-4">
+              <td class="whitespace-nowrap px-3 py-3 sm:px-6 sm:py-4">
                 {{ row[2] }}
               </td>
             </tr>
@@ -191,45 +194,45 @@ const filteredRows = computed(() => {
     <!-- <table class="w-full text-left text-sm text-gray-500 dark:text-gray-400">
       <thead class="bg-gray-50 text-xs uppercase text-gray-700 dark:bg-gray-700 dark:text-gray-400">
         <tr>
-          <th class="w-0 px-6 py-3">
+          <th class="w-0 px-3 py-3 sm:px-6">
             #
           </th>
-          <th class="w-0 px-6 py-3" />
-          <th scope="col" class="w-0 px-6 py-3">
+          <th class="w-0 px-3 py-3 sm:px-6" />
+          <th scope="col" class="w-0 px-3 py-3 sm:px-6">
             考点词
           </th>
-          <th scope="col" class="w-0 px-6 py-3">
+          <th scope="col" class="w-0 px-3 py-3 sm:px-6">
             词性
           </th>
-          <th scope="col" class="w-80 px-6 py-3">
+          <th scope="col" class="min-w-[8rem] px-3 py-3 sm:w-80 sm:px-6">
             词义
           </th>
-          <th scope="col" class="px-6 py-3">
+          <th scope="col" class="px-3 py-3 sm:px-6">
             同义替换
           </th>
         </tr>
       </thead>
       <tbody>
         <tr v-for="w in ws" :key="w.index" class="border-b bg-white dark:border-gray-700 dark:bg-gray-800">
-          <td class="px-6 py-4">
+          <td class="px-3 py-3 sm:px-6 sm:py-4">
             {{ w.index }}
           </td>
-          <td class="px-6 py-4">
+          <td class="px-3 py-3 sm:px-6 sm:py-4">
             <a href="javascript:;" class="i-carbon-volume-up-filled block" @click="play(w.word)" />
           </td>
-          <th scope="row" class="whitespace-nowrap px-6 py-4 font-medium text-gray-900 dark:text-white">
+          <th scope="row" class="whitespace-nowrap px-3 py-3 sm:px-6 sm:py-4 font-medium text-gray-900 dark:text-white">
             <a
               :href="`https://dictionary.cambridge.org/dictionary/english-chinese-simplified/${w.word}`"
               target="_blank" rel="noopener noreferrer"
             >{{ w.word }}</a>
           </th>
-          <td class="px-6 py-4 italic">
+          <td class="px-3 py-3 sm:px-6 sm:py-4 italic">
             {{ w.type }}
           </td>
-          <td class="px-6 py-4">
+          <td class="px-3 py-3 sm:px-6 sm:py-4">
             {{ w.meaning }}
           </td>
-          <td class="px-6 py-4">
+          <td class="px-3 py-3 sm:px-6 sm:py-4">
             {{ w.replace.join(', ') }}
           </td>
         </tr>
