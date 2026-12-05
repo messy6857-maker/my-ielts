@@ -128,3 +128,13 @@ body {
     transition: none;
   }
 }
+
+/* 听力模考页、听力精听页挂上 body.listening-sticky-page：App 的两层内容容器改为
+   overflow 可见，让 window 成为滚动容器，页面里的 sticky 定位才能可靠生效
+   （sticky 相对最近的滚动祖先）。 */
+body.listening-sticky-page #app > div.flex {
+  overflow: visible;
+}
+body.listening-sticky-page #app > div.flex > div.overflow-y-auto {
+  overflow-y: visible;
+}

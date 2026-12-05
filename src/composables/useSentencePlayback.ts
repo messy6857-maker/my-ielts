@@ -16,6 +16,8 @@ export function useSentencePlayback(options: {
   /** 整段原录音的播放器（点读前先暂停它） */
   audioEl: Ref<HTMLAudioElement | null>
   playbackRate: Ref<number>
+  /** 单句循环：句尾停顿一下再从句首重播，直到手动停止 */
+  loopSentence?: Ref<boolean>
   speakingIndex: Ref<number>
   mediaError: Ref<string>
   ttsError: Ref<string>
@@ -27,6 +29,7 @@ export function useSentencePlayback(options: {
     timingsLoading,
     audioEl,
     playbackRate,
+    loopSentence,
     speakingIndex,
     mediaError,
     ttsError,
@@ -37,9 +40,14 @@ export function useSentencePlayback(options: {
   let sentencePlayGeneration = 0
   let sentenceStopRaf = 0
   let seekController: AbortController | undefined
+  let loopTimer: ReturnType<typeof setTimeout> | undefined
+  let currentRange: { idx: number, start: number, end: number } | null = null
 
   function stopSentenceAudio() {
     sentencePlayGeneration++
+    clearTimeout(loopTimer)
+    loopTimer = undefined
+    currentRange = null
     seekController?.abort()
     seekController = undefined
     if (sentenceStopRaf) {
@@ -88,21 +96,44 @@ export function useSentencePlayback(options: {
         return
       }
       if (sentenceEndAt != null && el.currentTime >= sentenceEndAt - 0.02) {
-        el.pause()
-        try {
-          el.currentTime = sentenceEndAt
-        }
-        catch {
-          /* ignore seek clamp */
-        }
-        sentenceEndAt = null
-        speakingIndex.value = -1
         sentenceStopRaf = 0
+        finishSentence(el, generation)
         return
       }
       sentenceStopRaf = requestAnimationFrame(tick)
     }
     sentenceStopRaf = requestAnimationFrame(tick)
+  }
+
+  // 句尾：停下；开着单句循环就停顿 0.8 秒后从句首再播
+  function finishSentence(el: HTMLAudioElement, generation: number) {
+    el.pause()
+    sentenceEndAt = null
+    const range = currentRange
+    if (loopSentence?.value && range && generation === sentencePlayGeneration) {
+      clearTimeout(loopTimer)
+      loopTimer = setTimeout(() => {
+        if (generation !== sentencePlayGeneration || !loopSentence.value)
+          return
+        try {
+          el.currentTime = range.start
+        }
+        catch {
+          return
+        }
+        sentenceEndAt = range.end
+        el.playbackRate = playbackRate.value
+        armSentenceEndWatch(el, generation)
+        el.play()?.catch(() => {
+          if (generation === sentencePlayGeneration) {
+            stopSentenceAudio()
+            speakingIndex.value = -1
+          }
+        })
+      }, 800)
+      return
+    }
+    speakingIndex.value = -1
   }
 
   async function playOriginalSentence(idx: number, start: number, end: number) {
@@ -122,10 +153,28 @@ export function useSentencePlayback(options: {
     const generation = sentencePlayGeneration
     speakingIndex.value = idx
     sentenceEndAt = end
+    currentRange = { idx, start, end }
     el.playbackRate = playbackRate.value
+    // iPhone/iPad 的 Safari 和部分安卓 WebView：隐藏的 <audio> 不会自己加载，
+    // 而且 play() 必须在点击当下同步调用才算用户操作。还没加载好时先静音
+    // play() 一下解锁并触发加载，等能定位了再跳到句首、取消静音正式播放。
+    let unlocking = false
+    if (el.readyState < HTMLMediaElement.HAVE_METADATA) {
+      unlocking = true
+      el.muted = true
+      try {
+        el.play()?.catch(() => {})
+      }
+      catch {
+        /* ignore */
+      }
+    }
     const ready = await whenAudioSeekable(el, controller.signal)
     if (generation !== sentencePlayGeneration || sentenceAudioEl.value !== el)
       return
+    if (unlocking)
+      el.pause()
+    el.muted = false
     if (!ready) {
       sentenceEndAt = null
       speakingIndex.value = -1
@@ -157,13 +206,11 @@ export function useSentencePlayback(options: {
   function onSentenceTimeUpdate() {
     const el = sentenceAudioEl.value
     if (el && sentenceEndAt != null && el.currentTime >= sentenceEndAt - 0.02) {
-      el.pause()
-      sentenceEndAt = null
-      speakingIndex.value = -1
       if (sentenceStopRaf) {
         cancelAnimationFrame(sentenceStopRaf)
         sentenceStopRaf = 0
       }
+      finishSentence(el, sentencePlayGeneration)
     }
   }
 

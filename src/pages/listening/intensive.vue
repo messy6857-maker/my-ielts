@@ -101,6 +101,12 @@ const sentenceEntries = computed(() =>
 const sentences = computed(() => sentenceEntries.value.map(x => x.display))
 const audioEl = ref<HTMLAudioElement | null>(null)
 const playbackRate = ref(1)
+const rateOptions = [0.75, 1, 1.25, 1.5]
+// 单句循环：点读/听写播完一句后停顿一下自动重播，直到点停止
+const loopSentence = ref(false)
+// 整段播放时跟读高亮：原录音正在播哪一句
+const followIndex = ref(-1)
+const transcriptListEl = ref<HTMLElement | null>(null)
 // 句级原音时间：[start, end, status]，status 为 ok/weak（播原音）、
 // tts（无时间，走浏览器朗读并标注）、skip（无可播内容，不配按钮）
 function sentenceTiming(idx: number): SentenceTiming | undefined {
@@ -161,6 +167,7 @@ const {
   timingsLoading,
   audioEl,
   playbackRate,
+  loopSentence,
   speakingIndex,
   mediaError,
   ttsError,
@@ -505,6 +512,7 @@ watch(
     cancelSpeech()
     stopSentenceAudio()
     speakingIndex.value = -1
+    followIndex.value = -1
     showTranscript.value = false
     loadTranscript()
     loadTimingsForSelection()
@@ -556,6 +564,8 @@ watch(mode, stopSentence)
 
 onMounted(() => {
   timer.start()
+  // 让整段播放器能吸顶（见 main.css 的 listening-sticky-page）
+  document.body.classList.add('listening-sticky-page')
 })
 
 // 离页时停掉 TTS 与原录音，避免后台继续出声
@@ -567,6 +577,7 @@ onUnmounted(() => {
   stopSentenceAudio()
   speakingIndex.value = -1
   timer.pause()
+  document.body.classList.remove('listening-sticky-page')
 })
 
 function setRate(r: number) {
@@ -575,6 +586,71 @@ function setRate(r: number) {
     audioEl.value.playbackRate = r
   if (sentenceAudioEl.value)
     sentenceAudioEl.value.playbackRate = r
+}
+
+// 整段播放到哪一句：取开始时间不晚于当前时间的最后一句（ok/weak 才有时间）
+function sentenceAt(time: number): number {
+  let found = -1
+  for (let i = 0; i < sentenceEntries.value.length; i++) {
+    const timing = sentenceTiming(i)
+    if (!prefersOriginalAudio(timing))
+      continue
+    if (timing![0]! <= time + 0.05) {
+      found = time < timing![1]! + 1.5
+        ? i
+        : -1
+    }
+    else {
+      break
+    }
+  }
+  return found
+}
+
+function onMainTimeUpdate() {
+  const el = audioEl.value
+  if (!el)
+    return
+  const idx = el.paused && el.currentTime === 0
+    ? -1
+    : sentenceAt(el.currentTime)
+  if (idx === followIndex.value)
+    return
+  followIndex.value = idx
+  if (idx < 0 || el.paused || !showTranscript.value)
+    return
+  // 跟读时把当前句滚到可见处（只在它跑出视野时才滚，不打扰手动翻看）
+  const row = transcriptListEl.value?.querySelector<HTMLElement>(`[data-sentence="${idx}"]`)
+  if (!row)
+    return
+  const rect = row.getBoundingClientRect()
+  if (rect.top < 200 || rect.bottom > window.innerHeight - 40)
+    row.scrollIntoView({ block: 'center', behavior: 'smooth' })
+}
+
+// 点句子文字：整段播放器跳到这一句接着往下播
+function seekMainTo(idx: number) {
+  const timing = sentenceTiming(idx)
+  const el = audioEl.value
+  if (!el || !prefersOriginalAudio(timing))
+    return
+  stopSentence()
+  try {
+    el.currentTime = Math.max(0, timing![0]!)
+  }
+  catch {
+    return
+  }
+  followIndex.value = idx
+  el.playbackRate = playbackRate.value
+  el.play()?.catch(() => {
+    mediaError.value = '原音播放失败，请检查网络后重试'
+  })
+}
+
+// 剑 20 原文的说话人写成 “Speaker 1 (Tamara)”：显示时只留括号里的名字
+function speakerLabel(speaker: string) {
+  return speaker.match(/^Speaker(?:\s+\d+)?\s*\(([^)]+)\)$/i)?.[1] ?? speaker
 }
 
 const testLabel = computed(
@@ -656,32 +732,37 @@ const testLabel = computed(
     </div>
 
     <!-- 音频播放器（精听模式显示整段；听写模式隐藏整段控件，改用句级原音） -->
+    <!-- 整段播放器吸顶：往下翻原文时也能随时暂停、调速 -->
     <div
       v-if="mode === 'intensive'"
-      class="mb-4 card p-4"
+      class="sticky top-16 z-10 mb-4 card p-3 sm:p-4"
     >
       <audio
         ref="audioEl"
         :src="audioSrc"
         controls
-        class="w-full"
+        preload="metadata"
+        class="w-full dark:[color-scheme:dark]"
         @error="mediaError = '音频加载失败，请检查网络后重试'"
         @loadeddata="mediaError = ''"
         @loadedmetadata="setRate(playbackRate)"
         @play="stopSentence()"
+        @timeupdate="onMainTimeUpdate"
+        @seeked="onMainTimeUpdate"
       />
       <!-- 点句原音用独立 audio，避免触发上方播放器的 @play 停句逻辑 -->
       <audio
         ref="sentenceAudioEl"
         :src="audioSrc"
+        preload="metadata"
         class="hidden"
         @timeupdate="onSentenceTimeUpdate"
         @ended="stopSentence"
       />
-      <div class="mt-2 flex items-center gap-2">
+      <div class="mt-2 flex flex-wrap items-center gap-2">
         <span class="text-xs text-gray-500">语速：</span>
         <button
-          v-for="r in [0.75, 1, 1.25, 1.5]"
+          v-for="r in rateOptions"
           :key="r"
           :class="
             playbackRate === r
@@ -693,12 +774,17 @@ const testLabel = computed(
         >
           {{ r }}x
         </button>
+        <label class="ml-auto flex cursor-pointer items-center gap-1.5 text-xs text-gray-600 dark:text-gray-300">
+          <input v-model="loopSentence" type="checkbox" class="accent-blue-600">
+          点读单句循环
+        </label>
       </div>
     </div>
     <audio
       v-else
       ref="sentenceAudioEl"
       :src="audioSrc"
+      preload="metadata"
       class="hidden"
       @timeupdate="onSentenceTimeUpdate"
       @ended="stopSentence"
@@ -763,7 +849,7 @@ const testLabel = computed(
           </button>
           <span class="text-xs text-gray-500">语速：</span>
           <button
-            v-for="r in [0.75, 1, 1.25]"
+            v-for="r in rateOptions"
             :key="r"
             :class="playbackRate === r ? 'bg-blue-600 text-white shadow-sm' : 'bg-white text-gray-600 ring-1 ring-gray-200 hover:text-gray-900 hover:ring-gray-300 dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-700 dark:hover:text-white'"
             class="rounded px-2 py-1 text-xs"
@@ -771,6 +857,10 @@ const testLabel = computed(
           >
             {{ r }}x
           </button>
+          <label class="flex cursor-pointer items-center gap-1.5 text-xs text-gray-600 dark:text-gray-300">
+            <input v-model="loopSentence" type="checkbox" class="accent-blue-600">
+            单句循环
+          </label>
         </div>
         <textarea
           v-model="dictationInput"
@@ -901,9 +991,9 @@ const testLabel = computed(
         <div v-if="loading" class="text-sm text-gray-500">
           加载中…
         </div>
-        <div v-else-if="sentences.length" class="space-y-1">
+        <div v-else-if="sentences.length" ref="transcriptListEl" class="space-y-1">
           <p class="px-2 pb-1 text-xs text-gray-400">
-            🔊 点句播放原录音对应片段；仅个别原录音中找不到的句子会标 TTS 并用系统朗读；无按钮的句暂无可播内容。
+            🔊 只播这一句（可开单句循环）；点句子文字，上方整段录音从这句接着往下播，播到哪句高亮哪句。个别原录音里找不到的句子标 TTS，用系统朗读。
           </p>
           <p v-if="timingsLoading" class="px-2 pb-1 text-xs text-gray-400">
             音频定位加载中，点读按钮稍后出现…
@@ -914,35 +1004,41 @@ const testLabel = computed(
               重试
             </button>
           </p>
-          <div
-            v-for="(entry, i) in sentenceEntries"
-            :key="i"
-            :class="speakingIndex === i ? 'bg-blue-50 dark:bg-blue-900/20' : ''"
-            class="flex items-start gap-2 rounded-lg px-2 py-1.5 hover:bg-gray-50 dark:hover:bg-gray-700/50"
-          >
-            <button
-              v-if="(timingStatus(i) !== 'skip' && timingStatus(i) !== 'loading') || speakingIndex === i"
-              class="mt-0.5 shrink-0 rounded-full p-1 text-gray-400 hover:bg-blue-100 hover:text-blue-600 dark:hover:bg-blue-900"
-              :title="speakingIndex === i ? '停止' : (timingStatus(i) === 'tts' ? '系统朗读（暂无原音时间）' : '播放原音')"
-              @click="speakingIndex === i ? stopSentence() : playSentence(i)"
+          <template v-for="(entry, i) in sentenceEntries" :key="i">
+            <div
+              v-if="timingStatus(i) !== 'skip'"
+              :data-sentence="i"
+              :class="speakingIndex === i || followIndex === i ? 'bg-blue-50 ring-1 ring-blue-200 dark:bg-blue-900/30 dark:ring-blue-800' : 'hover:bg-gray-50 dark:hover:bg-gray-700/50'"
+              class="flex items-start gap-2 rounded-lg px-2 py-1.5"
             >
+              <button
+                v-if="(timingStatus(i) !== 'skip' && timingStatus(i) !== 'loading') || speakingIndex === i"
+                class="mt-0.5 shrink-0 rounded-full p-1 text-gray-400 hover:bg-blue-100 hover:text-blue-600 dark:hover:bg-blue-900"
+                :title="speakingIndex === i ? '停止' : (timingStatus(i) === 'tts' ? '系统朗读（暂无原音时间）' : '播放原音')"
+                @click="speakingIndex === i ? stopSentence() : playSentence(i)"
+              >
+                <span
+                  v-if="speakingIndex === i"
+                  class="block h-4 w-4 text-blue-600"
+                >⏹</span>
+                <span v-else class="i-carbon-volume-up-filled block h-4 w-4" />
+              </button>
               <span
-                v-if="speakingIndex === i"
-                class="block h-4 w-4 text-blue-600"
-              >⏹</span>
-              <span v-else class="i-carbon-volume-up-filled block h-4 w-4" />
-            </button>
-            <span
-              v-if="timingStatus(i) === 'tts'"
-              class="mt-1 shrink-0 text-[10px] text-gray-400"
-            >TTS</span>
-            <p class="text-sm text-gray-800 leading-7 dark:text-gray-200">
-              <span
-                v-if="entry.speaker"
-                class="mr-2 rounded bg-gray-100 px-1 text-xs text-gray-600 font-bold dark:bg-gray-700"
-              >{{ entry.speaker }}</span>{{ entry.text }}
-            </p>
-          </div>
+                v-if="timingStatus(i) === 'tts'"
+                class="mt-1 shrink-0 text-[10px] text-gray-400"
+              >TTS</span>
+              <p
+                class="text-sm text-gray-800 leading-7 dark:text-gray-200"
+                :class="prefersOriginalAudio(sentenceTiming(i)) ? 'cursor-pointer' : ''"
+                @click="seekMainTo(i)"
+              >
+                <span
+                  v-if="entry.speaker"
+                  class="mr-2 rounded bg-gray-100 px-1 text-xs text-gray-600 font-bold dark:bg-gray-700 dark:text-gray-300"
+                >{{ speakerLabel(entry.speaker) }}</span>{{ entry.text }}
+              </p>
+            </div>
+          </template>
         </div>
         <div v-else-if="loadError" class="text-sm text-gray-500">
           原文加载失败，点击重试
