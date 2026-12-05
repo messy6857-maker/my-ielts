@@ -3,6 +3,7 @@ import routes from 'virtual:generated-pages'
 import { createApp } from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
 import App from './App.vue'
+import { installErrorReporter } from './utils/errorReporter'
 import { installRoutePrefetch } from './utils/prefetchRoutes'
 import { registerServiceWorker } from './utils/registerSW'
 
@@ -50,6 +51,7 @@ const router = createRouter({
     return savedPosition ?? { top: 0 }
   },
 })
+installErrorReporter(app, router)
 app.use(router)
 app.mount('#app')
 installRoutePrefetch(router)
