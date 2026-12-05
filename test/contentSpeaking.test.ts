@@ -67,7 +67,7 @@ it('s1: Part2 done stage explains missing transcripts and missing playback', () 
 
 it('s2: speaking prompt and panel state the fluency-from-text limit', () => {
   expect(readFileSync('src/composables/useAISettings.ts', 'utf8')).toContain('丢弃 um/uh 等填充词')
-  expect(readFileSync('src/pages/speaking/AIGradeSpeaking.vue', 'utf8')).toContain('流利度也只按文字稿估算')
+  expect(readFileSync('src/pages/speaking/AIGradeSpeaking.vue', 'utf8')).toContain('流利度只按文字稿估算')
 })
 
 it('s5: speaking tab falls back to part1 on an invalid stored value', () => {

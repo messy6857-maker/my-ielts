@@ -912,7 +912,7 @@ ${SPEAKING_DESCRIPTORS}
 重要说明：
 - 发音(Pronunciation)无法从文字评估，不要打分，overall 按三项综合估算。
 - 转写文本没有标点/大小写问题，不要因此扣分；关注内容、词汇、句式。
-- 注意：语音转写通常会丢弃 um/uh 等填充词，且不记录停顿时长；流利度只能按文字稿的连贯与展开程度估算，不要断言录音中实际的停顿、重复频率。
+- 注意：语音转写通常会丢弃 um/uh 等填充词，且不记录停顿时长。如果给了【录音实测数据】（语速、停顿次数与时长），流利度要结合这些实测数据判断（自然语速约 120-160 词/分钟，频繁超过 1 秒的停顿说明犹豫）；没给实测数据时只能按文字稿的连贯与展开程度估算，不要断言录音中实际的停顿、重复频率。
 - 每项按0.5分制（4.0-9.0）。
 
 严格按以下 JSON 格式返回（不要输出其他内容）：
@@ -971,6 +971,7 @@ export async function gradeSpeakingWithAI(
   question: string,
   transcript: string,
   signal?: AbortSignal,
+  measured?: string,
 ): Promise<AISpeakingResult> {
   const settings = getAISettings()
   if (!hasAISettings())
@@ -978,7 +979,10 @@ export async function gradeSpeakingWithAI(
   const words = transcript.trim().split(/\s+/).filter(Boolean).length
   if (words < 10)
     throw new Error('转写文字太少，无法评分（请说几句完整的英语再试）')
-  const user = `【题目】\n${question}\n\n【考生回答（语音转写）】\n${transcript}`
+  const user = `【题目】\n${question}\n\n【考生回答（语音转写）】\n${transcript}${
+    measured?.trim()
+      ? `\n\n【录音实测数据】\n${measured.trim()}`
+      : ''}`
   const raw = await callChatApi(settings, SPEAKING_SYSTEM_PROMPT, user, signal)
   let parsed: AISpeakingResult
   try {

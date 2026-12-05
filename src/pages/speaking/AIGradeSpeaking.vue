@@ -8,6 +8,7 @@ import {
 } from '~/composables/useAISettings'
 import { readJson, useAuth } from '~/composables/useAuth'
 import { saveAiArchive } from '~/utils/archives'
+import { ieltsRound } from '~/utils/speechAnalysis'
 
 // part 由调用方传入（PartTwoPractice 传 part2；Part 1/3 的 QuestionRecorder 未传，
 // 其调用页不在本次改动范围，缺省为空，但 key 仍凭题目+转写哈希唯一）
@@ -16,8 +17,12 @@ const props = withDefaults(
     question: string
     transcript: string
     part?: string
+    /** 本机录音分析的实测摘要（语速/停顿），一并交给 AI 判流利度 */
+    measured?: string
+    /** 本机估的发音分；有它时额外显示四项总分 */
+    pronunciation?: number | null
   }>(),
-  { part: '' },
+  { part: '', measured: '', pronunciation: null },
 )
 
 const { currentUser, logout } = useAuth()
@@ -115,6 +120,7 @@ async function runGrade() {
       props.question,
       props.transcript,
       controller.signal,
+      props.measured,
     )
     if (
       sequence !== requestId
@@ -160,6 +166,15 @@ const offSync = onSyncApplied(() => {
 onUnmounted(() => {
   invalidate()
   offSync()
+})
+
+// 四项总分：AI 的流利/词汇/语法 + 本机估的发音，按雅思规则取整
+const fullOverall = computed(() => {
+  const r = result.value
+  const p = props.pronunciation
+  if (!r || p == null)
+    return null
+  return ieltsRound((r.scores.fluency + r.scores.lexical + r.scores.grammar + p) / 4)
 })
 
 function scoreColor(s: number) {
@@ -228,7 +243,10 @@ function scoreColor(s: number) {
           {{ result.scores.overall?.toFixed(1) ?? '—' }}
         </div>
         <div class="mt-1 text-xs text-gray-400">
-          AI 预估总分
+          AI 预估总分（不含发音）
+        </div>
+        <div v-if="fullOverall != null" class="mt-1 text-xs text-gray-500 dark:text-gray-400" data-full-overall>
+          加上本机发音估分 {{ pronunciation?.toFixed(1) }}，四项总分约 <b :class="scoreColor(fullOverall)">{{ fullOverall.toFixed(1) }}</b>
         </div>
       </div>
       <div class="grid grid-cols-3 mb-3 gap-2">
@@ -264,7 +282,7 @@ function scoreColor(s: number) {
         <span class="font-bold">📈 提分建议：</span>{{ result.suggestion }}
       </div>
       <p class="mt-2 text-xs text-gray-400">
-        发音项无法从文字转写评估，请回放录音自行检查语调、重音和连读。流利度也只按文字稿估算：转写不记录填充词与停顿时长，请以实际录音为准。AI
+        AI 只读文字稿，不给发音打分，发音看上面的“录音评分”。{{ measured ? '流利度已参考录音实测的语速和停顿。' : '流利度只按文字稿估算，请以实际录音为准。' }}AI
         评分仅供练习参考。
       </p>
     </div>
