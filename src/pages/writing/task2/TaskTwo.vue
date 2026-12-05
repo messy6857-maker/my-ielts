@@ -428,18 +428,8 @@ function checklist(s: EssayStats): { ok: boolean, text: string }[] {
         </p>
       </div>
 
-      <div
-        class="mb-6 card p-5"
-      >
-        <h4 class="mb-2 text-sm text-gray-500 font-bold dark:text-gray-400">
-          我的作文
-        </h4>
-        <p
-          class="whitespace-pre-wrap text-sm text-gray-800 leading-7 dark:text-gray-200"
-        >
-          {{ essayText }}
-        </p>
-      </div>
+      <!-- 我的作文 + 逐句检查（规则检查，不需要 AI） -->
+      <SentenceCheck task="task2" :essay="essayText" />
 
       <AIGradePanel
         v-if="resultQuestion"

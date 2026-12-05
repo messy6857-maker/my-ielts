@@ -24,6 +24,7 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     SectionTabs: typeof import('./src/components/SectionTabs.vue')['default']
+    SentenceCheck: typeof import('./src/components/SentenceCheck.vue')['default']
     SpeakingGuide: typeof import('./src/components/guide/SpeakingGuide.vue')['default']
     StudyBack: typeof import('./src/components/StudyBack.vue')['default']
     StudyCardSession: typeof import('./src/components/StudyCardSession.vue')['default']
