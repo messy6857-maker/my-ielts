@@ -5,9 +5,10 @@ const isWordTable = computed(() => ['/listening/keyword', '/listening/corpus'].i
 </script>
 
 <template>
-  <div class="px-4 pt-6 2xl:px-0">
+  <div class="page-wide">
     <div
-      class="mb-4 card p-4 sm:p-6"
+      class="mb-4"
+      :class="isWordTable ? 'card p-4 sm:p-6' : ''"
     >
       <SectionTabs v-if="isWordTable" group="words" />
       <div v-else class="mb-4">

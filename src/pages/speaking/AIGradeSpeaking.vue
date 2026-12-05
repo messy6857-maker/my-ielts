@@ -235,7 +235,7 @@ function scoreColor(s: number) {
         <div
           v-for="(label, key) in labels"
           :key="key"
-          class="rounded-lg bg-white p-2 text-center dark:bg-gray-700/50"
+          class="rounded-lg bg-white p-2 text-center dark:bg-gray-900/40"
         >
           <div
             class="text-xl font-bold"
@@ -259,7 +259,7 @@ function scoreColor(s: number) {
         </div>
       </div>
       <div
-        class="rounded-lg bg-white p-3 text-xs leading-5 dark:bg-gray-700/50 dark:text-gray-200"
+        class="rounded-lg bg-white p-3 text-xs leading-5 dark:bg-gray-900/40 dark:text-gray-200"
       >
         <span class="font-bold">📈 提分建议：</span>{{ result.suggestion }}
       </div>

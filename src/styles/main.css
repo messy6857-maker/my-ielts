@@ -20,51 +20,49 @@ body {
   flex-direction: column;
 }
 
-.group-color-10 {
-    border-left: 8px solid #c5e4d4;
-}
-.group-color-11 {
-    border-left: 8px solid #fffdd7;
-}
-.group-color-12 {
-    border-left: 8px solid #fae0bf;
-}
-.group-color-13 {
-    border-left: 8px solid #f8c7dc;
-}
-.group-color-14 {
-    border-left: 8px solid #c7cde7;
-}
-
-
+/* 词汇表词群左侧色条：同一组单词同色，相邻组用柔和、可区分的颜色 */
 .group-color-0 {
-    border-left: 8px solid #E63946;
+  border-left: 4px solid #fda4af;
 }
 .group-color-1 {
-    border-left: 8px solid #F1FAEE;
+  border-left: 4px solid #7dd3fc;
 }
 .group-color-2 {
-    border-left: 8px solid #A8DADC;
+  border-left: 4px solid #6ee7b7;
 }
 .group-color-3 {
-    border-left: 8px solid #457B9D;
+  border-left: 4px solid #fcd34d;
 }
 .group-color-4 {
-    border-left: 8px solid #1D3557;
+  border-left: 4px solid #c4b5fd;
 }
-
 .group-color-5 {
-    border-left: 8px solid #355070;
+  border-left: 4px solid #5eead4;
 }
 .group-color-6 {
-    border-left: 8px solid #6d597a;
+  border-left: 4px solid #fdba74;
 }
 .group-color-7 {
-    border-left: 8px solid #b56576;
+  border-left: 4px solid #a5b4fc;
 }
 .group-color-8 {
-    border-left: 8px solid #e56b6f;
+  border-left: 4px solid #bef264;
 }
 .group-color-9 {
-    border-left: 8px solid #eaac8b;
+  border-left: 4px solid #f9a8d4;
+}
+.group-color-10 {
+  border-left: 4px solid #67e8f9;
+}
+.group-color-11 {
+  border-left: 4px solid #fde047;
+}
+.group-color-12 {
+  border-left: 4px solid #f0abfc;
+}
+.group-color-13 {
+  border-left: 4px solid #86efac;
+}
+.group-color-14 {
+  border-left: 4px solid #93c5fd;
 }
