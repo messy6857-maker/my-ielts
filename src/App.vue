@@ -16,6 +16,8 @@ initSingleAudio()
 // 网站更新后，还开着的旧页签提示刷新
 startAppUpdateWatch()
 const updateNoticeClosed = ref(false)
+// 断网提示：网站代码已全部离线缓存，听过的发音也在缓存里；学习记录存在本机，联网后自动同步
+const online = useOnline()
 const { currentUser, loggingOut } = useAuth()
 const router = useRouter()
 const guestPending = ref(false)
@@ -79,6 +81,14 @@ watch(storageFailures, () => {
       </button>。<button class="ml-2 underline" @click="guestNoticeClosed = true">
         暂时关闭
       </button>
+    </p>
+    <p
+      v-if="!online"
+      role="status"
+      class="mx-4 mt-2 flex items-center gap-2 border border-gray-300 rounded bg-gray-50 p-3 text-sm text-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
+    >
+      <span class="i-ph-wifi-slash-duotone shrink-0 text-base" aria-hidden="true" />
+      现在离线：单词、阅读等内容照常可用，没听过的发音和模考音频需要联网。学习进度存在本机，联网后自动同步。
     </p>
     <p
       v-if="appOutdated && !updateNoticeClosed"
