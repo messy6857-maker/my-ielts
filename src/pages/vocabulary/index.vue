@@ -89,12 +89,14 @@ async function loadChapterPayload(chapter = category.value) {
   chapterLoadError.value = false
   loaded.value = false
   try {
+    // 词表和详情（例句、音标等）是两个独立文件，同时开始下载，省一次往返
+    const details = loadVocabularyDetails(chapter).catch(() => null)
     const data = await loadVocabularyChapter(chapter)
     if (seq !== chapterLoadSeq)
       return
     refVocabulary[chapter] = structuredClone(data)
     restoreSpellValues()
-    await loadDetails()
+    await loadDetails(details)
     if (seq === chapterLoadSeq)
       loaded.value = true
   }
@@ -105,11 +107,11 @@ async function loadChapterPayload(chapter = category.value) {
     }
   }
 }
-async function loadDetails() {
+async function loadDetails(pending) {
   const chapter = category.value
   chapterDetailError.value = false
   try {
-    const data = await loadVocabularyDetails(chapter)
+    const data = (pending && await pending) || await loadVocabularyDetails(chapter)
     const cur = refVocabulary[chapter]
     if (!cur?.words?.length)
       return
@@ -474,7 +476,7 @@ function copyAllError() {
 
 <template>
   <p v-if="chapterDetailError" class="m-4 text-amber-700" role="alert">
-    例句加载失败。<button class="underline" @click="loadDetails">
+    例句加载失败。<button class="underline" @click="loadDetails()">
       重试加载
     </button>
   </p>
