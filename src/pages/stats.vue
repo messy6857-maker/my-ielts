@@ -3,6 +3,7 @@ import type { AttemptCount, AttemptRecord } from '../composables/useStats'
 import { onSyncApplied } from '../composables/syncClient'
 import { getMockHistory, isUnanswered } from '../composables/useMockHistory'
 import {
+  fsrsStateOf,
   useCheckin,
   useWordSchedule,
 } from '../composables/useSpacedRepetition'
@@ -16,6 +17,7 @@ import {
   todayStr,
 } from '../composables/useStats'
 import { formatDuration, useStudyTimer } from '../composables/useStudyTimer'
+import { retrievability } from '../utils/fsrs'
 
 const { modules } = useProgress()
 const { mistakes, totalCount: mistakeTotal } = useMistakes()
@@ -101,7 +103,7 @@ const maxDailyAttempts = computed(() =>
   Math.max(1, ...dailyAttempts.value.map(d => d.total)),
 )
 
-// ---- 词汇 SM-2 现状 ----
+// ---- 词汇记忆现状（FSRS） ----
 const vocabStats = computed(() => {
   const list = Object.values(schedules.value)
   const now = Date.now()
@@ -110,6 +112,10 @@ const vocabStats = computed(() => {
     due: list.filter(s => s.dueAt > 0 && s.dueAt <= now).length,
     stable: list.filter(s => s.reps >= 3).length,
     lapses: list.reduce((s, w) => s + w.lapses, 0),
+    // 按 FSRS 估算：现在还记得的比例（已学词平均）
+    retention: list.length
+      ? Math.round(100 * list.reduce((sum, w) => sum + retrievability(Math.max(0, now - (w.dueAt - w.interval * 86400000)) / 86400000, fsrsStateOf(w).s), 0) / list.length)
+      : null,
   }
 })
 
@@ -376,7 +382,7 @@ const last14Checkin = computed(() => {
           class="card p-6"
         >
           <h2 class="mb-4 text-base text-gray-900 font-semibold dark:text-white">
-            词汇掌握（SM-2 现状）
+            词汇掌握（记忆曲线现状）
           </h2>
           <div class="grid grid-cols-2 gap-4 text-center">
             <div>
@@ -412,6 +418,9 @@ const last14Checkin = computed(() => {
               </p>
             </div>
           </div>
+          <p v-if="vocabStats.retention !== null" class="mt-4 text-center text-sm text-gray-500 dark:text-gray-400" data-retention>
+            按记忆模型估算，已学的词现在平均还记得约 <b class="text-gray-900 dark:text-white">{{ vocabStats.retention }}%</b>
+          </p>
         </section>
 
         <section
