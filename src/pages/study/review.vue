@@ -189,12 +189,12 @@ onMounted(load)
     empty-text="选中的词库里没有到期的词了"
     @exit="backToSetup"
   />
-  <div v-else class="px-4 pt-6 2xl:px-0" data-setup>
-    <div class="mx-auto max-w-2xl">
+  <div v-else class="page-narrow" data-setup>
+    <div>
       <div class="mb-4 flex items-center gap-3">
         <StudyBack to="/study" label="背单词" />
         <div>
-          <h3 class="text-xl text-gray-900 font-bold dark:text-white">
+          <h3 class="page-title">
             复习到期的词
           </h3>
           <p class="text-sm text-gray-600 dark:text-gray-300">
@@ -203,7 +203,7 @@ onMounted(load)
         </div>
       </div>
 
-      <div class="border border-gray-200 rounded-lg bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800 sm:p-6">
+      <div class="card p-4 sm:p-6">
         <p v-if="loadError" class="text-sm text-amber-700" role="alert">
           词表加载失败。<button class="underline" @click="load">
             重试

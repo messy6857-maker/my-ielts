@@ -98,11 +98,11 @@ function tabBtn(t: Tab) {
 </script>
 
 <template>
-  <div class="mx-auto max-w-3xl px-4 pt-6 2xl:px-0">
+  <div class="page-narrow">
     <div class="mb-4">
       <StudyBack to="/ielts" label="雅思考试" />
     </div>
-    <h2 class="mb-1 text-xl font-bold dark:text-white">
+    <h2 class="mb-1 page-title">
       口语
     </h2>
     <p class="mb-4 text-sm text-gray-500 dark:text-gray-400">
@@ -165,7 +165,7 @@ function tabBtn(t: Tab) {
         <div
           v-for="t in p1Filtered"
           :key="t.id"
-          class="border border-gray-200 rounded-xl bg-white dark:border-gray-700 dark:bg-gray-800"
+          class="card"
         >
           <button
             class="w-full flex items-center justify-between px-4 py-3 text-left"
@@ -223,7 +223,7 @@ function tabBtn(t: Tab) {
           <button
             v-for="card in p2Filtered"
             :key="card.id"
-            class="border border-gray-200 rounded-xl bg-white p-4 text-left dark:border-gray-700 hover:border-amber-400 dark:bg-gray-800 hover:shadow-sm"
+            class="card p-4 text-left hover:border-amber-400 hover:shadow-sm"
             @click="activeCard = card"
           >
             <div class="mb-1 text-xs text-amber-600 dark:text-amber-400">
@@ -259,7 +259,7 @@ function tabBtn(t: Tab) {
         <div
           v-for="t in p3Filtered"
           :key="t.id"
-          class="border border-gray-200 rounded-xl bg-white dark:border-gray-700 dark:bg-gray-800"
+          class="card"
         >
           <button
             class="w-full flex items-center justify-between px-4 py-3 text-left"

@@ -542,14 +542,14 @@ const modeLabel = computed(() => SPELL_MODES.find(m => m.id === mode.value)!.lab
 </script>
 
 <template>
-  <div class="px-4 pt-6 2xl:px-0">
-    <div class="mx-auto max-w-2xl text-gray-900 dark:text-white">
+  <div class="page-narrow">
+    <div class="text-gray-900 dark:text-white">
       <!-- 选择 -->
       <template v-if="stage === 'setup'">
         <div class="mb-4 flex items-center gap-3" data-setup>
           <StudyBack to="/study" label="背单词" />
           <div>
-            <h3 class="text-xl font-bold">
+            <h3 class="page-title">
               练拼写
             </h3>
             <p class="text-sm text-gray-600 dark:text-gray-300">
@@ -557,7 +557,7 @@ const modeLabel = computed(() => SPELL_MODES.find(m => m.id === mode.value)!.lab
             </p>
           </div>
         </div>
-        <div class="border border-gray-200 rounded-lg bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800 sm:p-6">
+        <div class="card p-4 sm:p-6">
           <p v-if="loadError" class="text-sm text-amber-700" role="alert">
             词表加载失败。<button class="underline" @click="load">
               重试

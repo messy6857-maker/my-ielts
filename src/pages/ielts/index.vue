@@ -8,28 +8,32 @@ const GROUPS = [
     entries: [
       {
         id: 'listening',
-        icon: '🎧',
+        icon: 'i-ph-headphones-duotone',
+        tone: 'tile tile-sky',
         title: '听力',
         desc: '精听练习：逐句精听、听写',
         to: '/listening/intensive',
       },
       {
         id: 'writing',
-        icon: '✍️',
+        icon: 'i-ph-pen-nib-duotone',
+        tone: 'tile tile-amber',
         title: '写作',
         desc: '100 句翻译、大小作文和 AI 批改',
         to: '/writing',
       },
       {
         id: 'speaking',
-        icon: '🎙',
+        icon: 'i-ph-microphone-duotone',
+        tone: 'tile tile-rose',
         title: '口语',
         desc: 'Part 1/2/3 真题，计时录音自测',
         to: '/speaking',
       },
       {
         id: 'grammar',
-        icon: '🧩',
+        icon: 'i-ph-puzzle-piece-duotone',
+        tone: 'tile tile-emerald',
         title: '语法',
         desc: '基础语法讲义和思维导图',
         to: '/grammar',
@@ -41,21 +45,24 @@ const GROUPS = [
     entries: [
       {
         id: 'guide',
-        icon: '🧭',
+        icon: 'i-ph-compass-duotone',
+        tone: 'tile tile-indigo',
         title: '做题方法',
         desc: '听说读写各自的题型和做题技巧',
         to: '/ielts/guide',
       },
       {
         id: 'mock',
-        icon: '⏱',
+        icon: 'i-ph-timer-duotone',
+        tone: 'tile tile-blue',
         title: '限时模考',
         desc: '剑桥 18–21 听力、阅读真题，限时作答',
         to: '/mock/listening-test',
       },
       {
         id: 'records',
-        icon: '📊',
+        icon: 'i-ph-chart-bar-duotone',
+        tone: 'tile tile-violet',
         title: '我的记录',
         desc: '模考成绩和作文、口语批改记录',
         to: '/mock/history',
@@ -66,32 +73,34 @@ const GROUPS = [
 </script>
 
 <template>
-  <div class="px-4 pt-6 2xl:px-0">
-    <div class="mx-auto max-w-2xl">
-      <h3 class="mb-4 text-xl text-gray-900 font-bold dark:text-white">
-        雅思考试
-      </h3>
-      <section v-for="g in GROUPS" :key="g.title" class="mb-6">
-        <h4 class="mb-2 text-sm text-gray-500 font-bold dark:text-gray-400">
-          {{ g.title }}
-        </h4>
-        <div class="grid gap-3 sm:grid-cols-2">
-          <RouterLink
-            v-for="e in g.entries"
-            :key="e.id"
-            :to="e.to"
-            :data-entry="e.id"
-            class="block border border-gray-200 rounded-lg bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700"
-          >
-            <div class="text-gray-900 font-bold dark:text-white">
-              {{ e.icon }} {{ e.title }} →
+  <div class="page">
+    <h1 class="mb-6 page-title">
+      雅思考试
+    </h1>
+    <section v-for="g in GROUPS" :key="g.title" class="mb-8">
+      <h2 class="section-label">
+        {{ g.title }}
+      </h2>
+      <div class="grid gap-4 lg:grid-cols-3 sm:grid-cols-2">
+        <RouterLink
+          v-for="e in g.entries"
+          :key="e.id"
+          :to="e.to"
+          :data-entry="e.id"
+          class="group card-link flex gap-4 p-5"
+        >
+          <span :class="e.tone" aria-hidden="true"><i :class="e.icon" /></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center text-gray-900 font-semibold dark:text-white">
+              {{ e.title }}
+              <i class="i-ph-arrow-right ml-auto text-gray-300 transition group-hover:translate-x-0.5 dark:text-gray-600 group-hover:text-primary-500" aria-hidden="true" />
             </div>
-            <div class="mt-1 text-sm text-gray-600 dark:text-gray-300">
+            <div class="mt-1 text-sm text-gray-500 leading-6 dark:text-gray-400">
               {{ e.desc }}
             </div>
-          </RouterLink>
-        </div>
-      </section>
-    </div>
+          </div>
+        </RouterLink>
+      </div>
+    </section>
   </div>
 </template>

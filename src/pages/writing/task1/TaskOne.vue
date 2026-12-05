@@ -162,7 +162,7 @@ function scoreColor(s: number): string {
       </section>
       <!-- 评分标准 -->
       <div
-        class="mb-6 border border-gray-200 rounded-xl bg-white dark:border-gray-700 dark:bg-gray-800"
+        class="mb-6 card"
       >
         <button
           class="w-full flex items-center justify-between px-5 py-4"
@@ -202,7 +202,7 @@ function scoreColor(s: number): string {
         <div
           v-for="p in CAM_TASK1"
           :key="p.id"
-          class="flex flex-col border border-gray-200 rounded-xl bg-white p-5 dark:border-gray-700 dark:bg-gray-800"
+          class="flex flex-col card p-5"
         >
           <span
             class="mb-2 w-fit rounded-full bg-blue-100 px-2.5 py-0.5 text-xs text-blue-700 font-bold dark:bg-blue-900/40 dark:text-blue-300"
@@ -226,7 +226,7 @@ function scoreColor(s: number): string {
         <div
           v-for="p in TASK1_PROMPTS"
           :key="p.id"
-          class="flex flex-col border border-gray-200 rounded-xl bg-white p-5 dark:border-gray-700 dark:bg-gray-800"
+          class="flex flex-col card p-5"
         >
           <span
             class="mb-2 w-fit rounded-full bg-blue-100 px-2.5 py-0.5 text-xs text-blue-700 font-bold dark:bg-blue-900/40 dark:text-blue-300"
@@ -258,7 +258,7 @@ function scoreColor(s: number): string {
         <div
           v-for="e in history"
           :key="e.id"
-          class="flex items-center gap-3 border border-gray-200 rounded-xl bg-white px-4 py-3 dark:border-gray-700 dark:bg-gray-800"
+          class="flex items-center gap-3 card px-4 py-3"
         >
           <span class="text-2xl font-bold" :class="scoreColor(e.overall)">{{
             e.overall.toFixed(1)
@@ -302,7 +302,7 @@ function scoreColor(s: number): string {
       <div class="lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">
         <!-- 左：题目（桌面端吸顶，写的时候一直看得见） -->
         <div
-          class="mb-4 border border-gray-200 rounded-xl bg-white p-5 lg:sticky lg:top-20 lg:mb-0 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto dark:border-gray-700 dark:bg-gray-800"
+          class="mb-4 card p-5 lg:sticky lg:top-20 lg:mb-0 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto"
         >
           <div class="mb-1 flex items-center gap-2">
             <span
@@ -436,7 +436,7 @@ function scoreColor(s: number): string {
       </button>
 
       <div
-        class="mb-6 border border-gray-200 rounded-xl bg-white p-6 text-center dark:border-gray-700 dark:bg-gray-800"
+        class="mb-6 card p-6 text-center"
       >
         <div class="mb-1 text-sm text-gray-400">
           {{ resultPrompt ? titleCnOf(resultPrompt) : "" }} ·
@@ -459,7 +459,7 @@ function scoreColor(s: number): string {
         <div
           v-for="c in result.criteria"
           :key="c.key"
-          class="border border-gray-200 rounded-xl bg-white p-5 dark:border-gray-700 dark:bg-gray-800"
+          class="card p-5"
         >
           <div class="mb-1 flex items-baseline justify-between">
             <span class="text-sm font-bold dark:text-white">{{
@@ -495,7 +495,7 @@ function scoreColor(s: number): string {
 
       <!-- 数据统计 -->
       <div
-        class="mb-6 border border-gray-200 rounded-xl bg-white p-5 dark:border-gray-700 dark:bg-gray-800"
+        class="mb-6 card p-5"
       >
         <div class="mb-3 text-sm font-bold dark:text-white">
           📊 写作数据
@@ -556,7 +556,7 @@ function scoreColor(s: number): string {
       </div>
 
       <details
-        class="mb-6 border border-gray-200 rounded-xl bg-white p-5 dark:border-gray-700 dark:bg-gray-800"
+        class="mb-6 card p-5"
       >
         <summary class="cursor-pointer text-sm font-bold dark:text-white">
           📝 我的原文

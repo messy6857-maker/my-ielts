@@ -301,33 +301,29 @@ function nextPractice() {
 </script>
 
 <template>
-  <div class="px-4 pt-6 2xl:px-0">
+  <div class="page">
     <div
-      class="mb-4 border border-gray-200 rounded-lg bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800 sm:p-6"
+      class="mb-4 card p-4 sm:p-6"
     >
       <!-- 页签 -->
       <div class="mb-3 flex items-center justify-between gap-3">
         <StudyBack to="/ielts" label="雅思考试" />
         <router-link
           to="/grading/history"
-          class="text-xs text-purple-700 dark:text-purple-300 hover:underline"
+          class="inline-flex items-center gap-1 text-xs link"
         >
-          📝 批改记录 →
+          <i class="i-ph-note-pencil-duotone" aria-hidden="true" /> 批改记录 →
         </router-link>
       </div>
       <ul
-        class="mb-4 rounded-lg text-center text-sm text-gray-500 font-medium shadow sm:flex dark:text-gray-400 dark:divide-gray-700"
+        class="mb-6 flex gap-1 rounded-xl bg-gray-100 p-1 text-center text-sm font-medium dark:bg-gray-900/60"
       >
-        <li v-for="(tab, i) in TABS" :key="tab.key" class="w-full">
+        <li v-for="tab in TABS" :key="tab.key" class="flex-1">
           <button
-            class="inline-block w-full border-r border-gray-200 p-4 dark:border-gray-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300"
-            :class="[
-              i === 0 ? 'rounded-s-lg' : '',
-              i === TABS.length - 1 ? 'rounded-e-lg' : '',
-              activeTab === tab.key
-                ? 'text-gray-900 bg-gray-100 dark:bg-gray-700 dark:text-white'
-                : 'bg-white hover:text-gray-700 hover:bg-gray-50 dark:bg-gray-800 dark:hover:text-white dark:hover:bg-gray-700',
-            ]"
+            class="w-full rounded-lg px-3 py-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            :class="activeTab === tab.key
+              ? 'bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-white'
+              : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'"
             @click="activeTab = tab.key"
           >
             {{ tab.label }}
@@ -586,7 +582,7 @@ function nextPractice() {
           <div class="mt-6 flex flex-col">
             <div class="overflow-x-auto rounded-lg">
               <div class="inline-block min-w-full align-middle">
-                <div class="shadow sm:rounded-lg">
+                <div class="overflow-hidden border border-gray-200 rounded-lg dark:border-gray-700">
                   <table
                     class="min-w-[620px] w-full divide-y divide-gray-200 dark:divide-gray-600"
                   >
@@ -597,7 +593,7 @@ function nextPractice() {
                             <td colspan="5" class="p-0">
                               <button
                                 type="button"
-                                class="w-full flex items-center justify-between gap-3 p-4 text-left text-xl font-bold hover:bg-gray-50 dark:hover:bg-gray-700"
+                                class="w-full flex items-center justify-between gap-3 px-4 py-3 text-left text-base text-gray-900 font-semibold transition hover:bg-gray-50 dark:text-gray-100 dark:hover:bg-gray-700/60"
                                 :aria-expanded="openSections.has(item.title)"
                                 data-writing-section
                                 @click="toggleSection(item.title)"

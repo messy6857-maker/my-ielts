@@ -495,7 +495,7 @@ function copyAllError() {
       </button>
     </p>
     <div
-      class="border border-gray-200 rounded-lg bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800 sm:p-6"
+      class="card p-4 sm:p-6"
     >
       <!-- Card header -->
       <div class="items-center justify-between lg:flex">

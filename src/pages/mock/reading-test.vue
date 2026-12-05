@@ -415,7 +415,7 @@ function switchPassage(index: number) {
               </p>
               <div
                 v-if="p.headings?.length"
-                class="mt-4 border border-gray-200 rounded-lg bg-white p-4 lg:sticky lg:top-0 lg:z-10 lg:order-first lg:mt-0 dark:border-gray-700 dark:bg-gray-800"
+                class="mt-4 card p-4 lg:sticky lg:top-0 lg:z-10 lg:order-first lg:mt-0"
               >
                 <p class="mb-2 text-sm text-gray-900 font-bold dark:text-white">
                   标题列表

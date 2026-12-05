@@ -500,7 +500,7 @@ async function onDetect() {
       </p>
     </section>
     <div
-      class="border border-gray-200 rounded-xl bg-white p-6 dark:border-gray-700 dark:bg-gray-800"
+      class="card p-6"
     >
       <h3 class="mb-1 font-bold dark:text-white">
         🤖 AI 批改 / 口语评分

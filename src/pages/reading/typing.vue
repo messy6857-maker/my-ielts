@@ -372,7 +372,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div class="mb-4 border border-gray-200 rounded-lg bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800" data-typing-setup>
+      <div class="mb-4 card p-4" data-typing-setup>
         <div class="mb-3 flex flex-wrap gap-2">
           <select v-model="date" aria-label="日期" class="border border-gray-300 rounded-lg bg-white p-2 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white">
             <option v-for="d in dates" :key="d" :value="d">

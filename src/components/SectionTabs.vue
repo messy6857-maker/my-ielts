@@ -52,8 +52,8 @@ function active(to: string) {
           v-for="t in config.tabs"
           :key="t.to"
           :to="t.to"
-          class="border rounded-lg px-4 py-2 text-sm font-medium"
-          :class="active(t.to) ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200'"
+          class="border rounded-lg px-3.5 py-1.5 text-sm font-medium transition"
+          :class="active(t.to) ? 'border-blue-600 bg-blue-600 text-white shadow-sm' : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:text-white'"
         >
           {{ t.label }}
         </RouterLink>

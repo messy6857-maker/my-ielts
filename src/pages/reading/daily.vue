@@ -445,9 +445,9 @@ function paragraphs(passage: string): string[] {
   <p v-if="dailyLoading" class="m-4" role="status">
     正在加载文章…
   </p>
-  <div class="mx-auto max-w-3xl px-4 pt-6 2xl:px-0">
+  <div class="page-narrow">
     <div class="mb-6 flex items-center justify-between">
-      <h2 class="text-2xl text-gray-900 font-bold dark:text-white">
+      <h2 class="page-title">
         每日阅读
       </h2>
     </div>
