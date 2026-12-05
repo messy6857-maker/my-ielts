@@ -12,7 +12,8 @@
   My <span>IELTS™</span>
 </h1>
 
-<h2>在线地址 <a href="https://messy6857-maker.github.io/my-ielts/#/">https://messy6857-maker.github.io/my-ielts/</a></h2>
+<h2>在线地址 <a href="https://messyey.com/ielts/">https://messyey.com/ielts/</a></h2>
+<p>备用地址（GitHub Pages）：<a href="https://messy6857-maker.github.io/my-ielts/#/">https://messy6857-maker.github.io/my-ielts/</a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="public/screenshot/screenshot-home-dark.png">
