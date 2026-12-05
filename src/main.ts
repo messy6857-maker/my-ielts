@@ -4,6 +4,7 @@ import { createApp } from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
 import App from './App.vue'
 import { installRoutePrefetch } from './utils/prefetchRoutes'
+import { registerServiceWorker } from './utils/registerSW'
 
 import '@unocss/reset/tailwind.css'
 import './styles/main.css'
@@ -52,3 +53,4 @@ const router = createRouter({
 app.use(router)
 app.mount('#app')
 installRoutePrefetch(router)
+registerServiceWorker()

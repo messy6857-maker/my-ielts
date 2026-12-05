@@ -7,6 +7,7 @@ import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import { defineConfig } from 'vite'
 import Pages from 'vite-plugin-pages'
+import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
   base: '',
@@ -54,6 +55,42 @@ export default defineConfig({
     // https://github.com/antfu/unocss
     // see uno.config.ts for config
     UnoCSS(),
+
+    // 离线可用 + 可安装：Service Worker 写在 src/sw.ts，注册在 src/utils/registerSW.ts
+    VitePWA({
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.ts',
+      injectRegister: false,
+      manifest: {
+        name: 'My IELTS',
+        short_name: 'My IELTS',
+        description: '雅思备考：背单词、每日阅读、真题模考',
+        lang: 'zh-CN',
+        start_url: './',
+        scope: './',
+        display: 'standalone',
+        background_color: '#f9fafb',
+        theme_color: '#2563eb',
+        icons: [
+          { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
+          {
+            src: 'pwa-maskable-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+        ],
+      },
+      injectManifest: {
+        // 网站代码全部预缓存（都带哈希，只在内容变了时重新下载）；404 插图和语法大地图不预缓存。
+        // manifest 和其中的图标由插件自动加入，这里不重复列
+        globPatterns: ['**/*.{js,css,html}', 'favicon.svg', 'favicon.png'],
+        globIgnores: ['404.svg', 'grammar/**'],
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+      },
+    }),
   ],
 
   build: {
