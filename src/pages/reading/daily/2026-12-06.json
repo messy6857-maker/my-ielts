@@ -1,0 +1,307 @@
+{
+  "date": "2026-12-06",
+  "newsReadings": [
+    {
+      "title": "Keeping Humans in Control: A Spy Chief's Warning on Artificial Intelligence",
+      "source": "Reuters, 5 December 2026",
+      "passage": "In a rare public address at the Doha Forum on Saturday, 5 December 2026, Blaise Metreweli, the head of Britain's Secret Intelligence Service (MI6), delivered an unusually stark warning about artificial intelligence. The technology, she argued, now poses \"potentially catastrophic risks\" — a phrase seldom heard from the chief of an intelligence service better known for discretion than for public alarm. Her message, however, was not one of despair. The world, she insisted, still has the power to shape what comes next.\n\nMetreweli is no outsider to the technology she described. Before becoming MI6 chief in October 2025, she served as the service's head of technology — the post popularly known as \"Q\" — and her speech was only her second public appearance since taking the top job. That background lent her remarks a particular weight: she spoke not as a distant observer but as someone who has watched, from inside the intelligence world, how quickly AI has moved from the laboratory into the machinery of conflict and espionage.\n\nThe dangers she outlined were sweeping. MI6 and its partners, she said, are \"tracking emerging, potentially catastrophic risks, where AI might accelerate access to the development of chemical, biological, or autonomous weapons, attacks on critical national infrastructure and the cryptography which underpins our society.\" In other words, the same systems that can draft an essay or diagnose a disease could also lower the barriers to weapons of mass destruction, paralyse the power grids and hospitals on which modern life depends, or undermine the encryption that protects everything from bank transfers to state secrets.\n\nThe threat is not confined to some distant future. Metreweli warned that AI is already being used to accelerate conflicts, and that the world should expect \"a period of broad, complex cyber disruption\" as defenders race to patch vulnerabilities that AI systems are now finding — and, in some cases, exploiting — faster than humans can respond. She also pointed to a surge in \"cognitive warfare\": the use of AI to generate personalised disinformation at a scale and speed no human propagandist could match.\n\nHer proposed response was striking precisely because of who was making it. The head of a Western intelligence agency called for cooperation with China — a country Western agencies more often describe as a rival — on the governance of AI. \"We need not agree on everything,\" she said, \"but we can agree on crisis hotlines and incident reporting, testing and evaluation, and a fundamental, shared understanding that humans, not algorithms, must remain in control.\" The model she invoked was that of aviation and medicine: developers, she argued, should allow their products to be independently tested before release, not after harm has already occurred.\n\nThe timing of the speech was significant. It came a day after King Charles hosted some of the world's largest technology companies to set out principles for AI development, and it was delivered against a backdrop of wars and deepening mistrust between great powers. Metreweli acknowledged that bleak context directly, describing threats that have become \"more complex, more interconnected and more deadly\". Yet she resisted the conclusion that confrontation is unavoidable, insisting that wider conflict with Russia was not \"inexorable\" — not fated, in other words, but a matter of choices still to be made.\n\nThat insistence on human agency was the thread running through the entire speech. \"The world may seem like a runaway train,\" she said. \"It isn't. The future is not written. We all have agency to choose today what happens next.\" The remark captures the central paradox of her argument: the technology she warned about is advancing at a pace that can feel beyond human control, yet the institutions meant to govern it — hotlines, testing regimes, shared norms — are entirely human creations. Whether they are built in time, she implied, is a decision, not a destiny.",
+      "notes": [
+        {
+          "word": "stark",
+          "pos": "adj.",
+          "meaning": "严峻的；鲜明的"
+        },
+        {
+          "word": "discretion",
+          "pos": "n.",
+          "meaning": "谨慎；缄默"
+        },
+        {
+          "word": "espionage",
+          "pos": "n.",
+          "meaning": "间谍活动"
+        },
+        {
+          "word": "sweeping",
+          "pos": "adj.",
+          "meaning": "广泛的；全面的"
+        },
+        {
+          "word": "infrastructure",
+          "pos": "n.",
+          "meaning": "基础设施"
+        },
+        {
+          "word": "cryptography",
+          "pos": "n.",
+          "meaning": "密码学；加密技术"
+        },
+        {
+          "word": "underpin",
+          "pos": "v.",
+          "meaning": "支撑；构成基础"
+        },
+        {
+          "word": "paralyse",
+          "pos": "v.",
+          "meaning": "使瘫痪"
+        },
+        {
+          "word": "vulnerability",
+          "pos": "n.",
+          "meaning": "弱点；漏洞"
+        },
+        {
+          "word": "exploit",
+          "pos": "v.",
+          "meaning": "利用（漏洞等）"
+        },
+        {
+          "word": "disinformation",
+          "pos": "n.",
+          "meaning": "虚假信息；造谣宣传"
+        },
+        {
+          "word": "governance",
+          "pos": "n.",
+          "meaning": "治理；管治"
+        },
+        {
+          "word": "inexorable",
+          "pos": "adj.",
+          "meaning": "不可避免的；无法阻止的"
+        },
+        {
+          "word": "agency",
+          "pos": "n.",
+          "meaning": "能动性；自主行动的能力"
+        },
+        {
+          "word": "paradox",
+          "pos": "n.",
+          "meaning": "悖论；矛盾现象"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why was Metreweli's warning considered unusual?",
+          "options": [
+            "Because intelligence chiefs rarely make alarming public statements.",
+            "Because she had never spoken about technology before.",
+            "Because MI6 had never commented on China.",
+            "Because the Doha Forum does not normally discuss AI."
+          ],
+          "answer": 0
+        },
+        {
+          "q": "According to the passage, what might AI accelerate access to?",
+          "options": [
+            "Cheaper consumer electronics and medical devices.",
+            "Chemical, biological, or autonomous weapons.",
+            "New methods of space exploration.",
+            "Faster international trade agreements."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Metreweli believes AI systems should only be tested after they are released.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did Metreweli propose that the West and China should agree on?",
+          "options": [
+            "A ban on all military uses of AI.",
+            "Joint ownership of AI companies.",
+            "Crisis hotlines, incident reporting, testing and evaluation.",
+            "A single global AI regulator based in London."
+          ],
+          "answer": 2
+        },
+        {
+          "q": "Metreweli said that wider conflict with Russia is inevitable.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does \"cognitive warfare\" refer to in the passage?",
+          "options": [
+            "The use of AI to generate personalised disinformation at great scale.",
+            "The use of AI to break military encryption codes.",
+            "The use of AI to control autonomous weapons on the battlefield.",
+            "The use of AI to predict the outcome of elections."
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The passage states that King Charles's meeting with technology companies took place after Metreweli's speech.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "title": "A Slingshot Around Earth: Europa Clipper's Final Push Toward Jupiter",
+      "source": "NASA Science, 3 December 2026",
+      "passage": "On Thursday, 3 December 2026, NASA's Europa Clipper briefly came home. At 3:14 p.m. EST, the spacecraft swept past Earth at an altitude of just 2,006 miles (3,228 kilometres) — closer than many satellites, yet still far above the International Space Station — before racing onward into the darkness. It was a homecoming measured in minutes, but it was also one of the most consequential manoeuvres of the mission: a gravity assist that borrowed Earth's own orbital momentum to fling the spacecraft toward Jupiter, where it is due to arrive in April 2030.\n\nThe flyby was the second and final planetary slingshot of a journey that began on 14 October 2024, when Europa Clipper launched from the Kennedy Space Center in Florida aboard a SpaceX Falcon Heavy rocket. Even that powerful launcher could not send the spacecraft directly to Jupiter, so mission planners charted a winding route through the inner solar system. On 1 March 2025, Clipper passed Mars at an altitude of 550 miles (884 kilometres); the December encounter with Earth supplied the final push. Together, the two flybys gave the spacecraft the energy it needs to cover some 1.8 billion miles (2.9 billion kilometres) in about five and a half years — while conserving the propellant that will be needed to enter orbit around Jupiter.\n\nThe physics behind the manoeuvre is elegantly simple, even if the navigation is not. As the spacecraft passes behind a planet, the planet's gravity tugs it forward, transferring a tiny fraction of the planet's orbital momentum to the spacecraft. The planet itself slows by an imperceptible amount; the spacecraft gains speed and a new trajectory. It is the same principle that has carried probes to the outer planets for half a century, and it remains, in an age of ever more powerful rockets, the cheapest way to cross the solar system.\n\nFor the mission team, however, the flyby was far more than a free ride. All nine of the spacecraft's scientific instruments were switched on during the encounter, turning the pass into a full dress rehearsal for the observations planned at Europa. The magnetometer, in particular, received its only post-launch opportunity for absolute calibration inside a known planetary magnetic field — a measurement that cannot be repeated until the spacecraft reaches Jupiter. Thermal cameras scanned Earth for eight hours, and ultraviolet instruments observed the planet's glowing outer atmosphere in tandem with a lunar orbiter. The data will serve as a reference point against which the far stranger readings from Europa can be judged.\n\nWhat awaits at the end of the journey justifies the elaborate choreography. Europa, one of Jupiter's four large Galilean moons, is believed to conceal a vast ocean beneath its icy shell — an ocean that may hold twice as much water as all of Earth's seas combined, and with it, the chemical ingredients that life requires. Europa Clipper will not orbit the moon itself; Jupiter's intense radiation would destroy the spacecraft too quickly. Instead, it will orbit Jupiter and dip repeatedly into Europa's environment, making 49 close flybys — some as close as 16 miles (25 kilometres) above the surface — to measure the thickness of the ice, sample the thin atmosphere, and search for plumes of water venting from below.\n\nThe spacecraft is equal to the scale of the task. At 12,800 pounds (6,000 kilograms) and with solar arrays spanning more than 100 feet (30 metres), it is the largest planetary exploration spacecraft NASA has ever flown — a joint project of the Jet Propulsion Laboratory and the Johns Hopkins University Applied Physics Laboratory. Its next major milestone comes in April 2030, when it will use a flyby of Ganymede, Jupiter's largest moon, as a brake, slowing itself enough to be captured into Jovian orbit the following day.\n\nFor now, though, the spacecraft is simply falling — falling, with exquisite precision, along a path plotted years in advance. The Earth flyby confirmed that the navigation is sound, the instruments are healthy, and the mission is on course. In the words of the mission team, Europa Clipper is \"in good shape, operating normally\" — a modest verdict for a machine that has just borrowed a planet to reach another world, in search of an ocean no human eye has ever seen.",
+      "notes": [
+        {
+          "word": "consequential",
+          "pos": "adj.",
+          "meaning": "意义重大的"
+        },
+        {
+          "word": "manoeuvre",
+          "pos": "n.",
+          "meaning": "机动；巧妙的操作"
+        },
+        {
+          "word": "momentum",
+          "pos": "n.",
+          "meaning": "动量；冲量"
+        },
+        {
+          "word": "slingshot",
+          "pos": "n.",
+          "meaning": "引力弹弓（助推）"
+        },
+        {
+          "word": "conserve",
+          "pos": "v.",
+          "meaning": "节省；保存"
+        },
+        {
+          "word": "propellant",
+          "pos": "n.",
+          "meaning": "推进剂；燃料"
+        },
+        {
+          "word": "trajectory",
+          "pos": "n.",
+          "meaning": "轨迹；轨道"
+        },
+        {
+          "word": "imperceptible",
+          "pos": "adj.",
+          "meaning": "难以察觉的；微小的"
+        },
+        {
+          "word": "rehearsal",
+          "pos": "n.",
+          "meaning": "排练；预演"
+        },
+        {
+          "word": "calibration",
+          "pos": "n.",
+          "meaning": "校准"
+        },
+        {
+          "word": "tandem",
+          "pos": "adv.",
+          "meaning": "协同地；合作地"
+        },
+        {
+          "word": "choreography",
+          "pos": "n.",
+          "meaning": "精心编排；统筹安排"
+        },
+        {
+          "word": "conceal",
+          "pos": "v.",
+          "meaning": "隐藏；掩盖"
+        },
+        {
+          "word": "plume",
+          "pos": "n.",
+          "meaning": "羽状喷流；烟柱"
+        },
+        {
+          "word": "exquisite",
+          "pos": "adj.",
+          "meaning": "精妙的；极其精确的"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why did Europa Clipper need flybys of Mars and Earth?",
+          "options": [
+            "Because its instruments could only be tested near planets.",
+            "Because even the Falcon Heavy could not send it directly to Jupiter.",
+            "Because NASA wanted photographs of both planets.",
+            "Because the spacecraft had run out of fuel after launch."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Europa Clipper passed Earth at a lower altitude than the International Space Station.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What made the Earth flyby scientifically valuable, apart from the speed boost?",
+          "options": [
+            "It allowed the crew to repair a damaged solar array.",
+            "It provided a chance to calibrate all nine instruments, including the magnetometer.",
+            "It confirmed that Europa has an atmosphere like Earth's.",
+            "It allowed NASA to test a new type of rocket engine."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Europa Clipper will orbit Europa directly once it reaches Jupiter.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why will the spacecraft not orbit Europa itself?",
+          "options": [
+            "Because Europa has no gravity of its own.",
+            "Because Jupiter's intense radiation would destroy it too quickly.",
+            "Because its solar arrays are too large to fit in Europa's orbit.",
+            "Because the mission team wants to save fuel for the return trip."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Europa Clipper is scheduled to arrive at Jupiter in 2030.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "According to the passage, how does a gravity assist work?",
+          "options": [
+            "The spacecraft fires its engines while passing a planet.",
+            "The planet's gravity transfers a fraction of its orbital momentum to the spacecraft.",
+            "The spacecraft uses the planet's magnetic field to recharge its batteries.",
+            "The planet's atmosphere slows the spacecraft so it can change direction."
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}
