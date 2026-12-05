@@ -132,7 +132,8 @@ jobs:
           apk=android/app/build/outputs/apk/release/app-release.apk
           test -f "$apk" || { echo "::error::没有生成已签名的 APK"; ls -R android/app/build/outputs/apk; exit 1; }
           apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
-          "$apksigner" verify --print-certs "$apk" | grep -E 'Signer #1 certificate (DN|SHA-256)'
+          "$apksigner" verify --print-certs "$apk" > "$RUNNER_TEMP/certs.txt"
+          grep -i -E 'certificate (DN|SHA-256)' "$RUNNER_TEMP/certs.txt" || cat "$RUNNER_TEMP/certs.txt"
           out="my-ielts-${{ steps.ver.outputs.name }}.apk"
           cp "$apk" "$out"
           echo "file=$out" >> "$GITHUB_OUTPUT"
