@@ -38,7 +38,7 @@ onUnmounted(() => {
   <div class="mt-2">
     <div class="flex flex-wrap items-center gap-2">
       <button
-        class="rounded-full px-3 py-1.5 text-xs text-white font-bold transition"
+        class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-white font-semibold shadow-sm transition disabled:opacity-50"
         :class="
           isRecording
             ? 'bg-red-600 hover:bg-red-700'
@@ -47,8 +47,9 @@ onUnmounted(() => {
         :disabled="starting || processing"
         @click="toggle"
       >
-        <span v-if="isRecording">⏹ 停止（{{ formatRecordingClock(elapsed) }}）</span>
-        <span v-else>🎤 录音回答</span>
+        <i v-if="isRecording" class="i-ph-stop-fill" /><i v-else class="i-ph-microphone-fill" />
+        <span v-if="isRecording">停止（{{ formatRecordingClock(elapsed) }}）</span>
+        <span v-else>录音回答</span>
       </button>
       <span
         v-if="isRecording"
@@ -101,10 +102,10 @@ onUnmounted(() => {
     <!-- 语音转写 -->
     <div
       v-if="transcript || (audioUrl && !isRecording && !processing)"
-      class="mt-2 rounded-lg bg-gray-50 p-3 text-xs leading-5 dark:bg-gray-700/50"
+      class="mt-2 rounded-lg bg-gray-50 p-3 text-xs leading-5 dark:bg-gray-900/40"
     >
       <div class="mb-1 text-gray-500 font-bold dark:text-gray-400">
-        📝 语音转写
+        <i class="i-ph-note-pencil-duotone mr-0.5 inline-block align-[-2px]" aria-hidden="true" />语音转写
       </div>
       <p v-if="transcript" class="text-gray-700 dark:text-gray-200">
         {{ transcript }}

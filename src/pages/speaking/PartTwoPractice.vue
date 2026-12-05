@@ -158,10 +158,10 @@ onUnmounted(() => {
           <b>1–2 分钟陈述</b>。准备结束后点击开始陈述以授权录音，结束后可以回放检查流利度、语法和词汇。
         </p>
         <button
-          class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm text-white font-bold hover:bg-blue-700"
+          class="btn-primary"
           @click="startPrep"
         >
-          ▶ 开始 1 分钟准备
+          <i class="i-ph-play-fill" />开始 1 分钟准备
         </button>
       </div>
 
@@ -170,11 +170,11 @@ onUnmounted(() => {
           在纸上快速记下要点，想好开头、中间、结尾。准备好可提前开始。
         </p>
         <button
-          class="rounded-lg bg-green-600 px-5 py-2.5 text-sm text-white font-bold hover:bg-green-700"
+          class="btn bg-emerald-600 text-white shadow-sm hover:bg-emerald-700"
           :disabled="recorder.starting.value"
           @click="startTalk"
         >
-          {{ phase === 'awaiting' ? '🎙 开始陈述' : '🎙 提前开始陈述' }}
+          <i class="i-ph-microphone-fill" />{{ phase === 'awaiting' ? '开始陈述' : '提前开始陈述' }}
         </button>
       </div>
 
@@ -186,10 +186,10 @@ onUnmounted(() => {
           正在录音…覆盖所有 bullet points，保持说到 1 分半以上
         </p>
         <button
-          class="rounded-lg bg-gray-600 px-5 py-2.5 text-sm text-white font-bold hover:bg-gray-700"
+          class="btn bg-gray-800 text-white shadow-sm dark:bg-gray-600 hover:bg-gray-700 dark:hover:bg-gray-500"
           @click="finishTalk"
         >
-          ⏹ 结束陈述
+          <i class="i-ph-stop-fill" />结束陈述
         </button>
       </div>
 
@@ -221,10 +221,10 @@ onUnmounted(() => {
         </p>
         <div
           v-if="recorder.transcript.value"
-          class="rounded-lg bg-gray-50 p-3 text-xs leading-5 dark:bg-gray-700/50"
+          class="rounded-lg bg-gray-50 p-3 text-xs leading-5 dark:bg-gray-900/40"
         >
           <div class="mb-1 text-gray-500 font-bold dark:text-gray-400">
-            📝 语音转写
+            <i class="i-ph-note-pencil-duotone mr-0.5 inline-block align-[-2px]" aria-hidden="true" />语音转写
           </div>
           <p class="text-gray-700 dark:text-gray-200">
             {{ recorder.transcript.value }}
@@ -232,10 +232,10 @@ onUnmounted(() => {
         </div>
         <div
           v-else-if="recorder.audioUrl.value && !recorder.processing.value"
-          class="rounded-lg bg-gray-50 p-3 text-xs leading-5 dark:bg-gray-700/50"
+          class="rounded-lg bg-gray-50 p-3 text-xs leading-5 dark:bg-gray-900/40"
         >
           <div class="mb-1 text-gray-500 font-bold dark:text-gray-400">
-            📝 语音转写
+            <i class="i-ph-note-pencil-duotone mr-0.5 inline-block align-[-2px]" aria-hidden="true" />语音转写
           </div>
           <p v-if="!recorder.transcriptionSupported" class="text-gray-400">
             当前浏览器不支持语音转写（请用 Chrome/Edge），AI
@@ -258,13 +258,13 @@ onUnmounted(() => {
         />
         <div class="flex gap-2">
           <button
-            class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm text-white font-bold hover:bg-blue-700"
+            class="btn-primary"
             @click="retry"
           >
-            🔄 再练一次
+            <i class="i-ph-arrow-counter-clockwise" />再练一次
           </button>
           <button
-            class="border border-gray-300 rounded-lg px-5 py-2.5 text-sm dark:border-gray-600 dark:text-gray-200"
+            class="btn-secondary"
             @click="goBack"
           >
             换一张卡

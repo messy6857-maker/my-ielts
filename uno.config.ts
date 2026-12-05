@@ -11,6 +11,7 @@ export default defineConfig({
   shortcuts: [
     // 页面容器：hub/统计类页面统一 max-w-5xl，阅读/表单类用 page-narrow
     ['page', 'mx-auto w-full max-w-5xl px-4 pt-6 sm:px-6 sm:pt-8'],
+    ['page-wide', 'mx-auto w-full max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8'],
     ['page-narrow', 'mx-auto w-full max-w-3xl px-4 pt-6 sm:px-6 sm:pt-8'],
     ['page-title', 'text-2xl text-gray-900 font-bold tracking-tight dark:text-white'],
     ['page-desc', 'mt-1.5 text-sm text-gray-500 leading-6 dark:text-gray-400'],

@@ -91,8 +91,8 @@ function toggleP3(id: string) {
 function tabBtn(t: Tab) {
   return `rounded-lg px-4 py-2 text-sm font-bold transition ${
     tab.value === t
-      ? 'bg-blue-600 text-white'
-      : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300'
+      ? 'bg-blue-600 text-white shadow-sm'
+      : 'bg-white text-gray-600 ring-1 ring-gray-200 hover:text-gray-900 hover:ring-gray-300 dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-700 dark:hover:text-white'
   }`
 }
 </script>
@@ -152,7 +152,7 @@ function tabBtn(t: Tab) {
       <input
         v-model="p1Keyword"
         placeholder="搜索话题…（如 工作、家乡）"
-        class="mb-4 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+        class="mb-4 w-full field"
       >
       <p class="mb-3 text-xs text-gray-400">
         {{ p1Filtered.length }} 个话题 · 每题回答 20–30
@@ -175,9 +175,10 @@ function tabBtn(t: Tab) {
               <span class="text-gray-400 font-normal">{{
                 t.topicCn
               }}</span></span>
-            <span class="text-gray-400">{{
-              p1Expanded === t.id ? "▲" : "▼"
-            }}</span>
+            <i
+              class="i-ph-caret-down shrink-0 text-gray-400 transition-transform"
+              :class="p1Expanded === t.id ? 'rotate-180' : ''"
+            />
           </button>
           <div
             v-if="p1Expanded === t.id"
@@ -209,7 +210,7 @@ function tabBtn(t: Tab) {
             :class="
               p2Category === c
                 ? 'bg-amber-500 text-white'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300'
+                : 'bg-white text-gray-600 ring-1 ring-gray-200 hover:text-gray-900 hover:ring-gray-300 dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-700 dark:hover:text-white'
             "
             @click="p2Category = c"
           >
@@ -246,7 +247,7 @@ function tabBtn(t: Tab) {
       <input
         v-model="p3Keyword"
         placeholder="搜索 Part 3 话题或问题…"
-        class="mb-4 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+        class="mb-4 w-full field"
       >
       <p class="mb-3 text-xs text-gray-400">
         {{ p3Filtered.length }} 个讨论话题 · 回答要有观点 + 解释 +
@@ -269,9 +270,10 @@ function tabBtn(t: Tab) {
               <span class="text-gray-400 font-normal">{{
                 t.topicCn
               }}</span></span>
-            <span class="text-gray-400">{{
-              p3Expanded === t.id ? "▲" : "▼"
-            }}</span>
+            <i
+              class="i-ph-caret-down shrink-0 text-gray-400 transition-transform"
+              :class="p3Expanded === t.id ? 'rotate-180' : ''"
+            />
           </button>
           <div
             v-if="p3Expanded === t.id"

@@ -446,7 +446,7 @@ function getInputStyleClass(item) {
     error:
       'ml-4 inline-block border border-red-500 rounded-lg bg-red-50 p-2.5 text-sm text-red-900 dark:border-red-500 focus:border-red-500 dark:bg-gray-700 dark:text-red-500 focus:ring-red-500 placeholder-red-700 dark:placeholder-red-500',
     normal:
-      'ml-4 inline-block border border-gray-300 rounded-lg bg-gray-50 p-2.5 text-sm text-gray-900 dark:border-gray-600 focus:border-blue-500 dark:bg-gray-700 dark:text-white focus:ring-blue-500 dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400',
+      'ml-4 inline-block field py-2.5 dark:placeholder-gray-400',
     success:
       'ml-4 inline-block border border-green-500 rounded-lg bg-green-50 p-2.5 text-sm text-green-900 dark:border-green-500 focus:border-green-500 dark:bg-gray-700 dark:text-green-400 focus:ring-green-500 placeholder-green-700 dark:placeholder-green-500',
   }
@@ -478,7 +478,7 @@ function copyAllError() {
       重试加载
     </button>
   </p>
-  <div ref="mediaRoot" class="px-4 pt-6 2xl:px-0">
+  <div ref="mediaRoot" class="page-wide">
     <!-- 词汇表在“背单词 → 查单词表”里；从“练拼写”进来的原路返回练拼写 -->
     <div v-if="fromSpell" class="mb-3">
       <StudyBack to="/study/spell" label="练拼写" />
@@ -510,7 +510,7 @@ function copyAllError() {
           <div class="flex flex-wrap items-center gap-2">
             <select
               v-model="category"
-              class="block min-w-[12rem] w-full border border-gray-300 rounded-lg bg-gray-50 p-2.5 text-sm text-gray-900 sm:w-auto sm:flex-1 dark:border-gray-600 focus:border-blue-500 dark:bg-gray-700 dark:text-white focus:ring-blue-500 dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400"
+              class="block min-w-[12rem] w-full field sm:w-auto sm:flex-1"
             >
               <!-- <option value="">
                 全部章节
@@ -538,7 +538,7 @@ function copyAllError() {
                 </svg>
               </div>
               <input v-model="keyword" type="search"
-                class="block w-full border border-gray-300 rounded-lg bg-gray-50 p-2.5 pl-10 text-sm text-gray-900 dark:border-gray-600 focus:border-blue-500 dark:bg-gray-700 dark:text-white focus:ring-blue-500 dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400"
+                class="block w-full field py-2.5 pl-10 dark:placeholder-gray-400"
                 placeholder="搜索">
             </div> -->
             <label class="inline-flex cursor-pointer items-center">
@@ -838,21 +838,21 @@ function copyAllError() {
         <div v-if="isTrainingModel" class="flex-shrink-0">
           <button
             type="button"
-            class="rounded-lg bg-blue-700 px-5 py-2.5 text-sm text-white font-medium dark:bg-blue-600 hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+            class="btn-primary"
             @click="isFinishTraining = true"
           >
             完成练习
           </button>
           <button
             type="button"
-            class="ml-2 rounded-lg bg-blue-700 px-5 py-2.5 text-sm text-white font-medium dark:bg-blue-600 hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+            class="ml-2 btn-primary"
             @click="isOnlyShowErrors = !isOnlyShowErrors"
           >
             {{ isOnlyShowErrors ? "展示所有" : "仅展示错词" }}
           </button>
           <button
             type="button"
-            class="ml-2 rounded-lg bg-blue-700 px-5 py-2.5 text-sm text-white font-medium dark:bg-blue-600 hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+            class="ml-2 btn-primary"
             @click="copyAllError"
           >
             拷贝错词

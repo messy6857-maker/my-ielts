@@ -583,7 +583,7 @@ const testLabel = computed(
 </script>
 
 <template>
-  <div ref="mediaRoot" class="px-4 pt-6 2xl:px-0">
+  <div ref="mediaRoot">
     <p
       v-if="mediaError"
       role="alert"
@@ -601,11 +601,11 @@ const testLabel = computed(
     >
       {{ ttsError }}
     </p>
-    <div class="mb-4">
-      <h3 class="mb-2 text-xl text-gray-900 font-bold dark:text-white">
+    <div class="mb-5">
+      <h1 class="page-title">
         听力精听
-      </h3>
-      <p class="text-sm text-gray-500 dark:text-gray-400">
+      </h1>
+      <p class="page-desc">
         剑 18–21 共 16 套真题原文；精听对照原文逐句点读，或切换听写模式遮住原文跟写
       </p>
     </div>
@@ -613,14 +613,14 @@ const testLabel = computed(
     <!-- 模式切换 -->
     <div class="mb-4 flex flex-wrap gap-2">
       <button
-        :class="mode === 'intensive' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200'"
+        :class="mode === 'intensive' ? 'bg-blue-600 text-white shadow-sm' : 'bg-white text-gray-600 ring-1 ring-gray-200 hover:text-gray-900 hover:ring-gray-300 dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-700 dark:hover:text-white'"
         class="rounded-lg px-4 py-2 text-sm font-medium"
         @click="mode = 'intensive'"
       >
         精听对照
       </button>
       <button
-        :class="mode === 'dictation' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200'"
+        :class="mode === 'dictation' ? 'bg-blue-600 text-white shadow-sm' : 'bg-white text-gray-600 ring-1 ring-gray-200 hover:text-gray-900 hover:ring-gray-300 dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-700 dark:hover:text-white'"
         class="rounded-lg px-4 py-2 text-sm font-medium"
         @click="mode = 'dictation'"
       >
@@ -632,7 +632,7 @@ const testLabel = computed(
     <div class="mb-4 flex flex-wrap gap-3">
       <select
         v-model="selectedTest"
-        class="border border-gray-300 rounded-lg bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+        class="field"
       >
         <option v-for="t in testOptions" :key="t.id" :value="t.id">
           {{ t.label }}
@@ -644,8 +644,8 @@ const testLabel = computed(
           :key="p.id"
           :class="
             selectedPart === p.id
-              ? 'bg-blue-600 text-white'
-              : 'bg-gray-200 text-gray-700 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200'
+              ? 'bg-blue-600 text-white shadow-sm'
+              : 'bg-white text-gray-600 ring-1 ring-gray-200 hover:text-gray-900 hover:ring-gray-300 dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-700 dark:hover:text-white'
           "
           class="rounded-lg px-4 py-2 text-sm font-medium"
           @click="selectedPart = p.id"
@@ -685,10 +685,10 @@ const testLabel = computed(
           :key="r"
           :class="
             playbackRate === r
-              ? 'bg-blue-600 text-white'
-              : 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200'
+              ? 'bg-blue-600 text-white shadow-sm'
+              : 'bg-white text-gray-600 ring-1 ring-gray-200 hover:text-gray-900 hover:ring-gray-300 dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-700 dark:hover:text-white'
           "
-          class="rounded px-2 py-1 text-xs"
+          class="rounded-md px-2.5 py-1 text-xs font-medium transition"
           @click="setRate(r)"
         >
           {{ r }}x
@@ -748,14 +748,14 @@ const testLabel = computed(
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button
-            class="rounded-lg bg-blue-600 px-3 py-2 text-sm text-white font-medium hover:bg-blue-700"
+            class="btn-primary"
             :disabled="timingsLoading"
             @click="speakingIndex === currentDictationIdx ? stopSentence() : playCurrentDictation()"
           >
             {{ timingsLoading ? '加载时间戳…' : speakingIndex === currentDictationIdx ? '停止' : prefersOriginalAudio(sentenceTiming(currentDictationIdx)) ? '播放原声' : '浏览器朗读' }}
           </button>
           <button
-            class="rounded-lg bg-gray-200 px-3 py-2 text-sm dark:bg-gray-700 dark:text-gray-200"
+            class="btn-secondary"
             :disabled="timingsLoading"
             @click="playCurrentDictation()"
           >
@@ -765,7 +765,7 @@ const testLabel = computed(
           <button
             v-for="r in [0.75, 1, 1.25]"
             :key="r"
-            :class="playbackRate === r ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200'"
+            :class="playbackRate === r ? 'bg-blue-600 text-white shadow-sm' : 'bg-white text-gray-600 ring-1 ring-gray-200 hover:text-gray-900 hover:ring-gray-300 dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-700 dark:hover:text-white'"
             class="rounded px-2 py-1 text-xs"
             @click="setRate(r)"
           >
@@ -777,26 +777,26 @@ const testLabel = computed(
           rows="3"
           :disabled="dictationChecked || timingsLoading"
           placeholder="在此输入你听到的句子…"
-          class="w-full border border-gray-300 rounded-lg bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+          class="w-full field"
           @keydown.ctrl.enter.prevent="checkDictation"
         />
         <div class="flex flex-wrap gap-2">
           <button
-            class="rounded-lg bg-emerald-600 px-3 py-2 text-sm text-white font-medium disabled:opacity-50"
+            class="btn bg-emerald-600 text-white shadow-sm hover:bg-emerald-700"
             :disabled="dictationChecked || timingsLoading || !dictationInput.trim()"
             @click="checkDictation"
           >
             核对
           </button>
           <button
-            class="rounded-lg bg-gray-200 px-3 py-2 text-sm dark:bg-gray-700 dark:text-gray-200"
+            class="btn-secondary"
             :disabled="timingsLoading"
             @click="prevDictationSentence"
           >
             上一句
           </button>
           <button
-            class="rounded-lg bg-gray-200 px-3 py-2 text-sm dark:bg-gray-700 dark:text-gray-200"
+            class="btn-secondary"
             :disabled="timingsLoading"
             @click="nextDictationSentence"
           >
@@ -837,7 +837,7 @@ const testLabel = computed(
               <select
                 :value="wordList.target.value"
                 aria-label="加到哪个词表"
-                class="border border-gray-300 rounded bg-white px-2 py-1 text-xs dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                class="field px-2 py-1 text-xs"
                 @change="wordList.choose(($event.target as HTMLSelectElement).value)"
               >
                 <option v-for="l in wordList.lists.value" :key="l.id" :value="l.id">{{ l.name }}</option>
@@ -890,9 +890,9 @@ const testLabel = computed(
         @click="showTranscript = !showTranscript"
       >
         <span class="text-gray-900 font-medium dark:text-white">
-          📄 {{ showTranscript ? "隐藏原文" : "查看原文对照" }}
+          <i class="i-ph-file-text-duotone mr-1 inline-block align-[-2px] text-primary-500" aria-hidden="true" />{{ showTranscript ? "隐藏原文" : "查看原文对照" }}
         </span>
-        <span class="text-gray-500">{{ showTranscript ? "▲" : "▼" }}</span>
+        <i class="i-ph-caret-down text-gray-400 transition" :class="showTranscript ? 'rotate-180' : ''" aria-hidden="true" />
       </button>
       <div
         v-if="showTranscript"
