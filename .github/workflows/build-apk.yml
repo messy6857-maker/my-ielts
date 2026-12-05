@@ -1,7 +1,30 @@
 name: Build APK
 
+# 两种用法：
+# 1. Actions 页面手动运行，填版本号（如 1.1.0）→ 构建正式签名 APK 并发布为 GitHub Release（标签 v1.1.0）
+# 2. 推送标签 v1.1.0 → 同上
+# 勾选「只试构建」时不发布；没配 Secrets 时用一次性临时密钥签名，仅用于检查流程能否跑通。
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: '版本号，格式 x.y.z，必须比上一版大（如 1.1.0）'
+        required: true
+        type: string
+      dry_run:
+        description: '只试构建，不发布 Release'
+        required: false
+        type: boolean
+        default: false
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: false
 
 jobs:
   build-apk:
@@ -9,6 +32,66 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
+
+      - name: Work out version
+        id: ver
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "push" ]; then v="${REF_NAME#v}"; else v="${INPUT_VERSION#v}"; fi
+          if ! [[ "$v" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "::error::版本号格式应为 x.y.z（例如 1.1.0），收到的是「$v」"; exit 1
+          fi
+          major=${BASH_REMATCH[1]}; minor=${BASH_REMATCH[2]}; patch=${BASH_REMATCH[3]}
+          if [ "$minor" -gt 99 ] || [ "$patch" -gt 99 ]; then
+            echo "::error::次版本号和修订号不能超过 99"; exit 1
+          fi
+          # versionCode = 主*10000 + 次*100 + 修订，版本号越大 versionCode 越大，安卓才允许覆盖升级
+          code=$((major * 10000 + minor * 100 + patch))
+          if [ "$code" -le 1 ]; then echo "::error::版本号必须大于 0.0.1"; exit 1; fi
+          echo "name=$v" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "versionName=$v  versionCode=$code"
+
+      - name: Prepare signing key
+        id: key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ks="$RUNNER_TEMP/release.jks"
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            if [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ]; then
+              echo "::error::缺少 ANDROID_KEYSTORE_PASSWORD 或 ANDROID_KEY_ALIAS"; exit 1
+            fi
+            echo "$KEYSTORE_BASE64" | base64 -d > "$ks"
+            {
+              echo "ANDROID_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+              echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
+              echo "ANDROID_KEY_PASSWORD=${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+            } >> "$GITHUB_ENV"
+            echo "real=true" >> "$GITHUB_OUTPUT"
+          elif [ "$DRY_RUN" = "true" ]; then
+            echo "::warning::没有配置签名 Secrets，本次用一次性临时密钥签名，这个 APK 不能用来升级"
+            pw="$(openssl rand -hex 16)"
+            echo "::add-mask::$pw"
+            keytool -genkeypair -keystore "$ks" -storepass "$pw" -keypass "$pw" -alias tmp \
+              -keyalg RSA -keysize 2048 -validity 1 -dname "CN=dry-run" -noprompt
+            {
+              echo "ANDROID_KEYSTORE_PASSWORD=$pw"
+              echo "ANDROID_KEY_ALIAS=tmp"
+              echo "ANDROID_KEY_PASSWORD=$pw"
+            } >> "$GITHUB_ENV"
+            echo "real=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::还没配置签名 Secrets（ANDROID_KEYSTORE_BASE64 等），见 docs/android-release.md"; exit 1
+          fi
+          echo "ANDROID_KEYSTORE_FILE=$ks" >> "$GITHUB_ENV"
 
       - name: Setup Node.js
         uses: actions/setup-node@v7.1.0
@@ -37,11 +120,41 @@ jobs:
       - name: Strip heavy audio assets
         run: rm -rf android/app/src/main/assets/public/vocabulary/audio
 
-      - name: Build debug APK
-        run: cd android && ./gradlew assembleDebug
+      - name: Build signed release APK
+        env:
+          APP_VERSION_CODE: ${{ steps.ver.outputs.code }}
+          APP_VERSION_NAME: ${{ steps.ver.outputs.name }}
+        run: cd android && ./gradlew assembleRelease
+
+      - name: Check signature
+        id: apk
+        run: |
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          test -f "$apk" || { echo "::error::没有生成已签名的 APK"; ls -R android/app/build/outputs/apk; exit 1; }
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$apksigner" verify --print-certs "$apk" | grep -E 'Signer #1 certificate (DN|SHA-256)'
+          out="my-ielts-${{ steps.ver.outputs.name }}.apk"
+          cp "$apk" "$out"
+          echo "file=$out" >> "$GITHUB_OUTPUT"
+
+      - name: Remove signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
 
       - name: Upload APK
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: my-ielts-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: my-ielts-apk-${{ steps.ver.outputs.name }}
+          path: ${{ steps.apk.outputs.file }}
+
+      - name: Publish GitHub Release
+        if: steps.key.outputs.real == 'true' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.ver.outputs.name }}
+          FILE: ${{ steps.apk.outputs.file }}
+        run: |
+          gh release create "v$VERSION" "$FILE" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "My IELTS 安卓版 v$VERSION" \
+            --notes "下载下面的 $FILE 安装即可。已装过正式签名版的手机可直接覆盖升级，学习记录保留。"
