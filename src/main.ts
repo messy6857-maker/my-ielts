@@ -3,6 +3,7 @@ import routes from 'virtual:generated-pages'
 import { createApp } from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
 import App from './App.vue'
+import { installRoutePrefetch } from './utils/prefetchRoutes'
 
 import '@unocss/reset/tailwind.css'
 import './styles/main.css'
@@ -50,3 +51,4 @@ const router = createRouter({
 })
 app.use(router)
 app.mount('#app')
+installRoutePrefetch(router)
