@@ -555,18 +555,8 @@ function scoreColor(s: number): string {
         </div>
       </div>
 
-      <details
-        class="mb-6 card p-5"
-      >
-        <summary class="cursor-pointer text-sm font-bold dark:text-white">
-          📝 我的原文
-        </summary>
-        <div
-          class="mt-3 whitespace-pre-wrap text-sm text-gray-700 leading-7 dark:text-gray-300"
-        >
-          {{ essayText }}
-        </div>
-      </details>
+      <!-- 我的原文 + 逐句检查（规则检查，不需要 AI） -->
+      <SentenceCheck task="task1" :essay="essayText" />
 
       <AIGradePanel
         v-if="resultQuestion"
