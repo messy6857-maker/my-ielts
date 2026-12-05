@@ -19,7 +19,7 @@ defineOptions({
   name: 'IndexPage',
 })
 
-const { mistakes, totalCount: mistakeCount } = useMistakes()
+const { mistakes, totalCount: mistakeCount, dueCount: mistakeDueCount } = useMistakes()
 const { currentUser } = useAuth()
 const { schedules } = useWordSchedule()
 // 到期复习按全部词库算（词汇表、阅读考点词、听力 179、语料库，各自的键互不重叠）
@@ -140,7 +140,7 @@ const menus = [
               {{ today.dueWordCount }}
             </p>
             <p class="mt-2 text-xs text-primary-600 font-medium dark:text-primary-400">
-              去复习 →
+              {{ mistakeCount > 0 ? `今天到期 ${mistakeDueCount} 个 →` : '去复习 →' }}
             </p>
           </RouterLink>
           <div class="stat-tile">
@@ -166,7 +166,7 @@ const menus = [
               {{ mistakeCount }}
             </p>
             <p class="mt-2 text-xs text-primary-600 font-medium dark:text-primary-400">
-              去复习 →
+              {{ mistakeCount > 0 ? `今天到期 ${mistakeDueCount} 个 →` : '去复习 →' }}
             </p>
           </RouterLink>
           <div class="stat-tile">

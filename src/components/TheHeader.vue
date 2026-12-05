@@ -25,7 +25,8 @@ const menus = reactive([
   },
 ])
 const showMobileMenu = ref(false)
-const { totalCount: mistakeCount } = useMistakes()
+// 红色角标只数今天到期该复习的错题（按记忆曲线排到以后的不算）
+const { totalCount: mistakeTotal, dueCount: mistakeCount } = useMistakes()
 const { currentUser, loggingOut, logout } = useAuth()
 const {
   syncEnabled,
@@ -172,7 +173,7 @@ async function onManualSync() {
                   <span
                     v-if="m.link === '/' && mistakeCount > 0"
                     class="ml-1 rounded-full bg-red-600 px-1.5 py-0.5 text-xs text-white font-bold"
-                    :title="`错词本 ${mistakeCount} 个`"
+                    :title="`错词本今天到期 ${mistakeCount} 个（共 ${mistakeTotal} 个）`"
                   >{{ mistakeCount }}</span>
                 </router-link>
               </li>
@@ -309,7 +310,7 @@ async function onManualSync() {
             <span
               v-if="m.link === '/' && mistakeCount > 0"
               class="ml-1 rounded-full bg-red-600 px-1.5 py-0.5 text-xs text-white font-bold"
-              :title="`错词本 ${mistakeCount} 个`"
+              :title="`错词本今天到期 ${mistakeCount} 个（共 ${mistakeTotal} 个）`"
             >{{ mistakeCount }}</span>
           </router-link>
         </li>
