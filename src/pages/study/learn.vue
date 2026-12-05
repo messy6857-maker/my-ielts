@@ -30,25 +30,18 @@ function parseDeck(value: unknown): DeckId {
 const deck = ref<DeckId>(parseDeck(route.query.deck))
 // 进来先选，点“开始”才出卡片；卡片页的返回键回到这个选择页
 const started = ref(false)
-// 学到什么程度：认意思 / 会拼写 / 关联词。阅读考点词不要求拼写，语料库没有关联词。
-type Practice = 'recognize' | 'spell' | 'related'
-const PRACTICES: Array<{ id: Practice, label: string, desc: string }> = [
-  { id: 'recognize', label: '认意思', desc: '看到词能想起意思就行' },
-  { id: 'spell', label: '会拼写', desc: '看完词条，再把词遮住拼一遍' },
-  { id: 'related', label: '关联词', desc: '词条里重点看同义词、拓展词' },
-]
+// 看完词条要不要再把词遮住拼一遍。阅读考点词不要求拼写。
+// 旧版本存的是 recognize / spell / related 三选一，related 按不拼写处理。
+type Practice = 'recognize' | 'spell'
 const PRACTICE_KEY = 'study_learn_practice'
-const practiceIds = PRACTICES.map(p => p.id)
-const practices = computed(() => PRACTICES.filter(p =>
-  !(p.id === 'spell' && deck.value === 'reading538') && !(p.id === 'related' && deck.value === 'corpus')))
-const chosenPractice = ref(readChapterPreference(PRACTICE_KEY, practiceIds, currentUser.value, 'recognize') as Practice)
-// 这个词库没有的练法，按“认意思”来（不改记住的选择）
-const practice = computed<Practice>(() => practices.value.some(p => p.id === chosenPractice.value)
-  ? chosenPractice.value
+const spellPref = ref(readChapterPreference(PRACTICE_KEY, ['recognize', 'spell', 'related'], currentUser.value, 'recognize') === 'spell')
+const canSpell = computed(() => deck.value !== 'reading538')
+const practice = computed<Practice>(() => spellPref.value && canSpell.value
+  ? 'spell'
   : 'recognize')
-function choosePractice(id: Practice) {
-  chosenPractice.value = id
-  writeChapterPreference(PRACTICE_KEY, id, currentUser.value)
+function setSpell(on: boolean) {
+  spellPref.value = on
+  writeChapterPreference(PRACTICE_KEY, on ? 'spell' : 'recognize', currentUser.value)
 }
 watch(() => route.query.deck, (value) => {
   deck.value = parseDeck(value)
@@ -128,7 +121,7 @@ watch([deck, category, listId], () => {
 }, { immediate: true })
 watch(currentUser, (user) => {
   started.value = false
-  chosenPractice.value = readChapterPreference(PRACTICE_KEY, practiceIds, user, 'recognize') as Practice
+  spellPref.value = readChapterPreference(PRACTICE_KEY, ['recognize', 'spell', 'related'], user, 'recognize') === 'spell'
   deck.value = readChapterPreference(DECK_KEY, [...DECK_IDS], user, deck.value) as DeckId
   listId.value = ''
   const next = readChapterPreference(CHAPTER_KEY, chapters, user)
@@ -205,7 +198,6 @@ const SUBTITLE: Record<DeckId, string> = {
   <StudyCardSession
     v-if="started"
     :title="`学新词 · ${DECK_META[deck].name}`"
-    :subtitle="SUBTITLE[deck]"
     :ready="ready"
     :version="version"
     :build="build"
@@ -213,23 +205,14 @@ const SUBTITLE: Record<DeckId, string> = {
     :practice="practice"
     @finished="onFinished"
     @exit="started = false"
-  >
-    <template #plan>
-      ｜ {{ DECK_META[deck].name }}今日新词 {{ store.dailyCount() }} / {{ store.goal() }}
-    </template>
-  </StudyCardSession>
+  />
   <div v-else class="page-narrow" data-setup>
     <div>
       <div class="mb-5 flex flex-col items-start gap-3">
         <StudyBack to="/study" label="背单词" />
-        <div>
-          <h3 class="page-title">
-            学新词
-          </h3>
-          <p class="page-desc">
-            选好再开始，下次进来默认是这次的选择。
-          </p>
-        </div>
+        <h3 class="page-title">
+          学新词
+        </h3>
       </div>
 
       <div class="card p-4 sm:p-6">
@@ -253,27 +236,16 @@ const SUBTITLE: Record<DeckId, string> = {
           {{ SUBTITLE[deck] }}
         </p>
 
-        <div class="mb-2 text-sm text-gray-700 font-bold dark:text-gray-200">
-          学到什么程度
-        </div>
-        <div class="grid mb-4 gap-2 sm:grid-cols-3">
-          <button
-            v-for="p in practices"
-            :key="p.id"
-            :data-practice="p.id"
-            :aria-pressed="practice === p.id"
-            class="border rounded-lg px-3 py-2 text-left"
-            :class="practice === p.id ? 'border-blue-600 bg-blue-50 ring-1 ring-blue-600 dark:bg-blue-500/15' : 'border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800/60 dark:hover:border-gray-600'"
-            @click="choosePractice(p.id)"
+        <label v-if="canSpell" class="mb-4 inline-flex cursor-pointer items-center gap-2 text-sm text-gray-700 dark:text-gray-200">
+          <input
+            type="checkbox"
+            class="h-4 w-4"
+            data-spell-toggle
+            :checked="spellPref"
+            @change="setSpell(($event.target as HTMLInputElement).checked)"
           >
-            <div class="text-sm font-bold" :class="practice === p.id ? 'text-blue-700 dark:text-blue-300' : 'text-gray-900 dark:text-white'">
-              {{ p.label }}
-            </div>
-            <div class="text-xs text-gray-500 dark:text-gray-400">
-              {{ p.desc }}
-            </div>
-          </button>
-        </div>
+          看完词条后，遮住单词拼一遍
+        </label>
 
         <div v-if="deck === 'vocabulary'" class="mb-4">
           <label class="mb-2 block text-sm text-gray-700 font-bold dark:text-gray-200" for="learn-chapter">章节</label>
@@ -306,28 +278,23 @@ const SUBTITLE: Record<DeckId, string> = {
             重试
           </button>
         </p>
-        <p v-else class="mb-4 text-sm text-gray-600 dark:text-gray-300" data-preview>
-          <template v-if="preview">
-            这一轮：复习 {{ preview.reviewCount }} 个到期的词，新词 {{ preview.newCount }} 个。今日新词 {{ store.dailyCount() }} / {{ store.goal() }}。
-          </template>
-          <template v-else>
-            词表加载中…
-          </template>
-        </p>
-
         <button
+          v-else
           data-start
           class="rounded-lg bg-blue-600 px-8 py-2.5 text-white font-bold hover:bg-blue-700 disabled:opacity-50"
           :disabled="!ready || cards.length === 0"
           @click="start"
         >
-          开始
+          开始<span v-if="preview" class="font-normal" data-preview>（新词 {{ preview.newCount }} 个 · 复习 {{ preview.reviewCount }} 个）</span>
         </button>
+        <p v-if="preview" class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+          今日新词 {{ store.dailyCount() }} / {{ store.goal() }}
+        </p>
 
         <!-- 不常改的放进“更多设置”：每天学几个新词、重置记忆 -->
         <details class="mt-6 border-t border-gray-200 pt-4 dark:border-gray-700" data-more-settings>
           <summary class="cursor-pointer text-sm text-gray-600 dark:text-gray-300">
-            更多设置：每天学几个新词（现在 {{ store.goal() }} 个）、重置记忆
+            设置：每天学几个新词（现在 {{ store.goal() }} 个）、重置记忆
           </summary>
           <div class="mt-3 flex flex-wrap items-end justify-between gap-3">
             <div>

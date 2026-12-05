@@ -142,7 +142,7 @@ describe('学新词 writes back to each deck’s original records', () => {
     const mistake = useMistakes().mistakes.value.find(m => m.key === keys[0])
     expect(mistake?.title).toBe(word)
     // 返回上一个：进度、新词计数、错题都还原
-    await button(w, '↩ 返回上一个，重新测试').trigger('click')
+    await w.find('[data-undo]').trigger('click')
     await flushPromises()
     expect(Object.keys(deck.schedules.value).filter(k => deck.schedules.value[k])).toHaveLength(0)
     expect(deck.dailyCount.value).toBe(0)
@@ -175,7 +175,7 @@ describe('学新词 writes back to each deck’s original records', () => {
     }
     useDeckStore('listening179').setSchedule(1, due as any)
     const { w } = await mountLearn('deck=listening179')
-    expect(w.text()).toContain('复习 1（到期 1）')
+    expect(w.find('[data-progress] span').attributes('title')).toContain('复习 1（到期 1）')
     expect(w.find('[data-card]').text()).toContain('复习')
   })
 
@@ -243,29 +243,33 @@ describe('学新词 starts only after you choose, and every screen can go back',
 })
 
 describe('学新词: how far to learn each word', () => {
-  it('three levels; reading keywords have no spelling, the corpus has no related words; the choice is remembered', async () => {
-    const levels = (w: any) => w.findAll('[data-practice]').map((b: any) => b.attributes('data-practice'))
+  it('one spelling checkbox; reading keywords have no spelling; the choice is remembered', async () => {
+    const toggle = (w: any) => w.find('[data-spell-toggle]')
     const { w } = await mountLearn('deck=vocabulary', false)
-    expect(levels(w)).toEqual(['recognize', 'spell', 'related'])
-    expect(w.find('[data-practice="recognize"]').attributes('aria-pressed')).toBe('true')
-    await w.find('[data-practice="spell"]').trigger('click')
+    expect(w.find('[data-practice]').exists()).toBe(false)
+    expect((toggle(w).element as HTMLInputElement).checked).toBe(false)
+    await toggle(w).setValue(true)
     await w.find('[data-deck-choice="reading538"]').trigger('click')
     await settle()
-    expect(levels(w)).toEqual(['recognize', 'related'])
-    expect(w.find('[data-practice="recognize"]').attributes('aria-pressed')).toBe('true')
+    expect(toggle(w).exists()).toBe(false)
     await w.find('[data-deck-choice="corpus"]').trigger('click')
     await settle()
-    expect(levels(w)).toEqual(['recognize', 'spell'])
-    expect(w.find('[data-practice="spell"]').attributes('aria-pressed')).toBe('true')
+    expect((toggle(w).element as HTMLInputElement).checked).toBe(true)
     w.unmount()
     wrappers.pop()
     const again = await mountLearn('deck=listening179', false)
-    expect(again.w.find('[data-practice="spell"]').attributes('aria-pressed')).toBe('true')
+    expect((again.w.find('[data-spell-toggle]').element as HTMLInputElement).checked).toBe(true)
+  })
+
+  it('an old saved 关联词 choice opens as no spelling', async () => {
+    localStorage.setItem('study_learn_practice', 'related')
+    const { w } = await mountLearn('deck=vocabulary', false)
+    expect((w.find('[data-spell-toggle]').element as HTMLInputElement).checked).toBe(false)
   })
 
   it('会拼写: after the entry the word is hidden and typed once; a miss goes to the spelling mistakes, the self-rating stays', async () => {
     const { w } = await mountLearn('deck=listening179', false)
-    await w.find('[data-practice="spell"]').trigger('click')
+    await w.find('[data-spell-toggle]').setValue(true)
     await clickStart(w)
     await settle()
     const word = w.find('[data-word]').text()
@@ -297,25 +301,18 @@ describe('学新词: how far to learn each word', () => {
     expect(w.find('[data-card]').exists()).toBe(true)
   })
 
-  it('认意思 keeps the plain flow; 关联词 marks the synonyms as this round’s focus', async () => {
+  it('without spelling the entry goes straight to 下一个', async () => {
     const plain = await mountLearn('deck=reading538')
     await button(plain.w, '认识').trigger('click')
     await flushPromises()
     expect(button(plain.w, '拼一遍')).toBeUndefined()
     expect(button(plain.w, '下一个')).toBeTruthy()
-    plain.w.unmount()
-    wrappers.pop()
-    const { w } = await mountLearn('deck=listening179', false)
-    await w.find('[data-practice="related"]').trigger('click')
-    await clickStart(w)
-    await settle()
-    await button(w, '认识').trigger('click')
-    await flushPromises()
-    expect(w.find('[data-synonyms]').text()).toContain('这一轮重点记')
-    expect(button(w, '下一个')).toBeTruthy()
+    expect(plain.w.find('[data-synonyms]').exists()).toBe(true)
   })
 
-  it('关联词 on a vocabulary card lists synonyms and extension words with their meanings up front', async () => {
+  it('the front of a card shows no hints; the vocabulary entry keeps one example and folds the rest into 更多', async () => {
+    const source = readFileSync('src/components/StudyCardSession.vue', 'utf8')
+    expect(source).not.toContain('phase="pre"')
     const Hints = (await import('../src/components/VocabCardHints.vue')).default
     const card = {
       key: 'vocabulary:1',
@@ -335,28 +332,29 @@ describe('学新词: how far to learn each word', () => {
     }
     const info = {
       word: 'big',
-      examples: [],
+      examples: ['A big house.', 'Big dogs bark.'],
       synonyms: ['large'],
     }
-    const focus = mount(Hints, {
-      props: {
-        card,
-        phase: 'post',
-        wordInfo: info,
-        related: true,
-      } as any,
+    const w = mount(Hints, {
+      props: { card, wordInfo: info } as any,
     })
-    wrappers.push(focus)
-    expect(focus.find('[data-related]').text()).toContain('large')
-    expect(focus.find('[data-related]').text()).toContain('huge')
-    expect(focus.find('[data-related]').text()).toContain('巨大的')
-    expect(focus.text().match(/huge/g)).toHaveLength(1)
-    const plain = mount(Hints, {
-      props: { card, phase: 'post', wordInfo: info } as any,
+    wrappers.push(w)
+    expect(w.find('[data-example]').text()).toBe('A big house.')
+    const more = w.find('details[data-more]')
+    expect(more.attributes('open')).toBeUndefined()
+    expect(more.find('summary').text()).toContain('例句 · 同义词 · 拓展词')
+    // 和词条例句重复的联网例句不再出现
+    expect(w.text().match(/A big house/g)).toHaveLength(1)
+    expect(more.text()).toContain('Big dogs bark.')
+    expect(more.find('[data-synonym-list]').text()).toContain('large')
+    expect(more.find('[data-extra-list]').text()).toContain('huge')
+    expect(more.find('[data-extra-list]').text()).toContain('巨大的')
+    const hard = mount(Hints, {
+      props: { card, wordInfo: info, lapses: 2 } as any,
     })
-    wrappers.push(plain)
-    expect(plain.find('[data-related]').exists()).toBe(false)
-    expect(plain.text()).toContain('拓展词汇')
+    wrappers.push(hard)
+    expect(hard.find('details[data-more]').attributes('open')).toBeDefined()
+    expect(hard.text()).toContain('已记错 2 次')
   })
 })
 
