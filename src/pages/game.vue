@@ -517,30 +517,27 @@ function optionClass(isAnswer: boolean, isPicked: boolean) {
 </script>
 
 <template>
-  <div class="px-4 pt-6 2xl:px-0">
-    <div
-      class="mx-auto max-w-3xl card p-4 sm:p-6"
-    >
-      <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-3">
-          <StudyBack v-if="stage === 'setup'" to="/study" label="背单词" />
-          <button
-            v-else-if="stage === 'playing' || stage === 'relic'"
-            data-back
-            class="shrink-0 border border-gray-300 rounded-lg bg-white px-3 py-2 text-sm text-gray-600 dark:border-gray-600 dark:bg-gray-800 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-            @click="abandonRun"
-          >
-            ← 返回选词
-          </button>
-          <h3 class="text-xl text-gray-900 font-bold dark:text-white">
-            单词地牢
-          </h3>
-        </div>
-        <span v-if="best.combo > 0" class="text-sm text-gray-500 dark:text-gray-400">
-          最长连击 {{ best.combo }}
+  <div class="page-narrow">
+    <div class="mb-5 flex flex-col items-start gap-3">
+      <StudyBack v-if="stage === 'setup'" to="/study" label="背单词" />
+      <button
+        v-else-if="stage === 'playing' || stage === 'relic'"
+        data-back
+        class="btn-ghost shrink-0 px-2.5 py-1.5 text-gray-500 -ml-2.5 dark:text-gray-400"
+        @click="abandonRun"
+      >
+        ← 返回选词
+      </button>
+      <div class="w-full flex flex-wrap items-end justify-between gap-2">
+        <h3 class="page-title">
+          单词地牢
+        </h3>
+        <span v-if="best.combo > 0" class="inline-flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400">
+          <i class="i-ph-lightning-duotone inline-block text-amber-500" aria-hidden="true" />最长连击 {{ best.combo }}
         </span>
       </div>
-
+    </div>
+    <div class="card p-4 sm:p-6">
       <p v-if="loading" class="py-10 text-center text-gray-500 dark:text-gray-400">
         正在加载词库…
       </p>
@@ -548,7 +545,7 @@ function optionClass(isAnswer: boolean, isPicked: boolean) {
         <p class="mb-3">
           词库加载失败，请检查网络后重试。
         </p>
-        <button class="rounded-lg bg-blue-600 px-4 py-2 text-white" @click="loadWords">
+        <button class="btn-primary" @click="loadWords">
           重试
         </button>
       </div>
@@ -556,10 +553,10 @@ function optionClass(isAnswer: boolean, isPicked: boolean) {
       <!-- 选词源 -->
       <div v-else-if="stage === 'setup'" class="text-gray-900 dark:text-white">
         <!-- 每日地牢 -->
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border border-orange-300 rounded-lg bg-orange-50 p-4 dark:border-orange-700 dark:bg-gray-700" data-daily>
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border border-orange-200 rounded-xl bg-orange-50 p-4 dark:border-orange-500/30 dark:bg-orange-500/10" data-daily>
           <div>
-            <div class="font-bold">
-              📅 每日地牢
+            <div class="flex flex-wrap items-center font-bold">
+              <i class="i-ph-calendar-check-duotone mr-1.5 inline-block text-lg text-orange-500" aria-hidden="true" />每日地牢
               <span v-if="dailyResult?.won" class="ml-2 text-sm text-green-600 dark:text-green-400">今日已通关 · {{ dailyResult.score }} 分</span>
               <span v-else-if="dailyResult" class="ml-2 text-sm text-gray-500 dark:text-gray-300">今日最高 {{ dailyResult.score }} 分，还没通关</span>
             </div>
@@ -567,7 +564,7 @@ function optionClass(isAnswer: boolean, isPicked: boolean) {
               今天的固定关卡，共 {{ DAILY_FLOORS }} 层，打{{ DAILY_SOURCE_LABEL[daily.from] }}（{{ daily.pool.length }} 个），通关算今天打卡
             </div>
           </div>
-          <button class="rounded-lg bg-orange-500 px-5 py-2 text-white font-bold" @click="startDaily">
+          <button class="btn bg-orange-500 text-white shadow-sm hover:bg-orange-600" @click="startDaily">
             {{ dailyResult ? '再打一次' : '挑战' }}
           </button>
         </div>
@@ -575,7 +572,7 @@ function optionClass(isAnswer: boolean, isPicked: boolean) {
         <p class="mb-4 text-sm text-gray-600 dark:text-gray-300">
           也可以自己选词、选模式：每层 {{ ROOMS_PER_FLOOR }} 个房间，最后一间是这层的 Boss。{{ START_HEARTS }} 颗心，答错扣一颗；每打通一层回一颗心、选一件遗物，越往下怪越强、分越高。答对算一次复习，答错记进错词本。
         </p>
-        <h4 class="mb-2 font-bold">
+        <h4 class="mb-2 text-sm font-semibold">
           模式
         </h4>
         <div class="grid mb-4 gap-2 sm:grid-cols-3">
@@ -584,10 +581,10 @@ function optionClass(isAnswer: boolean, isPicked: boolean) {
             :key="m.id"
             :data-mode="m.id"
             :aria-pressed="mode === m.id"
-            class="border rounded-lg px-3 py-2 text-left"
+            class="border rounded-lg px-3 py-2 text-left transition"
             :class="mode === m.id
-              ? 'border-blue-600 bg-blue-50 dark:bg-gray-700'
-              : 'border-gray-300 dark:border-gray-600'"
+              ? 'border-primary-500 bg-primary-50 ring-1 ring-primary-500 dark:bg-primary-500/15'
+              : 'border-gray-200 hover:border-gray-300 dark:border-gray-700 dark:hover:border-gray-600'"
             @click="mode = m.id"
           >
             <div class="font-bold">
@@ -603,7 +600,7 @@ function optionClass(isAnswer: boolean, isPicked: boolean) {
             </div>
           </button>
         </div>
-        <h4 class="mb-2 font-bold">
+        <h4 class="mb-2 text-sm font-semibold">
           打哪些词（可以多选）
         </h4>
         <div class="mb-4 flex flex-col gap-2">
@@ -629,13 +626,13 @@ function optionClass(isAnswer: boolean, isPicked: boolean) {
               v-if="wordLists.length"
               v-model="selection.list"
               aria-label="哪个词表"
-              class="border border-gray-300 rounded-lg bg-white px-2 py-1 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+              class="field px-2 py-1"
             >
               <option v-for="l in wordLists" :key="l.id" :value="l.id">
                 {{ l.name }}
               </option>
             </select>
-            <RouterLink to="/study/lists" class="text-sm text-blue-600 underline dark:text-blue-400" data-manage-lists>
+            <RouterLink to="/study/lists" class="text-sm link" data-manage-lists>
               {{ wordLists.length ? '管理词表' : '还没有词表，去新建' }}
             </RouterLink>
           </div>
@@ -643,14 +640,14 @@ function optionClass(isAnswer: boolean, isPicked: boolean) {
 
         <!-- 22 个章节默认收起，选过的章节会显示在标题里 -->
         <details class="mb-4" :open="selection.chapters.length > 0" data-chapters>
-          <summary class="mb-2 cursor-pointer font-bold">
+          <summary class="mb-2 cursor-pointer text-sm font-semibold">
             词汇表按章节选<span class="ml-1 text-sm text-gray-500 font-normal dark:text-gray-400">（{{ selection.chapters.length ? `已选 ${selection.chapters.length} 章` : '没选' }}）</span>
           </summary>
           <div class="mb-2 flex flex-wrap items-center gap-3">
-            <button class="text-sm text-blue-600 underline dark:text-blue-400" @click="selection.chapters = [...chapters]">
+            <button class="text-sm link" @click="selection.chapters = [...chapters]">
               全选
             </button>
-            <button class="text-sm text-blue-600 underline dark:text-blue-400" @click="selection.chapters = []">
+            <button class="text-sm link" @click="selection.chapters = []">
               清空
             </button>
           </div>
@@ -663,14 +660,14 @@ function optionClass(isAnswer: boolean, isPicked: boolean) {
               class="border rounded-full px-3 py-1 text-sm"
               :class="selection.chapters.includes(chapter)
                 ? 'border-blue-600 bg-blue-600 text-white'
-                : 'border-gray-300 dark:border-gray-600'"
+                : 'border-gray-200 text-gray-600 hover:border-gray-300 dark:border-gray-700 dark:text-gray-300'"
               @click="toggleChapter(chapter)"
             >
               {{ chapterLabel(chapter) }}
             </button>
           </div>
         </details>
-        <h4 class="mb-2 font-bold">
+        <h4 class="mb-2 text-sm font-semibold">
           考点词（带同义替换题；阅读考点词只考认词和同义替换，不考拼写）
         </h4>
         <div class="mb-5 flex flex-wrap gap-2">
@@ -682,7 +679,7 @@ function optionClass(isAnswer: boolean, isPicked: boolean) {
             class="border rounded-full px-3 py-1 text-sm"
             :class="selection.decks.includes(deck)
               ? 'border-blue-600 bg-blue-600 text-white'
-              : 'border-gray-300 dark:border-gray-600'"
+              : 'border-gray-200 text-gray-600 hover:border-gray-300 dark:border-gray-700 dark:text-gray-300'"
             @click="toggleDeck(deck)"
           >
             {{ DECK_LABEL[deck] }}（{{ deckCounts[deck] ?? 0 }}）
@@ -690,7 +687,7 @@ function optionClass(isAnswer: boolean, isPicked: boolean) {
         </div>
         <div class="flex flex-wrap items-center gap-4">
           <button
-            class="rounded-lg bg-blue-600 px-6 py-2.5 text-white font-bold disabled:cursor-not-allowed disabled:opacity-50"
+            class="btn-primary px-6"
             :disabled="pool.length === 0"
             @click="start"
           >

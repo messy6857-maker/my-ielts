@@ -220,13 +220,13 @@ const SUBTITLE: Record<DeckId, string> = {
   </StudyCardSession>
   <div v-else class="page-narrow" data-setup>
     <div>
-      <div class="mb-4 flex items-center gap-3">
+      <div class="mb-5 flex flex-col items-start gap-3">
         <StudyBack to="/study" label="背单词" />
         <div>
           <h3 class="page-title">
             学新词
           </h3>
-          <p class="text-sm text-gray-600 dark:text-gray-300">
+          <p class="page-desc">
             选好再开始，下次进来默认是这次的选择。
           </p>
         </div>
@@ -243,7 +243,7 @@ const SUBTITLE: Record<DeckId, string> = {
             :data-deck-choice="d"
             :aria-pressed="deck === d"
             class="border rounded-lg px-3 py-2 text-sm font-medium"
-            :class="deck === d ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200'"
+            :class="deck === d ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800/60 dark:text-gray-200 dark:hover:border-gray-600'"
             @click="deck = d"
           >
             {{ DECK_META[d].name }}
@@ -263,7 +263,7 @@ const SUBTITLE: Record<DeckId, string> = {
             :data-practice="p.id"
             :aria-pressed="practice === p.id"
             class="border rounded-lg px-3 py-2 text-left"
-            :class="practice === p.id ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/30' : 'border-gray-300 bg-white hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700'"
+            :class="practice === p.id ? 'border-blue-600 bg-blue-50 ring-1 ring-blue-600 dark:bg-blue-500/15' : 'border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800/60 dark:hover:border-gray-600'"
             @click="choosePractice(p.id)"
           >
             <div class="text-sm font-bold" :class="practice === p.id ? 'text-blue-700 dark:text-blue-300' : 'text-gray-900 dark:text-white'">
@@ -277,7 +277,7 @@ const SUBTITLE: Record<DeckId, string> = {
 
         <div v-if="deck === 'vocabulary'" class="mb-4">
           <label class="mb-2 block text-sm text-gray-700 font-bold dark:text-gray-200" for="learn-chapter">章节</label>
-          <select id="learn-chapter" v-model="category" aria-label="章节" class="block w-full border border-gray-300 rounded-lg bg-white p-2.5 text-sm sm:w-60 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+          <select id="learn-chapter" v-model="category" aria-label="章节" class="block w-full field sm:w-60">
             <option v-for="c in chapters" :key="c" :value="c">
               {{ c }}
             </option>
@@ -286,7 +286,7 @@ const SUBTITLE: Record<DeckId, string> = {
 
         <div v-if="deck === 'custom'" class="mb-4">
           <label class="mb-2 block text-sm text-gray-700 font-bold dark:text-gray-200" for="learn-list">词表</label>
-          <select v-if="wordLists.length" id="learn-list" v-model="listId" aria-label="词表" class="block w-full border border-gray-300 rounded-lg bg-white p-2.5 text-sm sm:w-72 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+          <select v-if="wordLists.length" id="learn-list" v-model="listId" aria-label="词表" class="block w-full field sm:w-72">
             <option v-for="l in wordLists" :key="l.id" :value="l.id">
               {{ l.name }}（{{ l.words.length }}）
             </option>

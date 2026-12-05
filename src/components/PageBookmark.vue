@@ -172,7 +172,7 @@ function onRemove(id: string) {
         :aria-label="`回到书签 ${i + 1}`"
         @click="onJump(bm.id)"
       >
-        🔖<span class="hidden sm:inline"> 书签</span> {{ i + 1 }}<span class="hidden sm:inline"> · {{ bookmarkPercent(bm) }}%</span>
+        <i class="i-ph-bookmark-simple-fill mr-1 inline-block align-[-2px] text-primary-500" aria-hidden="true" /><span class="hidden sm:inline">书签</span> {{ i + 1 }}<span class="hidden sm:inline"> · {{ bookmarkPercent(bm) }}%</span>
       </button>
       <button
         type="button"

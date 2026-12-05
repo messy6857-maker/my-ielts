@@ -546,13 +546,13 @@ const modeLabel = computed(() => SPELL_MODES.find(m => m.id === mode.value)!.lab
     <div class="text-gray-900 dark:text-white">
       <!-- 选择 -->
       <template v-if="stage === 'setup'">
-        <div class="mb-4 flex items-center gap-3" data-setup>
+        <div class="mb-5 flex flex-col items-start gap-3" data-setup>
           <StudyBack to="/study" label="背单词" />
           <div>
             <h3 class="page-title">
               练拼写
             </h3>
-            <p class="text-sm text-gray-600 dark:text-gray-300">
+            <p class="page-desc">
               选好再开始。阅读考点词不要求拼写，所以不在这里。
             </p>
           </div>
@@ -577,7 +577,7 @@ const modeLabel = computed(() => SPELL_MODES.find(m => m.id === mode.value)!.lab
                 :data-source="s.id"
                 :aria-pressed="settings.source === s.id"
                 class="border rounded-lg px-3 py-2 text-sm font-medium"
-                :class="settings.source === s.id ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200'"
+                :class="settings.source === s.id ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800/60 dark:text-gray-200 dark:hover:border-gray-600'"
                 @click="settings.source = s.id"
               >
                 {{ s.label }}<template v-if="s.id === 'mistakes' || s.id === 'today'">
@@ -586,7 +586,7 @@ const modeLabel = computed(() => SPELL_MODES.find(m => m.id === mode.value)!.lab
               </button>
             </div>
             <div v-if="settings.source === 'vocabulary'" class="mb-4">
-              <select v-model="settings.chapter" aria-label="章节" class="block w-full border border-gray-300 rounded-lg bg-white p-2.5 text-sm sm:w-60 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+              <select v-model="settings.chapter" aria-label="章节" class="block w-full field sm:w-60">
                 <option v-for="c in chapters" :key="c" :value="c">
                   {{ c }}
                 </option>
@@ -604,7 +604,7 @@ const modeLabel = computed(() => SPELL_MODES.find(m => m.id === mode.value)!.lab
               </label>
             </div>
             <div v-else-if="settings.source === 'custom'" class="mb-4">
-              <select v-if="wordLists.length" v-model="settings.list" aria-label="词表" class="block w-full border border-gray-300 rounded-lg bg-white p-2.5 text-sm sm:w-72 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+              <select v-if="wordLists.length" v-model="settings.list" aria-label="词表" class="block w-full field sm:w-72">
                 <option v-for="l in wordLists" :key="l.id" :value="l.id">
                   {{ l.name }}（{{ l.words.length }}）
                 </option>
@@ -630,7 +630,7 @@ const modeLabel = computed(() => SPELL_MODES.find(m => m.id === mode.value)!.lab
                 :data-mode="m.id"
                 :aria-pressed="settings.mode === m.id"
                 class="border rounded-lg px-3 py-2 text-left"
-                :class="settings.mode === m.id ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/30' : 'border-gray-300 bg-white hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700'"
+                :class="settings.mode === m.id ? 'border-blue-600 bg-blue-50 ring-1 ring-blue-600 dark:bg-blue-500/15' : 'border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800/60 dark:hover:border-gray-600'"
                 @click="settings.mode = m.id"
               >
                 <div class="text-sm font-bold" :class="settings.mode === m.id ? 'text-blue-700 dark:text-blue-300' : ''">
@@ -652,7 +652,7 @@ const modeLabel = computed(() => SPELL_MODES.find(m => m.id === mode.value)!.lab
                 :data-size="n"
                 :aria-pressed="settings.size === n"
                 class="border rounded-lg px-3 py-2 text-sm font-medium"
-                :class="settings.size === n ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200'"
+                :class="settings.size === n ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800/60 dark:text-gray-200 dark:hover:border-gray-600'"
                 @click="settings.size = n"
               >
                 {{ n === 'custom' ? '自定义数量' : n ? `${n} 个` : '全部' }}

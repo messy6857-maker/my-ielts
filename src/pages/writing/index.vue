@@ -302,35 +302,39 @@ function nextPractice() {
 
 <template>
   <div class="page">
-    <div
-      class="mb-4 card p-4 sm:p-6"
-    >
-      <!-- 页签 -->
-      <div class="mb-3 flex items-center justify-between gap-3">
-        <StudyBack to="/ielts" label="雅思考试" />
+    <div class="mb-5 flex flex-col items-start gap-3">
+      <StudyBack to="/ielts" label="雅思考试" />
+      <div class="w-full flex flex-wrap items-end justify-between gap-2">
+        <h3 class="page-title">
+          写作
+        </h3>
         <router-link
           to="/grading/history"
-          class="inline-flex items-center gap-1 text-xs link"
+          class="inline-flex items-center gap-1 text-sm link"
         >
           <i class="i-ph-note-pencil-duotone" aria-hidden="true" /> 批改记录 →
         </router-link>
       </div>
-      <ul
-        class="mb-6 flex gap-1 rounded-xl bg-gray-100 p-1 text-center text-sm font-medium dark:bg-gray-900/60"
-      >
-        <li v-for="tab in TABS" :key="tab.key" class="flex-1">
-          <button
-            class="w-full rounded-lg px-3 py-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-            :class="activeTab === tab.key
-              ? 'bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-white'
-              : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'"
-            @click="activeTab = tab.key"
-          >
-            {{ tab.label }}
-          </button>
-        </li>
-      </ul>
-
+    </div>
+    <!-- 页签 -->
+    <ul
+      class="mb-4 flex gap-1 rounded-xl bg-gray-200/60 p-1 text-center text-sm font-medium dark:bg-gray-800"
+    >
+      <li v-for="tab in TABS" :key="tab.key" class="min-w-0 flex-1">
+        <button
+          class="w-full whitespace-nowrap rounded-lg px-1.5 py-2 transition sm:px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          :class="activeTab === tab.key
+            ? 'bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-white'
+            : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'"
+          @click="activeTab = tab.key"
+        >
+          {{ tab.label }}
+        </button>
+      </li>
+    </ul>
+    <div
+      class="mb-4 card p-4 sm:p-6"
+    >
       <!-- ============ 100 句翻译练习 ============ -->
       <div v-if="activeTab === 'sentences'">
         <!-- 练习模式 -->
