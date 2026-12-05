@@ -230,21 +230,21 @@ function optionClass(
   const key = `${articleKey}-${qIdx}`
   const chosen = answers.value[key]
   const base
-    = 'block w-full rounded-lg border px-4 py-2.5 text-left text-sm transition-colors '
+    = 'option-btn flex w-full items-start gap-3 rounded-lg border px-3.5 py-2.5 text-left text-sm leading-6 transition-colors '
   if (chosen === undefined) {
     return `${
       base
-    }border-gray-200 bg-white hover:border-blue-400 hover:bg-blue-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-blue-500 dark:hover:bg-blue-900/20`
+    }border-gray-200 bg-white text-gray-700 hover:border-primary-300 hover:bg-primary-50/60 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:border-primary-500/50 dark:hover:bg-primary-500/10`
   }
   if (optIdx === correctIdx) {
     return `${
       base
-    }border-green-500 bg-green-50 text-green-800 dark:border-green-500 dark:bg-green-900/30 dark:text-green-300`
+    }is-correct border-emerald-500 bg-emerald-50 text-emerald-800 dark:border-emerald-500/70 dark:bg-emerald-500/15 dark:text-emerald-200`
   }
   if (optIdx === chosen) {
     return `${
       base
-    }border-red-500 bg-red-50 text-red-800 dark:border-red-500 dark:bg-red-900/30 dark:text-red-300`
+    }is-wrong border-rose-500 bg-rose-50 text-rose-800 dark:border-rose-500/70 dark:bg-rose-500/15 dark:text-rose-200`
   }
   return `${
     base
@@ -446,19 +446,22 @@ function paragraphs(passage: string): string[] {
     正在加载文章…
   </p>
   <div class="page-narrow">
-    <div class="mb-6 flex items-center justify-between">
+    <div class="mb-6">
       <h2 class="page-title">
         每日阅读
       </h2>
+      <p class="page-desc">
+        每天早上更新：按你昨天学过的单词写的词汇阅读，加上热点新闻精读。
+      </p>
     </div>
 
     <!-- 无数据 -->
     <div
       v-if="dates.length === 0"
-      class="border border-gray-200 rounded-2xl bg-white p-12 text-center shadow-sm dark:border-gray-700 dark:bg-gray-800"
+      class="card p-12 text-center"
     >
-      <p class="mb-4 text-4xl">
-        🌙
+      <p class="mb-4 text-4xl text-primary-400">
+        <i class="i-ph-moon-stars-duotone inline-block" aria-hidden="true" />
       </p>
       <p class="text-lg text-gray-600 dark:text-gray-300">
         暂无每日阅读，明早8点见
@@ -467,13 +470,15 @@ function paragraphs(passage: string): string[] {
 
     <template v-else>
       <!-- 日期选择 -->
-      <div class="mb-6">
+      <div class="mb-8 flex flex-wrap items-center gap-3">
         <label
-          class="mb-2 block text-sm text-gray-600 font-medium dark:text-gray-400"
-        >选择日期</label>
+          for="daily-date"
+          class="inline-flex items-center gap-1.5 text-sm text-gray-500 font-medium dark:text-gray-400"
+        ><i class="i-ph-calendar-blank-duotone text-base" aria-hidden="true" />选择日期</label>
         <select
+          id="daily-date"
           v-model="selectedDate"
-          class="border border-gray-300 rounded-lg bg-white px-4 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+          class="border border-gray-300 rounded-lg bg-white px-3 py-1.5 text-sm text-gray-900 shadow-sm dark:border-gray-600 focus:border-primary-500 dark:bg-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500/30"
         >
           <option v-for="d in dates" :key="d" :value="d">
             {{ d }}
@@ -484,21 +489,22 @@ function paragraphs(passage: string): string[] {
       <template v-if="daily">
         <!-- 第一部分：词汇阅读（按账号个性化；游客不显示） -->
         <section v-if="myVocabReading" class="mb-8">
-          <h3 class="mb-4 text-lg text-gray-900 font-bold dark:text-white">
-            📖 词汇阅读
+          <h3 class="mb-4 flex items-center gap-2 text-lg text-gray-900 font-bold dark:text-white">
+            <span class="tile h-8 w-8 tile-blue text-lg" aria-hidden="true"><i class="i-ph-book-open-text-duotone" /></span>
+            词汇阅读
             <span
-              class="ml-2 text-sm text-gray-500 font-normal dark:text-gray-400"
+              class="text-sm text-gray-500 font-normal dark:text-gray-400"
             >基于你昨天学过的单词</span>
           </h3>
           <article
             id="reading-vocab"
-            class="scroll-mt-20 border border-gray-200 rounded-2xl bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
+            class="scroll-mt-20 card p-5 sm:p-8"
           >
-            <h4 class="mb-3 text-xl text-gray-900 font-bold dark:text-white">
+            <h4 class="article-title mb-3">
               {{ myVocabReading.title }}
             </h4>
             <p class="mb-3 text-xs text-gray-400 dark:text-gray-500">
-              💡 点单词查中文意思，选中一句话可以翻译
+              <i class="i-ph-lightbulb-duotone mr-1 inline-block align-[-2px] text-amber-500" aria-hidden="true" />点单词查中文意思，选中一句话可以翻译
             </p>
             <div
               v-if="myVocabReading.basedOn?.length"
@@ -507,13 +513,13 @@ function paragraphs(passage: string): string[] {
               <span
                 v-for="w in myVocabReading.basedOn"
                 :key="w"
-                class="rounded-full bg-blue-100 px-3 py-1 text-xs text-blue-700 font-medium dark:bg-blue-900/40 dark:text-blue-300"
+                class="rounded-full bg-primary-50 px-3 py-1 text-xs text-primary-700 font-medium ring-1 ring-primary-100 dark:bg-primary-500/15 dark:text-primary-300 dark:ring-primary-500/20"
               >
                 {{ w }}
               </span>
             </div>
             <div
-              class="passage-text mb-4 text-gray-700 leading-relaxed space-y-4 dark:text-gray-300"
+              class="passage-text article-body mb-6 space-y-5"
               data-article="vocab"
               @click="onPassageClick($event, myVocabReading.notes)"
             >
@@ -529,10 +535,10 @@ function paragraphs(passage: string): string[] {
             <!-- 生词注释 -->
             <div
               v-if="myVocabReading.notes.length"
-              class="mb-4 rounded-xl bg-gray-50 p-4 dark:bg-gray-900/50"
+              class="mb-6 border border-gray-100 rounded-xl bg-gray-50/70 p-4 dark:border-gray-700/60 dark:bg-gray-900/40 sm:p-5"
             >
               <p
-                class="mb-2 text-sm text-gray-700 font-bold dark:text-gray-300"
+                class="mb-3 text-sm text-gray-800 font-semibold dark:text-gray-200"
               >
                 生词注释
                 <span class="text-gray-400 font-normal">（点击单词查看中文）</span>
@@ -549,7 +555,7 @@ function paragraphs(passage: string): string[] {
                   </option>
                 </select>
               </p>
-              <ul class="space-y-1.5">
+              <ul class="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
                 <li
                   v-for="(n, i) in myVocabReading.notes"
                   :key="i"
@@ -572,11 +578,12 @@ function paragraphs(passage: string): string[] {
                   >{{ phoneticOf(n.word) }}</span>
                   <button
                     type="button"
-                    class="ml-1.5 text-xs opacity-70 hover:opacity-100"
+                    class="ml-1 align-[-2px] text-sm text-gray-400 hover:text-primary-600 dark:hover:text-primary-400"
                     title="朗读发音"
+                    aria-label="朗读发音"
                     @click="speak(n.word)"
                   >
-                    🔊
+                    <i class="i-ph-speaker-high-duotone inline-block" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
@@ -606,14 +613,15 @@ function paragraphs(passage: string): string[] {
               <div
                 v-for="(qs, qi) in myVocabReading.questions"
                 :key="qi"
-                class="border border-gray-100 rounded-xl p-4 dark:border-gray-700"
+                class="border border-gray-100 rounded-xl p-4 dark:border-gray-700/60 sm:p-5"
               >
                 <p
-                  class="mb-3 text-sm text-gray-800 font-medium dark:text-gray-200"
+                  class="mb-3 flex gap-2.5 text-sm text-gray-800 font-medium leading-6 dark:text-gray-200"
                 >
-                  {{ qi + 1 }}. {{ qs.q }}
+                  <span class="q-num">{{ qi + 1 }}</span>
+                  <span>{{ qs.q }}</span>
                 </p>
-                <div class="space-y-2">
+                <div class="space-y-2 sm:pl-9">
                   <button
                     v-for="(opt, oi) in qs.options"
                     :key="oi"
@@ -622,12 +630,12 @@ function paragraphs(passage: string): string[] {
                     "
                     @click="selectOption(`${selectedDate}-vocab-${qi}`, oi)"
                   >
-                    {{ opt }}
+                    <span class="opt-letter" aria-hidden="true">{{ 'ABCDEFG'[oi] }}</span>{{ opt }}
                   </button>
                 </div>
                 <p
                   v-if="`${selectedDate}-vocab-${qi}` in answers"
-                  class="mt-2 text-sm"
+                  class="mt-3 text-sm font-medium sm:pl-9"
                   :class="
                     answers[`${selectedDate}-vocab-${qi}`] === qs.answer
                       ? 'text-green-600 dark:text-green-400'
@@ -647,27 +655,27 @@ function paragraphs(passage: string): string[] {
         <!-- 词汇阅读加载态 -->
         <section v-else-if="currentUser && vocabLoading" class="mb-8">
           <div
-            class="border border-gray-200 rounded-2xl bg-white p-6 text-center dark:border-gray-700 dark:bg-gray-800"
+            class="card p-6 text-center"
           >
             <p class="text-sm text-gray-500 dark:text-gray-400">
-              📖 词汇阅读加载中…
+              <i class="i-ph-book-open-text-duotone mr-1 inline-block align-[-2px] text-primary-500" aria-hidden="true" />词汇阅读加载中…
             </p>
           </div>
         </section>
         <!-- 词汇阅读加载失败 -->
         <section v-else-if="currentUser && vocabError" class="mb-8">
           <div
-            class="border border-gray-200 rounded-2xl bg-white p-6 text-center dark:border-gray-700 dark:bg-gray-800"
+            class="card p-6 text-center"
           >
             <p class="text-sm text-gray-500 dark:text-gray-400">
-              📖 词汇阅读加载失败，请稍后重试
+              <i class="i-ph-book-open-text-duotone mr-1 inline-block align-[-2px] text-primary-500" aria-hidden="true" />词汇阅读加载失败，请稍后重试
             </p>
           </div>
         </section>
         <!-- 登录用户本日暂无词汇阅读 -->
         <section v-else-if="currentUser" class="mb-8">
           <div
-            class="border border-gray-300 rounded-2xl border-dashed bg-gray-50 p-6 text-center dark:border-gray-600 dark:bg-gray-800/50"
+            class="border border-gray-300 rounded-xl border-dashed bg-white/60 p-6 text-center dark:border-gray-700 dark:bg-gray-800/40"
           >
             <p class="text-sm text-gray-500 dark:text-gray-400">
               📖 本日暂无词汇阅读
@@ -677,10 +685,10 @@ function paragraphs(passage: string): string[] {
         <!-- 游客提示：登录后可看个性化词汇阅读 -->
         <section v-else-if="!currentUser" class="mb-8">
           <div
-            class="border border-gray-300 rounded-2xl border-dashed bg-gray-50 p-6 text-center dark:border-gray-600 dark:bg-gray-800/50"
+            class="border border-gray-300 rounded-xl border-dashed bg-white/60 p-6 text-center dark:border-gray-700 dark:bg-gray-800/40"
           >
             <p class="text-sm text-gray-500 dark:text-gray-400">
-              📖 词汇阅读是按你的学词记录个性化生成的，
+              <i class="i-ph-book-open-text-duotone mr-1 inline-block align-[-2px] text-primary-500" aria-hidden="true" />词汇阅读是按你的学词记录个性化生成的，
               <router-link
                 to="/login"
                 class="text-blue-600 underline underline-offset-2 dark:text-blue-400"
@@ -694,43 +702,44 @@ function paragraphs(passage: string): string[] {
 
         <!-- 第二部分：热点阅读 -->
         <section v-if="daily.newsReadings.length" class="mb-8">
-          <h3 class="mb-4 text-lg text-gray-900 font-bold dark:text-white">
-            📰 热点阅读
+          <h3 class="mb-4 flex items-center gap-2 text-lg text-gray-900 font-bold dark:text-white">
+            <span class="tile h-8 w-8 tile-amber text-lg" aria-hidden="true"><i class="i-ph-newspaper-duotone" /></span>
+            热点阅读
             <span
-              class="ml-2 text-sm text-gray-500 font-normal dark:text-gray-400"
+              class="text-sm text-gray-500 font-normal dark:text-gray-400"
             >{{ daily.newsReadings.length }} 篇</span>
           </h3>
           <article
             v-for="(art, ai) in daily.newsReadings"
             :id="`reading-news-${ai}`"
             :key="ai"
-            class="mb-6 scroll-mt-20 border border-gray-200 rounded-2xl bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
+            class="mb-6 scroll-mt-20 card p-5 sm:p-8"
           >
-            <h4 class="mb-1 text-xl text-gray-900 font-bold dark:text-white">
+            <h4 class="article-title mb-2">
               {{ art.title }}
             </h4>
-            <p v-if="art.source" class="mb-3 text-xs text-gray-400">
+            <p v-if="art.source" class="mb-4 text-xs text-gray-400 dark:text-gray-500">
               来源：{{ art.source }}
             </p>
-            <p class="mb-3 flex flex-wrap gap-2 text-sm" :data-typing-links="ai">
+            <p class="mb-4 flex flex-wrap gap-2 text-sm" :data-typing-links="ai">
               <RouterLink
                 :to="{ path: '/reading/typing', query: { date: selectedDate, a: String(ai) } }"
-                class="border border-blue-200 rounded-lg px-3 py-1 text-blue-700 dark:border-blue-800 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-900/30"
+                class="btn-secondary px-3 py-1.5 text-xs"
               >
-                ⌨ 逐句跟打
+                <i class="i-ph-keyboard-duotone text-sm text-primary-500" aria-hidden="true" />逐句跟打
               </RouterLink>
               <RouterLink
                 :to="{ path: '/reading/typing', query: { date: selectedDate, a: String(ai), mode: 'dictation' } }"
-                class="border border-blue-200 rounded-lg px-3 py-1 text-blue-700 dark:border-blue-800 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-900/30"
+                class="btn-secondary px-3 py-1.5 text-xs"
               >
-                ✍ 逐句默写
+                <i class="i-ph-pencil-simple-line-duotone text-sm text-primary-500" aria-hidden="true" />逐句默写
               </RouterLink>
             </p>
             <p class="mb-3 text-xs text-gray-400 dark:text-gray-500">
-              💡 点单词查中文意思，选中一句话可以翻译
+              <i class="i-ph-lightbulb-duotone mr-1 inline-block align-[-2px] text-amber-500" aria-hidden="true" />点单词查中文意思，选中一句话可以翻译
             </p>
             <div
-              class="passage-text mb-4 text-gray-700 leading-relaxed space-y-4 dark:text-gray-300"
+              class="passage-text article-body mb-6 space-y-5"
               :data-article="`news-${ai}`"
               @click="onPassageClick($event, art.notes)"
             >
@@ -746,10 +755,10 @@ function paragraphs(passage: string): string[] {
             <!-- 生词注释 -->
             <div
               v-if="art.notes.length"
-              class="mb-4 rounded-xl bg-gray-50 p-4 dark:bg-gray-900/50"
+              class="mb-6 border border-gray-100 rounded-xl bg-gray-50/70 p-4 dark:border-gray-700/60 dark:bg-gray-900/40 sm:p-5"
             >
               <p
-                class="mb-2 text-sm text-gray-700 font-bold dark:text-gray-300"
+                class="mb-3 text-sm text-gray-800 font-semibold dark:text-gray-200"
               >
                 生词注释
                 <span class="text-gray-400 font-normal">（点击单词查看中文）</span>
@@ -766,7 +775,7 @@ function paragraphs(passage: string): string[] {
                   </option>
                 </select>
               </p>
-              <ul class="space-y-1.5">
+              <ul class="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
                 <li v-for="(n, i) in art.notes" :key="i" class="text-sm">
                   <span
                     class="mr-1.5 inline-block h-2 w-2 rounded-full"
@@ -807,14 +816,15 @@ function paragraphs(passage: string): string[] {
               <div
                 v-for="(qs, qi) in art.questions"
                 :key="qi"
-                class="border border-gray-100 rounded-xl p-4 dark:border-gray-700"
+                class="border border-gray-100 rounded-xl p-4 dark:border-gray-700/60 sm:p-5"
               >
                 <p
-                  class="mb-3 text-sm text-gray-800 font-medium dark:text-gray-200"
+                  class="mb-3 flex gap-2.5 text-sm text-gray-800 font-medium leading-6 dark:text-gray-200"
                 >
-                  {{ qi + 1 }}. {{ qs.q }}
+                  <span class="q-num">{{ qi + 1 }}</span>
+                  <span>{{ qs.q }}</span>
                 </p>
-                <div class="space-y-2">
+                <div class="space-y-2 sm:pl-9">
                   <button
                     v-for="(opt, oi) in qs.options"
                     :key="oi"
@@ -828,12 +838,12 @@ function paragraphs(passage: string): string[] {
                     "
                     @click="selectOption(`${selectedDate}-news${ai}-${qi}`, oi)"
                   >
-                    {{ opt }}
+                    <span class="opt-letter" aria-hidden="true">{{ 'ABCDEFG'[oi] }}</span>{{ opt }}
                   </button>
                 </div>
                 <p
                   v-if="`${selectedDate}-news${ai}-${qi}` in answers"
-                  class="mt-2 text-sm"
+                  class="mt-3 text-sm font-medium sm:pl-9"
                   :class="
                     answers[`${selectedDate}-news${ai}-${qi}`] === qs.answer
                       ? 'text-green-600 dark:text-green-400'
@@ -853,7 +863,7 @@ function paragraphs(passage: string): string[] {
         <!-- 这里只读文章；想练雅思真题的题型去限时模考 -->
         <p class="mb-8 text-center text-sm text-gray-500 dark:text-gray-400" data-exam-hint>
           生词点“＋ 词表”加进我的词表，在背单词里练。想练雅思真题的题型？
-          <RouterLink to="/mock/reading-test" class="text-blue-700 underline dark:text-blue-300">
+          <RouterLink to="/mock/reading-test" class="link">
             去限时模考 →
           </RouterLink>
         </p>
@@ -876,7 +886,7 @@ function paragraphs(passage: string): string[] {
           v-for="item in readingIndex"
           :key="item.id"
           type="button"
-          class="border border-gray-200 rounded-full bg-white/90 px-3.5 py-1.5 text-xs text-gray-600 font-medium shadow-md backdrop-blur transition-colors dark:border-gray-600 hover:border-blue-400 dark:bg-gray-800/90 hover:bg-blue-50 dark:text-gray-300 hover:text-blue-700 dark:hover:border-blue-500 dark:hover:bg-blue-900/40 dark:hover:text-blue-300"
+          class="border border-gray-200 rounded-full bg-white/90 px-3.5 py-1.5 text-xs text-gray-600 font-medium shadow-md backdrop-blur transition-colors dark:border-gray-700 hover:border-primary-300 dark:bg-gray-800/90 hover:bg-primary-50 dark:text-gray-300 hover:text-primary-700 dark:hover:border-primary-500/60 dark:hover:bg-primary-500/15 dark:hover:text-primary-300"
           @click="jumpTo(item.id)"
         >
           {{ item.label }}
@@ -960,3 +970,28 @@ function paragraphs(passage: string): string[] {
     </div>
   </div>
 </template>
+
+<style scoped>
+.article-title {
+  @apply text-xl sm:text-2xl text-gray-900 font-bold leading-snug tracking-tight dark:text-white;
+}
+/* 英文正文：衬线字体、稍大字号和宽松行距，长文更好读 */
+.article-body {
+  @apply text-gray-800 dark:text-gray-200;
+  font-family: Charter, 'Iowan Old Style', Georgia, Cambria, 'Times New Roman', 'Noto Serif', serif;
+  font-size: 1.075rem;
+  line-height: 1.8;
+}
+.q-num {
+  @apply mt-0.5 h-6 w-6 shrink-0 grid place-items-center rounded-full bg-primary-50 text-xs text-primary-700 font-semibold dark:bg-primary-500/15 dark:text-primary-300;
+}
+.opt-letter {
+  @apply mt-0.5 h-5 w-5 shrink-0 grid place-items-center rounded-md border border-gray-200 text-[11px] text-gray-500 font-semibold leading-none dark:border-gray-600 dark:text-gray-400;
+}
+.is-correct .opt-letter {
+  @apply border-emerald-500 bg-emerald-500 text-white;
+}
+.is-wrong .opt-letter {
+  @apply border-rose-500 bg-rose-500 text-white;
+}
+</style>
