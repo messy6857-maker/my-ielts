@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { DeckId } from '../utils/studyDeck'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useAuth } from '../composables/useAuth'
@@ -9,17 +10,20 @@ import {
   MISTAKE_MODULE_LABEL,
   useMistakes,
 } from '../composables/useStudyData'
-import {
-  formatDuration,
-  useStudyTimer,
-} from '../composables/useStudyTimer'
+import { useStudyDeck } from '../composables/useStudyDeck'
+import { useStudyTimer } from '../composables/useStudyTimer'
+import { readChapterPreference } from '../utils/chapterPreference'
+import { buildDailyChecklist, nextChecklistItem } from '../utils/dailyChecklist'
+import { readDailyReadingDone } from '../utils/dailyReadingDone'
+import { DECK_IDS } from '../utils/studyDeck'
 import { buildTodayTasks } from '../utils/todayTasks'
+import indexData from './reading/daily/index.json'
 
 defineOptions({
   name: 'IndexPage',
 })
 
-const { mistakes, totalCount: mistakeCount, dueCount: mistakeDueCount } = useMistakes()
+const { mistakes, dueCount: mistakeDueCount } = useMistakes()
 const { currentUser } = useAuth()
 const { schedules } = useWordSchedule()
 // 到期复习按全部词库算（词汇表、阅读考点词、听力 179、语料库，各自的键互不重叠）
@@ -50,6 +54,33 @@ const today = computed(() => {
 })
 
 watch(currentUser, refreshTasks)
+
+// “今天学什么”清单：新词按“学新词”页上次选的词库算（每个词库有自己的每日目标）
+const learnDeck = computed(() => {
+  void tasksTick.value
+  return readChapterPreference('study_learn_deck', [...DECK_IDS], currentUser.value, 'vocabulary') as DeckId
+})
+const deckStores = Object.fromEntries(DECK_IDS.map(d => [
+  d,
+  useStudyDeck(d),
+])) as Record<DeckId, ReturnType<typeof useStudyDeck>>
+const latestReading = (indexData as { dates?: string[] }).dates?.[0] ?? ''
+const checklist = computed(() => {
+  void tasksTick.value
+  const deck = deckStores[learnDeck.value]
+  return buildDailyChecklist({
+    dueWords: today.value.dueWordCount,
+    dueMistakes: mistakeDueCount.value,
+    newWordsToday: deck.dailyCount(),
+    newWordGoal: deck.goal(),
+    latestReading,
+    readingDoneDate: readDailyReadingDone(currentUser.value),
+    studySeconds: timer.dailySeconds.value,
+    studyGoalSeconds: timer.dailyGoal,
+  })
+})
+const checklistDone = computed(() => checklist.value.filter(i => i.done).length)
+const nextItem = computed(() => nextChecklistItem(checklist.value))
 
 // A-15: a home page left open across midnight must roll to the new day.
 // Poll once a minute for a date change; on rollover re-run the same refresh
@@ -126,70 +157,55 @@ const menus = [
           </button>
         </div>
 
-        <div
-          class="grid grid-cols-2 mb-4 gap-3 lg:grid-cols-4"
-        >
-          <RouterLink
-            to="/study"
-            class="stat-tile"
-          >
-            <p class="text-xs text-gray-500 dark:text-gray-400">
-              今日到期复习
-            </p>
-            <p class="mt-2 text-3xl text-gray-900 font-bold tabular-nums dark:text-white">
-              {{ today.dueWordCount }}
-            </p>
-            <p class="mt-2 text-xs text-primary-600 font-medium dark:text-primary-400">
-              {{ mistakeCount > 0 ? `今天到期 ${mistakeDueCount} 个 →` : '去复习 →' }}
-            </p>
-          </RouterLink>
-          <div class="stat-tile">
-            <p class="text-xs text-gray-500 dark:text-gray-400">
-              今日学习时长
-            </p>
-            <p class="mt-2 text-3xl text-gray-900 font-bold tabular-nums dark:text-white">
-              {{ formatDuration(today.studySeconds) }}
-            </p>
-            <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-              含自测 / 精听 / 听写 / 模考
-            </p>
+        <!-- 今天学什么：做完一项勾一项 -->
+        <div class="mb-5" data-daily-checklist>
+          <div class="mb-2 flex items-center justify-between gap-2">
+            <h2 class="text-sm text-gray-800 font-semibold dark:text-gray-200">
+              今天学什么
+            </h2>
+            <span class="text-xs text-gray-500 tabular-nums dark:text-gray-400">已完成 {{ checklistDone }} / {{ checklist.length }}</span>
           </div>
-          <RouterLink
-            to="/mistakes"
-            data-today-mistakes
-            class="stat-tile"
-          >
-            <p class="text-xs text-gray-500 dark:text-gray-400">
-              错词本
-            </p>
-            <p class="mt-2 text-3xl text-gray-900 font-bold tabular-nums dark:text-white">
-              {{ mistakeCount }}
-            </p>
-            <p class="mt-2 text-xs text-primary-600 font-medium dark:text-primary-400">
-              {{ mistakeCount > 0 ? `今天到期 ${mistakeDueCount} 个 →` : '去复习 →' }}
-            </p>
-          </RouterLink>
-          <div class="stat-tile">
-            <p class="text-xs text-gray-500 dark:text-gray-400">
-              待继续
-            </p>
-            <p class="mt-2 text-3xl text-gray-900 font-bold tabular-nums dark:text-white">
-              {{ today.unfinishedMocks.length + today.writingDrafts.length }}
-            </p>
-            <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-              模考草稿 + 写作草稿
-            </p>
+          <div class="mb-3 h-1.5 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700" aria-hidden="true">
+            <div class="h-full rounded-full bg-emerald-500 transition-all duration-300" :style="{ width: `${(checklistDone / checklist.length) * 100}%` }" />
           </div>
+          <ul class="grid gap-2 sm:grid-cols-2">
+            <li v-for="item in checklist" :key="item.id">
+              <component
+                :is="item.to ? RouterLink : 'div'"
+                :to="item.to"
+                class="flex items-center gap-3 border rounded-lg px-3 py-2.5 transition"
+                :class="[
+                  item.done
+                    ? 'border-gray-100 bg-gray-50/60 dark:border-gray-700/60 dark:bg-gray-900/30'
+                    : nextItem?.id === item.id
+                      ? 'border-primary-300 bg-primary-50/60 dark:border-primary-500/50 dark:bg-primary-500/10'
+                      : 'border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800',
+                  item.to && !item.done ? 'hover:border-primary-300 hover:bg-primary-50/60 dark:hover:border-primary-500/50' : '',
+                ]"
+                :data-checklist-item="item.id"
+                :data-today-mistakes="item.id === 'mistakes' ? '' : undefined"
+                :data-done="item.done ? '1' : undefined"
+              >
+                <i
+                  class="shrink-0 text-xl"
+                  :class="item.done ? 'i-ph-check-circle-fill text-emerald-500' : `${item.icon} text-gray-400 dark:text-gray-500`"
+                  aria-hidden="true"
+                />
+                <span class="min-w-0 flex-1">
+                  <span class="block text-sm font-medium" :class="item.done ? 'text-gray-400 line-through dark:text-gray-500' : 'text-gray-900 dark:text-white'">{{ item.label }}</span>
+                  <span class="block text-xs text-gray-500 dark:text-gray-400">{{ item.detail }}</span>
+                </span>
+                <span v-if="nextItem?.id === item.id" class="shrink-0 rounded-full bg-primary-600 px-2 py-0.5 text-xs text-white font-medium">下一步</span>
+                <i v-else-if="item.to && !item.done" class="i-ph-caret-right shrink-0 text-gray-300 dark:text-gray-600" aria-hidden="true" />
+              </component>
+            </li>
+          </ul>
+          <p v-if="checklistDone === checklist.length" class="fx-pop mt-3 text-center text-sm text-emerald-600 font-medium dark:text-emerald-400">
+            今天的任务都完成了 🎉
+          </p>
         </div>
 
-        <div
-          v-if="today.isEmpty"
-          class="flex items-center gap-2 border border-gray-200 rounded-lg border-dashed bg-gray-50/60 p-4 text-sm text-gray-500 dark:border-gray-700 dark:bg-gray-900/30 dark:text-gray-400"
-        >
-          <i class="i-ph-sparkle-duotone shrink-0 text-lg text-primary-500" aria-hidden="true" />
-          今天还没有复习任务或进行中的练习。可以从下面的入口开始。
-        </div>
-        <div v-else class="text-sm space-y-3">
+        <div v-if="!today.isEmpty" class="text-sm space-y-3">
           <div v-if="today.recentMistakes.length">
             <p class="mb-1 text-gray-800 font-medium dark:text-gray-200">
               最近错题
@@ -272,12 +288,3 @@ const menus = [
     </section>
   </div>
 </template>
-
-<style scoped>
-.stat-tile {
-  @apply block rounded-lg border border-gray-100 bg-gray-50/80 p-3 sm:p-4 transition dark:border-gray-700/60 dark:bg-gray-900/40;
-}
-a.stat-tile:hover {
-  @apply border-primary-200 bg-primary-50/60 dark:border-primary-500/40 dark:bg-primary-500/10;
-}
-</style>
