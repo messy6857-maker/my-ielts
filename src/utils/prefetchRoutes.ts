@@ -1,4 +1,5 @@
 import type { RouteLocationRaw, Router } from 'vue-router'
+import { isBot } from './isBot'
 
 // 路由代码预取：每个页面是单独的 chunk，点进去才下载。线上每次请求往返约 0.4 秒，
 // 进新页面要先等 页面 chunk → 它依赖的 chunk 这一串，所以提前把“下一步可能去的页面”下好：
@@ -13,6 +14,9 @@ const IDLE_DELAY_MS = 1500
 
 /** 网络是否适合空闲时批量预取 */
 export function canIdlePrefetch(nav: Navigator | undefined = globalThis.navigator): boolean {
+  // 爬虫不需要预取，省得它一次下几十个页面代码（也会被它中途丢掉、误报加载失败）
+  if (isBot(nav))
+    return false
   const conn = (nav as Navigator & { connection?: { saveData?: boolean, effectiveType?: string } } | undefined)?.connection
   if (!conn)
     return true
