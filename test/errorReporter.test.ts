@@ -46,13 +46,27 @@ describe('error reporter', () => {
     expect(JSON.stringify(sent)).not.toContain('secret')
   })
 
-  it('does not resend an error kind already reported this session', () => {
+  it('later reports only the extra count of an error kind already sent, a limited number of times', () => {
     const { reporter, sent, timers } = setup()
-    reporter.report('vue', 'boom')
+    reporter.report('vue', 'boom', { stack: 'at A', source: 'Comp' })
     timers[0]()
-    reporter.report('vue', 'boom')
-    reporter.flush()
     expect(sent).toHaveLength(1)
+    reporter.report('vue', 'boom')
+    reporter.report('vue', 'boom')
+    reporter.report('vue', 'boom')
+    expect(timers).toHaveLength(2)
+    timers[1]()
+    expect(sent).toHaveLength(2)
+    // 和第一次一样的 stack/source，服务器才会累加到同一组
+    expect(sent[1].events).toEqual([
+      { ...sent[0].events[0], count: 3 },
+    ])
+    for (let i = 0; i < 10; i++) {
+      reporter.report('vue', 'boom')
+      reporter.flush()
+    }
+    // 第一次 + 最多 5 次补报
+    expect(sent).toHaveLength(6)
   })
 
   it('ignores noise from extensions, cross-origin scripts and media autoplay', () => {
