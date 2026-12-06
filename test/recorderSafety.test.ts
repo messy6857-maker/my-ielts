@@ -233,3 +233,83 @@ it('keeps final transcript segments with confidence and the recorded blob for lo
   expect(r.audioBlob.value).toBeNull()
   expect(r.segments.value).toEqual([])
 })
+it('keeps the last sentence\'s final result that arrives just after stop, but not after clear or a new take', async () => {
+  let recognizer: any
+  vi.stubGlobal(
+    'SpeechRecognition',
+    class {
+      onresult: any
+      onend: any
+      constructor() {
+        // eslint-disable-next-line ts/no-this-alias
+        recognizer = this
+      }
+
+      start() {}
+      stop() {}
+    },
+  )
+  vi.mocked(navigator.mediaDevices.getUserMedia).mockResolvedValue({
+    getTracks: () => [
+      {
+        stop: vi.fn(),
+      },
+    ],
+  } as any)
+  const result = (transcript: string, confidence: number, isFinal: boolean) => Object.assign([
+    { transcript, confidence },
+  ], { isFinal })
+  const r = make()
+  await r.start()
+  const first = recognizer
+  first.onresult({
+    resultIndex: 0,
+    results: [
+      result('I grew up', 0.9, true),
+    ],
+  })
+  first.onresult({
+    resultIndex: 1,
+    results: [
+      result('I grew up', 0.9, true),
+      result('in a small', 0, false),
+    ],
+  })
+  expect(r.transcript.value).toBe('I grew up in a small')
+  r.stop()
+  // 停止后浏览器才给出最后一句的最终结果
+  first.onresult({
+    resultIndex: 1,
+    results: [
+      result('I grew up', 0.9, true),
+      result('in a small town', 0.85, true),
+    ],
+  })
+  expect(r.transcript.value).toBe('I grew up in a small town')
+  expect(r.segments.value.map(s => s.text)).toEqual(['I grew up', 'in a small town'])
+  // 识别器结束后再来的结果不收
+  first.onend()
+  first.onresult({
+    resultIndex: 2,
+    results: [
+      result('x', 0.9, true),
+      result('y', 0.9, true),
+      result('late', 0.9, true),
+    ],
+  })
+  expect(r.transcript.value).toBe('I grew up in a small town')
+
+  // 重录：旧识别器的迟到结果不能混进新一轮
+  await r.start()
+  r.stop()
+  const second = recognizer
+  r.clear()
+  second.onresult({
+    resultIndex: 0,
+    results: [
+      result('stale', 0.9, true),
+    ],
+  })
+  expect(r.transcript.value).toBe('')
+  expect(r.segments.value).toEqual([])
+})
