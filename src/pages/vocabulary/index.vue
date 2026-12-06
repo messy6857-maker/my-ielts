@@ -339,22 +339,25 @@ function onAudioKeydown(ev) {
   }
   if (!['ArrowLeft', 'ArrowRight', ' '].includes(ev.key))
     return
+  // 只控制本页的章节音频（不碰页面别处的播放器）
+  const audioTag = mediaRoot.value?.querySelector('audio.chapter')
+  if (!audioTag)
+    return
   ev.preventDefault()
-  const audioTags = document.getElementsByTagName('audio')
   const keyMap = {
     ArrowLeft: -5,
     ArrowRight: 5,
   }
-  for (const audioTag of audioTags) {
-    audioTag.blur()
-    if (keyMap[ev.key]) {
-      const step = keyMap[ev.key]
-      audioTag.currentTime = audioTag.currentTime + step
+  audioTag.blur()
+  if (keyMap[ev.key])
+    audioTag.currentTime = Math.max(0, audioTag.currentTime + keyMap[ev.key])
+  if (ev.key === ' ') {
+    if (audioTag.paused) {
+      // 还没加载好、被别的声音打断或断网时 play() 会失败：这里不当错误处理
+      audioTag.play()?.catch(() => {})
     }
-    if (ev.key === ' ') {
-      if (audioTag.paused)
-        audioTag.play()
-      else audioTag.pause()
+    else {
+      audioTag.pause()
     }
   }
 }
