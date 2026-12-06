@@ -29,16 +29,37 @@ export function useRecorder() {
   let recorder: MediaRecorder | null = null
   let stream: MediaStream | null = null
   let recognition: any = null
+  // 刚停止的识别器：点“停止”时正在说的最后一句，浏览器要稍后才给出最终结果，
+  // 这段时间内还收它的最终结果，不然最后一句只剩识别中途的半成品文字、也没有置信度
+  let finishing: any = null
+  let finishingTimer: ReturnType<typeof setTimeout> | undefined
+  const FINISH_GRACE_MS = 2000
+  function dropFinishing() {
+    clearTimeout(finishingTimer)
+    finishingTimer = undefined
+    finishing = null
+  }
   let timer: ReturnType<typeof setInterval> | undefined
   let startedAt = 0
   function stopRecognition() {
     if (recognition) {
-      recognition.onend = null
+      const r = recognition
+      dropFinishing()
+      finishing = r
+      r.onend = () => {
+        if (finishing === r)
+          dropFinishing()
+      }
+      finishingTimer = setTimeout(() => {
+        if (finishing === r)
+          dropFinishing()
+      }, FINISH_GRACE_MS)
       try {
-        recognition.stop()
+        r.stop()
       }
       catch {
         /* Already stopped. */
+        dropFinishing()
       }
       recognition = null
     }
@@ -141,6 +162,7 @@ export function useRecorder() {
           error.value = audioUrl.value
             ? '没有收到录音数据，请重试；原录音已保留'
             : '没有收到录音数据，请重试'
+          dropFinishing()
           transcript.value = previousTranscript
           segments.value = previousSegments
         }
@@ -153,6 +175,7 @@ export function useRecorder() {
         stop()
       }
       current.start()
+      dropFinishing()
       transcript.value = ''
       segments.value = []
       isRecording.value = true
@@ -174,7 +197,8 @@ export function useRecorder() {
           let finalText = ''
           let healthy = true
           recognizer.onresult = (event: any) => {
-            if (recognition !== recognizer || !isRecording.value)
+            const live = recognition === recognizer && isRecording.value
+            if (!live && finishing !== recognizer)
               return
             let interim = ''
             for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -287,6 +311,7 @@ export function useRecorder() {
       URL.revokeObjectURL(audioUrl.value)
     audioUrl.value = null
     audioBlob.value = null
+    dropFinishing()
     transcript.value = ''
     segments.value = []
     elapsed.value = 0
@@ -298,6 +323,7 @@ export function useRecorder() {
 
     disposed = true
     stop()
+    dropFinishing()
     recorder = null
     if (audioUrl.value)
       URL.revokeObjectURL(audioUrl.value)

@@ -23,8 +23,10 @@ async function run() {
   const id = ++seq
   result.value = null
   emit('analyzed', null)
-  if (!props.blob && !props.transcript.trim())
+  if (!props.blob && !props.transcript.trim()) {
+    analyzing.value = false
     return
+  }
   analyzing.value = true
   // 让“正在分析”先渲染出来，解码 2 分钟录音要几百毫秒
   await new Promise(r => setTimeout(r, 0))
