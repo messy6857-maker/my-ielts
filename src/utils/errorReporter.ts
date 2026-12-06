@@ -1,6 +1,7 @@
 import type { App } from 'vue'
 import type { Router } from 'vue-router'
 import { SYNC_API_BASE } from '../sync-config'
+import { isBot } from './isBot'
 
 // 网站错误自动上报：页面脚本出错、Promise 没接住、Vue 组件出错、页面代码块加载失败、
 // 请求同步服务器失败时，记下来发到同步服务器（/api/client-errors），在服务器的错误查看页里看。
@@ -160,6 +161,9 @@ function sendToServer(events: ErrorEvent[], beacon: boolean) {
 export function installErrorReporter(app: App, router: Router): void {
   if (installed || !import.meta.env.PROD || !SYNC_API_BASE || typeof window === 'undefined')
     return
+  // 搜索引擎爬虫、自动化浏览器的报错不是用户遇到的问题，不上报
+  if (isBot())
+    return
   const reporter = createErrorReporter({
     send: sendToServer,
     page: () => location.href,
@@ -175,7 +179,12 @@ export function installErrorReporter(app: App, router: Router): void {
     const target = event.target as Element | null
     if (target && target !== (window as unknown) && target instanceof Element) {
       const tag = target.tagName
-      if (tag === 'SCRIPT' || tag === 'LINK') {
+      // <link rel="modulepreload"> 是提前下载，失败了真正用到时还会再下；
+      // 真打不开页面时由下面的 router.onError 上报，这里不重复记
+      const rel = tag === 'LINK'
+        ? (target as HTMLLinkElement).rel
+        : ''
+      if (tag === 'SCRIPT' || (tag === 'LINK' && rel !== 'modulepreload' && rel !== 'prefetch')) {
         const src = (target as HTMLScriptElement).src || (target as HTMLLinkElement).href || ''
         reporter.report('resource', `${tag.toLowerCase()} 加载失败: ${src.replace(/^https?:\/\/[^/]+/, '').split('?')[0]}`, { source: src })
       }
@@ -197,11 +206,8 @@ export function installErrorReporter(app: App, router: Router): void {
     reporter.reportError('promise', event.reason)
   })
 
-  // 新版上线后旧页面去取已删除的代码块会失败
-  window.addEventListener('vite:preloadError', (event) => {
-    reporter.reportError('resource', (event as Event & { payload?: unknown }).payload ?? 'vite preload error')
-  })
-
+  // 页面代码块下载失败（vite:preloadError）不在这里记：空闲预取失败无害，会在真正
+  // 打开那个页面时重试；真打不开时错误会抛到 router.onError，在那里上报
   const previous = app.config.errorHandler
   app.config.errorHandler = (err, instance, info) => {
     const name = instance?.$options?.name || instance?.$options?.__name || ''

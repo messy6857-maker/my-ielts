@@ -44,3 +44,9 @@ describe('route prefetch', () => {
     expect(canIdlePrefetch({} as any)).toBe(true)
   })
 })
+
+it('does not idle-prefetch for search engine crawlers or automated browsers', () => {
+  expect(canIdlePrefetch({ userAgent: 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/136.0.0.0 Safari/537.36' } as any)).toBe(false)
+  expect(canIdlePrefetch({ userAgent: 'Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0', webdriver: true } as any)).toBe(false)
+  expect(canIdlePrefetch({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' } as any)).toBe(true)
+})
