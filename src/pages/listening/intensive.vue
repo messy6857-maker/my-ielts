@@ -630,6 +630,9 @@ function onMainTimeUpdate() {
 
 // 点句子文字：整段播放器跳到这一句接着往下播
 function seekMainTo(idx: number) {
+  // 拖选文字（想复制句子、查词）时松手也会触发点击：有选中文字就不跳播
+  if (window.getSelection?.()?.toString().trim())
+    return
   const timing = sentenceTiming(idx)
   const el = audioEl.value
   if (!el || !prefersOriginalAudio(timing))

@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "vitest",
     "up": "taze major -I",
-    "test:run": "vitest run --no-file-parallelism"
+    "test:run": "vitest run"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.3",

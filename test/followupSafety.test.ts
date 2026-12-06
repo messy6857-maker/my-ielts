@@ -192,6 +192,9 @@ it('persists pruning of inactive statistics parts without changing all-time tota
 it('reuses the writer on reload but allocates a separate part for a copied new tab', async () => {
   const id = writerId()
   sessionStorage.setItem('myielts_writer_id_v2', id)
+  // vmThreads 下 jsdom 的 performance 没有这个方法，先补一个才能 spy
+  if (typeof performance.getEntriesByType !== 'function')
+    (performance as any).getEntriesByType = () => []
   vi.spyOn(performance, 'getEntriesByType').mockReturnValue([
     { type: 'reload' },
   ] as any)

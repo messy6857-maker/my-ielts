@@ -6,7 +6,8 @@ import { isBot } from './isBot'
 // 网站错误自动上报：页面脚本出错、Promise 没接住、Vue 组件出错、页面代码块加载失败、
 // 请求同步服务器失败时，记下来发到同步服务器（/api/client-errors），在服务器的错误查看页里看。
 // 不发任何个人信息：不带账号和 token；页面地址只留 # 后的路径（去掉 ? 后面的参数）。
-// 同一种错误在一次打开里只累计次数，攒一会儿一起发；每次打开最多上报 MAX_KINDS 种，避免刷屏。
+// 同一种错误在一次打开里只累计次数，攒一会儿一起发；发过之后再出现，隔一阵补报新增的次数。
+// 每次打开最多上报 MAX_KINDS 种，避免刷屏。
 
 export type ErrorType = 'error' | 'promise' | 'vue' | 'resource' | 'request'
 
@@ -26,6 +27,9 @@ declare const __APP_BUILD__: number
 const MAX_KINDS = 30
 const MAX_BATCH = 20
 const FLUSH_DELAY_MS = 5000
+// 已经发过的错误又出现：攒 1 分钟再把新增次数补报一次，每种最多补报 MAX_RESENDS 次
+const REPEAT_DELAY_MS = 60_000
+const MAX_RESENDS = 5
 
 // 浏览器插件、跨域脚本、浏览器自身的无害提示：不是网站的问题，不上报
 const IGNORE_MESSAGES = [
@@ -73,8 +77,12 @@ export interface ReporterOptions {
 export function createErrorReporter(options: ReporterOptions) {
   const pending = new Map<string, ErrorEvent>()
   const seen = new Set<string>()
+  // 发过的错误：留着原样（同样的 stack/source 服务器才归到同一组），补报时只改次数
+  const sentEvents = new Map<string, ErrorEvent>()
+  const resends = new Map<string, number>()
   let timer: unknown = null
   const setTimer = options.setTimer ?? ((fn, ms) => setTimeout(fn, ms))
+  const keyOf = (ev: ErrorEvent) => `${ev.type}|${ev.message}`
 
   function flush(beacon = false) {
     timer = null
@@ -83,8 +91,14 @@ export function createErrorReporter(options: ReporterOptions) {
     const batch = [
       ...pending.values(),
     ].slice(0, MAX_BATCH)
-    for (const ev of batch)
-      pending.delete(`${ev.type}|${ev.message}`)
+    for (const ev of batch) {
+      const key = keyOf(ev)
+      pending.delete(key)
+      if (sentEvents.has(key))
+        resends.set(key, (resends.get(key) ?? 0) + 1)
+      else
+        sentEvents.set(key, ev)
+    }
     try {
       options.send(batch, beacon)
     }
@@ -107,10 +121,18 @@ export function createErrorReporter(options: ReporterOptions) {
       existing.count++
       return
     }
-    if (seen.has(key)) {
-      // 这种错误本次已经发过：不再重复发
+    const sentBefore = sentEvents.get(key)
+    if (sentBefore) {
+      // 这种错误本次已经发过：攒着新增次数，过一阵补报（补报次数有上限）
+      if ((resends.get(key) ?? 0) >= MAX_RESENDS)
+        return
+      pending.set(key, { ...sentBefore, count: 1 })
+      if (timer === null)
+        timer = setTimer(() => flush(), REPEAT_DELAY_MS)
       return
     }
+    if (seen.has(key))
+      return
     if (seen.size >= MAX_KINDS)
       return
     seen.add(key)

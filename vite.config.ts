@@ -113,5 +113,7 @@ export default defineConfig({
   // https://github.com/vitest-dev/vitest
   test: {
     environment: 'jsdom',
+    // vmThreads：每个测试文件仍各自隔离，但 jsdom 每个线程只建一次，整套测试从约 70 秒降到十几秒
+    pool: 'vmThreads',
   },
 })

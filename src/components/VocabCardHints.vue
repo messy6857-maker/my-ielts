@@ -21,7 +21,6 @@ const props = defineProps<{
 }>()
 
 ensureMnemonic()
-ensureSynonymMeanings()
 
 const mnemonic = computed(() => {
   const m = mnemonicFn.value
@@ -48,6 +47,15 @@ const sections = computed(() => [
   mnemonic.value && '巧记',
 ].filter(Boolean) as string[])
 const struggling = computed(() => (props.lapses ?? 0) >= 2)
+// 同义词中文释义文件较大（约 110KB），只在“更多”展开且确实有同义词时才下载
+const opened = ref(false)
+watch([
+  () => opened.value || struggling.value,
+  () => synonyms.value.length,
+], ([open, n]) => {
+  if (open && n > 0)
+    ensureSynonymMeanings()
+}, { immediate: true })
 </script>
 
 <template>
@@ -59,6 +67,7 @@ const struggling = computed(() => (props.lapses ?? 0) >= 2)
     :open="struggling"
     class="mb-6 border border-gray-200 rounded-xl px-4 py-3 text-left text-sm dark:border-gray-700"
     data-more
+    @toggle="opened = ($event.target as HTMLDetailsElement).open"
   >
     <summary class="cursor-pointer text-gray-600 font-bold dark:text-gray-300">
       更多：{{ sections.join(' · ') }}
