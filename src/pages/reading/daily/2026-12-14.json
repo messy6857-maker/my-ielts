@@ -1,0 +1,317 @@
+{
+  "date": "2026-12-14",
+  "newsReadings": [
+    {
+      "title": "A Small Fall in Fossil Emissions, but No Secure Turning Point",
+      "source": "Global Carbon Project, Global Carbon Budget 2026 (reported December 2026)",
+      "passage": "For decades, the central question in climate policy has been whether global carbon dioxide emissions from fossil fuels would ever begin a sustained decline. The 2026 Global Carbon Budget, compiled by an international team of more than 140 scientists, suggests that such a turning point may be approaching, although it has not yet securely arrived. Fossil carbon dioxide emissions are projected to fall by 0.4 per cent in 2026, to 38.2 billion tonnes. At first sight, the figure appears to mark a breakthrough: after years in which emissions repeatedly reached new records, the world may finally have begun to burn slightly less oil, gas and coal. Yet the researchers themselves urge caution, because a decline driven partly by an energy shock is not the same as a durable transition to clean energy.\n\nThe composition of the projected fall is revealing. Emissions from oil are expected to decrease by 1.9 per cent, a reduction that the authors attribute largely to the disruption of energy markets following the Iran conflict and the closure of the Strait of Hormuz. Natural gas emissions are projected to fall by a modest 0.3 per cent, whereas coal emissions are expected to rise by 0.6 per cent. In other words, the global total conceals sharply divergent trends among fuels. Solar and wind power are expanding rapidly enough to restrain demand for fossil fuels in some sectors, but coal consumption continues to grow where electricity demand is rising and alternatives remain insufficient. The report, published alongside a paper in Nature Climate Change, concludes that clean-energy growth is still not fast enough to guarantee a permanent decline.\n\nRegional patterns are equally uneven. Emissions are projected to fall by 0.9 per cent in China, following two years of low growth, by 1.3 per cent in the United States and by 1.5 per cent in the European Union. India, by contrast, is expected to record an increase of 4.4 per cent, while emissions in the rest of the world combined are projected to decline by 0.7 per cent. These contrasts illustrate a familiar tension in climate negotiations: countries at different stages of economic development face very different pressures. Where incomes, urbanisation and industrial output are expanding quickly, energy demand tends to rise, and governments must decide whether new demand will be met by renewables, nuclear power, gas or coal. Where demand is more stable, replacing existing fossil-fuel capacity may be comparatively straightforward.\n\nA further complication is that fossil fuels are only part of the carbon budget. When emissions from land-use change, such as deforestation, are included, total carbon dioxide emissions are projected to reach 43.3 billion tonnes in 2026, up from 42.8 billion tonnes in 2025. Thus, even if the fossil-fuel component edges downwards, the overall flow of carbon dioxide into the atmosphere may still set a record. The atmospheric concentration of carbon dioxide is expected to reach 427.7 parts per million, some 54 per cent above pre-industrial levels. Natural sinks in oceans and on land continue to absorb a substantial share of human emissions, but they cannot be assumed to do so indefinitely, particularly when powerful El Niño conditions alter rainfall, temperature and ecosystem productivity.\n\nUncertainty also surrounds the headline figure. Because the 2026 values are projections based on incomplete data, the eventual change in fossil emissions could lie anywhere between a fall of 1.5 per cent and a rise of 0.6 per cent. A single year, moreover, is a weak basis on which to declare that emissions have peaked. Economies rebound after shocks, oil prices fall, and consumption that was temporarily suppressed may return. Professor Pierre Friedlingstein, who led the study, therefore described the decline as encouraging while warning that a reduction produced partly by geopolitical disruption is not a sustainable climate solution.\n\nThe stakes are quantified by the remaining carbon budget: only about 150 billion tonnes of carbon dioxide can still be emitted if warming is to be limited to 1.5 degrees Celsius above pre-industrial levels. At current rates, that allowance would be exhausted within a few years. Consequently, the significance of the 2026 budget lies less in the small percentage fall itself than in what it reveals about the pace of change. Clean technologies are now powerful enough to offset much of the growth in energy demand, but not yet powerful enough, or deployed widely enough, to force emissions down year after year. Whether 2026 is remembered as a genuine peak or merely as a temporary dip will depend on decisions taken long after the immediate energy shock has passed.",
+      "notes": [
+        {
+          "word": "sustained",
+          "pos": "adj.",
+          "meaning": "持续的"
+        },
+        {
+          "word": "projected",
+          "pos": "adj.",
+          "meaning": "预计的"
+        },
+        {
+          "word": "durable",
+          "pos": "adj.",
+          "meaning": "持久的"
+        },
+        {
+          "word": "divergent",
+          "pos": "adj.",
+          "meaning": "分歧的；不同的"
+        },
+        {
+          "word": "restrain",
+          "pos": "v.",
+          "meaning": "抑制"
+        },
+        {
+          "word": "urbanisation",
+          "pos": "n.",
+          "meaning": "城市化"
+        },
+        {
+          "word": "deforestation",
+          "pos": "n.",
+          "meaning": "森林砍伐"
+        },
+        {
+          "word": "concentration",
+          "pos": "n.",
+          "meaning": "浓度"
+        },
+        {
+          "word": "sink",
+          "pos": "n.",
+          "meaning": "碳汇"
+        },
+        {
+          "word": "suppressed",
+          "pos": "adj.",
+          "meaning": "被抑制的"
+        },
+        {
+          "word": "geopolitical",
+          "pos": "adj.",
+          "meaning": "地缘政治的"
+        },
+        {
+          "word": "allowance",
+          "pos": "n.",
+          "meaning": "限额"
+        },
+        {
+          "word": "offset",
+          "pos": "v.",
+          "meaning": "抵消"
+        },
+        {
+          "word": "disruption",
+          "pos": "n.",
+          "meaning": "扰乱；中断"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What does the 2026 Global Carbon Budget project for fossil carbon dioxide emissions?",
+          "options": [
+            "A fall of 0.4 per cent to 38.2 billion tonnes",
+            "A rise of 0.4 per cent to 43.3 billion tonnes",
+            "A fall of 1.9 per cent in every fuel",
+            "No change from 2025"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Why are oil emissions expected to fall by 1.9 per cent?",
+          "options": [
+            "Oil has been banned in major economies",
+            "An energy shock disrupted markets after the Iran conflict",
+            "Coal has replaced oil in transport",
+            "Natural sinks absorbed more oil emissions"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which fuel is projected to produce more emissions in 2026?",
+          "options": [
+            "Oil",
+            "Natural gas",
+            "Coal",
+            "Solar power"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "India's emissions are projected to fall by 4.4 per cent.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Total emissions including land-use change are projected to be lower than in 2025.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the range of uncertainty for the change in fossil emissions?",
+          "options": [
+            "Between a 0.4 per cent fall and no change",
+            "Between a 1.5 per cent fall and a 0.6 per cent rise",
+            "Between a 1.9 per cent fall and a 0.6 per cent fall",
+            "Between a 4.4 per cent rise and a 1.5 per cent fall"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The passage suggests that clean-energy growth is already sufficient to guarantee permanent emissions decline.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the author's main conclusion?",
+          "options": [
+            "2026 definitely marks the peak of emissions",
+            "The small fall is encouraging but may be temporary",
+            "Land-use emissions no longer matter",
+            "The 1.5-degree budget is comfortably large"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "title": "Writing Out Nature's Recipe for a Cancer Drug",
+      "source": "University of Copenhagen / Nature Chemical Biology (23 November 2026, reported December 2026)",
+      "passage": "Some medicines are difficult to manufacture not because their chemistry is unknown, but because nature produces them through a sequence of reactions so intricate that scientists have struggled to reproduce it. Paclitaxel, sold under the trade name Taxol and used to treat breast, ovarian and lung cancers, is a prominent example. The compound was originally discovered in yew trees, which produce it in their bark, but harvesting bark on a large scale would destroy the trees and could never supply modern medical demand. Today the drug is mainly made by semi-synthesis from needles and twigs of cultivated yew, or by plant cell culture. These methods work, yet they keep production tied to a slow-growing plant and to processes that are costly and complex.\n\nIn a study published in Nature Chemical Biology on 23 November 2026, researchers at the University of Copenhagen reported that they had reconstructed the complete biological pathway by which yew makes paclitaxel. The team, led by Professor Sotirios Kampranis, transferred more than twenty yew genes into Nicotiana benthamiana, a fast-growing relative of tobacco that is widely used in plant science because it is comparatively easy to engineer. Each gene encodes an enzyme, and each enzyme performs one small chemical modification. Only when the modifications occur in the correct order does the final molecule emerge. Kampranis described the result as a blueprint, essentially a recipe, that could be used to produce taxol in plants, yeast or other systems.\n\nReconstructing the pathway required more than inserting genes and waiting. Earlier research had identified many of the enzymes involved, but uncertainties remained about what some of them did and about the sequence in which they acted. The Copenhagen team therefore isolated the intermediate compounds produced at successive stages and determined their structures using nuclear magnetic resonance, a technique that reveals how atoms are arranged within a molecule. This chemical validation allowed the researchers to confirm the function of individual enzymes and to correct the order of particular steps, rather than merely inferring the pathway from gene sequences.\n\nOne of the most striking findings was that the pathway is not confined to a single part of the cell. Its stages are distributed across four compartments: plastids, the endoplasmic reticulum, the cytosol and peroxisomes. Intermediate molecules must therefore be moved between these compartments in a particular direction as the chain proceeds. Such spatial organisation helps to explain why the pathway proved so difficult to decipher. A production line that passes repeatedly between different cellular neighbourhoods cannot be understood simply by listing its enzymes; the location of each reaction, and the transport of its product to the next site, are equally important.\n\nOnce the pathway was operating in the tobacco relative, the researchers refined the system to increase output. Production rose more than five-hundred-fold, from about 0.104 micrograms per gram of dry weight to 61.05 micrograms per gram, a level the authors describe as comparable to that found in yew bark. The result demonstrates that a plant which never evolved to make paclitaxel can be persuaded to do so when supplied with the appropriate genetic instructions. It also raises the prospect of alternative manufacturing platforms, including yeast fermentation, in which engineered micro-organisms might produce the drug in controlled vessels rather than in fields or forests.\n\nNevertheless, the authors and commentators emphasise that this is a proof of concept rather than a finished industrial process. In the experiments, the yew genes were expressed transiently in leaves; they were not stably integrated into the plant genome and would not be inherited by the next generation. Before commercial production could become competitive, scientists would need stable engineered plant varieties or an efficient yeast system, substantially improved yields, and reliable methods for extracting and purifying the drug. Regulatory approval and quality control would add further hurdles, since a medicine must be produced to exacting standards of purity and consistency.\n\nEven with those caveats, the achievement matters. By writing out nature's recipe in full, the team has converted a partially understood biological process into knowledge that other researchers can test, modify and build upon. If that knowledge eventually leads to cheaper and more secure supplies of an essential cancer drug, the benefit will extend far beyond the laboratory. The study is therefore best understood not as the immediate replacement of existing production, but as the removal of a fundamental obstacle that had constrained such alternatives for decades.",
+      "notes": [
+        {
+          "word": "intricate",
+          "pos": "adj.",
+          "meaning": "复杂的"
+        },
+        {
+          "word": "semi-synthesis",
+          "pos": "n.",
+          "meaning": "半合成"
+        },
+        {
+          "word": "cultivated",
+          "pos": "adj.",
+          "meaning": "人工栽培的"
+        },
+        {
+          "word": "enzyme",
+          "pos": "n.",
+          "meaning": "酶"
+        },
+        {
+          "word": "modification",
+          "pos": "n.",
+          "meaning": "修饰；改变"
+        },
+        {
+          "word": "blueprint",
+          "pos": "n.",
+          "meaning": "蓝图；方案"
+        },
+        {
+          "word": "intermediate",
+          "pos": "n.",
+          "meaning": "中间产物"
+        },
+        {
+          "word": "validate",
+          "pos": "v.",
+          "meaning": "验证"
+        },
+        {
+          "word": "compartment",
+          "pos": "n.",
+          "meaning": "细胞区室"
+        },
+        {
+          "word": "plastid",
+          "pos": "n.",
+          "meaning": "质体"
+        },
+        {
+          "word": "yield",
+          "pos": "n.",
+          "meaning": "产量"
+        },
+        {
+          "word": "transiently",
+          "pos": "adv.",
+          "meaning": "暂时地"
+        },
+        {
+          "word": "caveat",
+          "pos": "n.",
+          "meaning": "注意事项；保留意见"
+        },
+        {
+          "word": "purify",
+          "pos": "v.",
+          "meaning": "提纯"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why can paclitaxel not simply be harvested from yew bark at large scale?",
+          "options": [
+            "The bark contains no paclitaxel",
+            "Harvesting would destroy trees and could not meet demand",
+            "Patients cannot tolerate bark extracts",
+            "Yew trees grow only in laboratories"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What did the Copenhagen team transfer into Nicotiana benthamiana?",
+          "options": [
+            "More than twenty yew genes",
+            "A complete yew tree genome",
+            "Finished paclitaxel molecules",
+            "Genes from yeast"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "How did the researchers confirm the structures of intermediate compounds?",
+          "options": [
+            "By guessing from gene sequences",
+            "By nuclear magnetic resonance",
+            "By observing leaf colour",
+            "By clinical trials"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The pathway operates in only one part of the cell.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "After refinement, production reached about 61 micrograms per gram of dry weight.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The engineered genes were stably inherited by the next generation of plants.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which alternative production system is mentioned as a future possibility?",
+          "options": [
+            "Yeast fermentation",
+            "Ocean farming",
+            "Chemical synthesis in one step",
+            "Harvesting wild yew bark"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "How does the passage characterise the achievement?",
+          "options": [
+            "A finished industrial replacement",
+            "A proof of concept that removes a fundamental obstacle",
+            "A new clinical treatment tested on patients",
+            "A failure to reproduce the pathway"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}
