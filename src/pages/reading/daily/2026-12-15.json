@@ -1,0 +1,322 @@
+{
+  "date": "2026-12-15",
+  "newsReadings": [
+    {
+      "title": "When Drought Lasts for Years",
+      "source": "NOAA Climate.gov, News & Research Highlights (14 December 2026)",
+      "passage": "Drought is usually imagined as a single dry season: crops wither, reservoirs fall, and then, eventually, the rains return. New research highlighted by NOAA's Climate.gov in December 2026 suggests that this familiar picture is becoming inadequate. The study examined multi-year droughts, episodes in which water deficits persist and compound over several consecutive years, and concluded that their future frequency will depend sharply on the emissions pathway that societies choose. Under a low-emission scenario, about one-third of the world's land could experience more frequent multi-year droughts. Under the highest-emission scenario considered, that proportion rises to 62 per cent, with droughts also becoming more severe. The contrast is important because it frames drought not as an unavoidable act of nature, but as a risk whose scale remains partly within human control.\n\nThe distinction between a single dry year and a multi-year episode is more than a matter of duration. Ecosystems, farms and cities possess buffers that allow them to withstand a temporary shortage: soil retains moisture, groundwater can be pumped, reservoirs carry water over from wetter years, and food can be imported. When deficits recur year after year, however, those buffers are progressively exhausted. Groundwater levels fall, making wells deeper and more expensive to operate; perennial plants and trees that survived the first dry year may die in the third; and public finances, initially used for emergency relief, must support communities whose livelihoods have been structurally undermined. Recovery, moreover, is not instantaneous when rain finally arrives, because depleted aquifers and degraded soils may take far longer to replenish than the drought itself lasted.\n\nWater resources are therefore at the centre of the findings. Rivers that depend on seasonal snowmelt or glacier runoff may initially flow more strongly as warming accelerates melting, giving a misleading impression of abundance before the underlying store diminishes. Agricultural regions that rely on irrigation face a similar paradox: demand for water rises precisely when supply becomes least reliable, because hotter air draws more moisture from soil and crops. Cities, meanwhile, must reconcile population growth with the need to leave sufficient water in rivers to sustain aquatic ecosystems. If allocations are fixed according to historical averages that no longer hold, conflict between users becomes more likely, whether between farmers and municipalities within a country or between nations sharing a transboundary river basin.\n\nAdaptation measures exist, but each involves trade-offs that the research implicitly brings into focus. Improving irrigation efficiency can reduce withdrawals, yet if the water saved is used to expand cultivated area, total consumption may not fall. Building additional storage can capture episodic heavy rainfall, but reservoirs also lose water through evaporation and can disrupt sediment flows downstream. Drought-resistant crop varieties, diversified livelihoods and early-warning systems all reduce vulnerability, although their benefits depend on institutions capable of delivering finance and information to those most exposed. Perhaps the most difficult adjustment is psychological and political: planning systems designed around the assumption that extreme drought is exceptional struggle when it becomes recurrent.\n\nThe study's two scenarios therefore carry a message that extends beyond climatology. The difference between one-third and nearly two-thirds of the world's land facing more frequent multi-year drought is, in effect, a measure of decisions taken in energy, land use and water management over the coming decades. Mitigation does not eliminate drought, which will remain a feature of many climates, but it can limit the extent to which droughts lengthen, intensify and overlap with other stresses such as heatwaves. For governments accustomed to responding to disasters after they occur, the research is a reminder that the most consequential drought policy may be the emissions policy adopted long before the first reservoir runs dry.",
+      "notes": [
+        {
+          "word": "drought",
+          "pos": "n.",
+          "meaning": "干旱；旱灾"
+        },
+        {
+          "word": "scenario",
+          "pos": "n.",
+          "meaning": "情景；设想"
+        },
+        {
+          "word": "emission",
+          "pos": "n.",
+          "meaning": "排放"
+        },
+        {
+          "word": "deficit",
+          "pos": "n.",
+          "meaning": "不足；赤字"
+        },
+        {
+          "word": "compound",
+          "pos": "v.",
+          "meaning": "加剧；使恶化"
+        },
+        {
+          "word": "buffer",
+          "pos": "n.",
+          "meaning": "缓冲；储备"
+        },
+        {
+          "word": "groundwater",
+          "pos": "n.",
+          "meaning": "地下水"
+        },
+        {
+          "word": "aquifer",
+          "pos": "n.",
+          "meaning": "含水层"
+        },
+        {
+          "word": "perennial",
+          "pos": "adj.",
+          "meaning": "多年生的"
+        },
+        {
+          "word": "irrigation",
+          "pos": "n.",
+          "meaning": "灌溉"
+        },
+        {
+          "word": "transboundary",
+          "pos": "adj.",
+          "meaning": "跨界的"
+        },
+        {
+          "word": "evaporation",
+          "pos": "n.",
+          "meaning": "蒸发"
+        },
+        {
+          "word": "sediment",
+          "pos": "n.",
+          "meaning": "沉积物"
+        },
+        {
+          "word": "vulnerability",
+          "pos": "n.",
+          "meaning": "脆弱性"
+        },
+        {
+          "word": "mitigation",
+          "pos": "n.",
+          "meaning": "减缓；缓解"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Under the highest-emission scenario, what proportion of land could face more frequent and severe multi-year droughts?",
+          "options": [
+            "About one-third",
+            "About half",
+            "62 per cent",
+            "Almost all land"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "Why are multi-year droughts especially damaging?",
+          "options": [
+            "They only affect cities",
+            "Buffers such as groundwater and reservoirs are progressively exhausted",
+            "Rain never returns afterwards",
+            "They reduce demand for irrigation"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Recovery from a multi-year drought is immediate once rain returns.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why can warming initially increase river flow in some regions?",
+          "options": [
+            "It accelerates snow and glacier melting",
+            "It creates new aquifers",
+            "It reduces evaporation to zero",
+            "It stops irrigation"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Improving irrigation efficiency always reduces total water consumption.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which adaptation measure is NOT mentioned in the passage?",
+          "options": [
+            "Drought-resistant crops",
+            "Early-warning systems",
+            "Desalination of all river water",
+            "Additional water storage"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "The author suggests drought policy is connected to emissions policy.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What is the main point of the passage?",
+          "options": [
+            "Drought cannot be influenced by human choices",
+            "The scale of future multi-year drought depends partly on emissions decisions",
+            "Reservoirs solve drought permanently",
+            "Only farmers are affected by drought"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "title": "The Weight of the Cloud: Data Centres and Ireland's Electricity",
+      "source": "SustainabilityOnline, The Sustainability Brief (14 December 2026), citing figures assessed by The Guardian",
+      "passage": "Ireland has become one of Europe's most attractive locations for data centres, the vast facilities that store information and run the computing services on which modern economies depend. A sustainability briefing published on 14 December 2026, drawing on figures assessed by The Guardian, reported that the country's 107 operational data centres consume approximately 23 per cent of national electricity, and around half of the electricity used in Dublin. The figures have intensified a debate that extends well beyond Ireland: how should societies weigh the economic benefits of digital infrastructure against the strain it places on power systems, household bills and climate targets?\n\nThe attractions for technology companies are easy to understand. Ireland offers access to the European market, a skilled English-speaking workforce, a relatively cool climate that reduces cooling costs, and established connections to transatlantic communications cables. For the Irish economy, data centres bring construction work, highly paid technical jobs and a signal that the country is a credible base for global firms. Supporters argue, moreover, that digital services are not a luxury; hospitals, banks, universities and public administration all rely on the same infrastructure, and locating it in a jurisdiction with strong regulation may be preferable to exporting it to places with weaker environmental standards.\n\nCritics respond that the scale of demand changes the calculation. Electricity systems must be built for peak demand, so a small number of very large users can necessitate investment in generation and grid capacity whose costs are spread across all consumers. If new demand is met by fossil-fuel generation, emissions rise; if it absorbs renewable electricity that might otherwise have displaced fossil fuels elsewhere, the climate benefit of that renewable capacity is diminished. There is also a question of timing. Wind and solar output fluctuates with weather, whereas data centres typically require continuous power. Unless storage, flexible demand or firm low-carbon generation expands at a comparable pace, additional load can make the whole system harder and more expensive to decarbonise.\n\nThe Irish case therefore illustrates a broader tension in the energy transition. Electrification is central to reducing emissions from transport, heating and industry, yet electrification itself increases total demand for power. Artificial intelligence has sharpened this tension because training and running large models require concentrated computing capacity, encouraging companies to secure sites and grid connections quickly, sometimes before the corresponding clean generation has been built. Policymakers must consequently decide not merely how much electricity to generate, but which uses should be prioritised when capacity is scarce, and what conditions should be attached to new connections. Requirements might include matching consumption with new renewable generation, recovering waste heat for nearby buildings, or reducing demand at times of system stress.\n\nNone of these choices implies that data centres must simply be rejected. Efficient facilities, located where renewable resources and grid capacity are abundant and designed to operate flexibly, could support rather than undermine decarbonisation. The controversy arises when growth is treated as costless because its burdens are dispersed among households and future climate targets. Ireland's experience, in which a single sector accounts for nearly a quarter of national electricity use, makes those burdens unusually visible. It suggests that the digital economy, often described as weightless, has a substantial physical footprint, and that governing it well requires the same attention to infrastructure, fairness and environmental limits that societies apply to any other heavy industry.\n\nPublic opinion is likely to shape how this balance is struck. Households facing high energy bills may reasonably ask why a multinational firm should receive a grid connection before a housing development or a public transport project, while workers in regions dependent on technology investment may fear that restrictive rules will simply send jobs abroad. A credible policy must therefore be transparent about the criteria it applies, publish data on actual energy use rather than relying on corporate estimates, and demonstrate that the benefits of hosting digital infrastructure are shared broadly enough to justify its demands on a common resource.",
+      "notes": [
+        {
+          "word": "infrastructure",
+          "pos": "n.",
+          "meaning": "基础设施"
+        },
+        {
+          "word": "jurisdiction",
+          "pos": "n.",
+          "meaning": "管辖区；司法管辖"
+        },
+        {
+          "word": "peak demand",
+          "pos": "n.",
+          "meaning": "高峰需求"
+        },
+        {
+          "word": "grid",
+          "pos": "n.",
+          "meaning": "电网"
+        },
+        {
+          "word": "capacity",
+          "pos": "n.",
+          "meaning": "容量；能力"
+        },
+        {
+          "word": "displace",
+          "pos": "v.",
+          "meaning": "取代；替代"
+        },
+        {
+          "word": "fluctuate",
+          "pos": "v.",
+          "meaning": "波动"
+        },
+        {
+          "word": "decarbonise",
+          "pos": "v.",
+          "meaning": "脱碳"
+        },
+        {
+          "word": "electrification",
+          "pos": "n.",
+          "meaning": "电气化"
+        },
+        {
+          "word": "prioritise",
+          "pos": "v.",
+          "meaning": "优先考虑"
+        },
+        {
+          "word": "scarce",
+          "pos": "adj.",
+          "meaning": "稀缺的"
+        },
+        {
+          "word": "waste heat",
+          "pos": "n.",
+          "meaning": "废热；余热"
+        },
+        {
+          "word": "footprint",
+          "pos": "n.",
+          "meaning": "足迹；影响"
+        },
+        {
+          "word": "dispersed",
+          "pos": "adj.",
+          "meaning": "分散的"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What share of Ireland's national electricity do its data centres reportedly consume?",
+          "options": [
+            "About 5 per cent",
+            "About 23 per cent",
+            "About half",
+            "More than 80 per cent"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which factor is NOT given as an attraction for technology companies in Ireland?",
+          "options": [
+            "English-speaking workforce",
+            "Cool climate",
+            "Transatlantic cables",
+            "Unlimited free electricity"
+          ],
+          "answer": 3
+        },
+        {
+          "q": "Data centres in Dublin use around half of the city's electricity, according to the report.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Why can large electricity users raise costs for other consumers?",
+          "options": [
+            "They require investment in generation and grid capacity",
+            "They ban renewable energy",
+            "They only operate at night",
+            "They reduce peak demand"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Renewable electricity used by data centres always reduces emissions elsewhere.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What condition might policymakers attach to new data-centre connections?",
+          "options": [
+            "Using only fossil fuels",
+            "Matching consumption with new renewable generation",
+            "Banning waste-heat recovery",
+            "Increasing demand during system stress"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The author argues that all data centres should be rejected.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What does the passage conclude about the digital economy?",
+          "options": [
+            "It is genuinely weightless",
+            "It has a substantial physical footprint requiring governance",
+            "It has no effect on climate targets",
+            "It should be exempt from environmental limits"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}
