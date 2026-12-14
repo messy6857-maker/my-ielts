@@ -140,6 +140,13 @@ export const AI_PROVIDERS: AIProvider[] = [
         reasoning: true,
       },
       {
+        id: 'gpt-6.3-astra',
+        label: 'GPT-6.3 Astra',
+        strength: 'flagship',
+        note: '旗舰最强，难题和深度批改用；不接受 temperature',
+        reasoning: true,
+      },
+      {
         id: 'gpt-6.1-terra',
         label: 'GPT-6.1 Terra',
         strength: 'balanced',

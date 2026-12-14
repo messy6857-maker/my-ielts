@@ -40,6 +40,7 @@ describe('aI 服务商预设', () => {
   it('openAI 与 DeepSeek 官方的模型 ID 按官方文档取', () => {
     expect(getModelOption('openai', 'gpt-6.1-sol')?.strength).toBe('strong')
     expect(getModelOption('openai', 'gpt-6-astra')?.strength).toBe('flagship')
+    expect(getModelOption('openai', 'gpt-6.3-astra')?.strength).toBe('flagship')
     expect(getModelOption('openai', 'gpt-6.1-terra')?.strength).toBe('balanced')
     expect(getModelOption('openai', 'gpt-6-luna')?.strength).toBe('light')
     expect(getModelOption('deepseek', 'deepseek-flash')?.strength).toBe('balanced')
@@ -59,6 +60,7 @@ describe('推理强度（reasoning_effort）适用范围', () => {
   it('openAI 推理模型支持（o 系列、GPT-5/6），老款不支持', () => {
     expect(modelSupportsReasoningEffort('openai', 'gpt-6.1-sol')).toBe(true)
     expect(modelSupportsReasoningEffort('openai', 'gpt-6-astra')).toBe(true)
+    expect(modelSupportsReasoningEffort('openai', 'gpt-6.3-astra')).toBe(true)
     expect(modelSupportsReasoningEffort('openai', 'gpt-6.1-terra')).toBe(true)
     expect(modelSupportsReasoningEffort('openai', 'gpt-6-luna')).toBe(true)
     expect(modelSupportsReasoningEffort('openai', 'o3')).toBe(true)
