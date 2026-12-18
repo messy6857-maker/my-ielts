@@ -1,0 +1,327 @@
+{
+  "date": "2026-12-19",
+  "newsReadings": [
+    {
+      "title": "Math 2.0: How Artificial Intelligence Moved to the Frontier of Proof",
+      "source": "Science, 'Science's 2026 Breakthrough of the Year: AI transforms math' (17 December 2026)",
+      "passage": "When the journal Science named the artificial-intelligence revolution in mathematics its 2026 Breakthrough of the Year on 17 December, it was not honouring a single theorem. It was recognising a change in who, or what, does mathematical research. For most of the discipline's history, progress depended on individuals or small teams constructing arguments step by step, checking each inference and gradually persuading their peers that a proof was sound. In 2026, according to Science, AI systems moved beyond assisting that process and began producing genuinely new mathematical knowledge, at a scale and speed that the field's institutions were not designed to absorb. Harvard mathematician Melanie Wood described the moment as the beginning of an incredible transformation of mathematics research, while Terence Tao of the University of California, Los Angeles, has called the emerging era 'math 2.0'.\n\nThe sequence of claims that forced the issue was extraordinary even by the standards of a field accustomed to long-standing mysteries. In September, OpenAI announced that it had solved the Navier-Stokes problem, one of the seven Millennium Prize Problems, each carrying a prize of one million dollars, concerning the existence and smoothness of solutions to the equations that describe fluid motion. The company then released 722 AI-generated mathematical manuscripts in a single evening. OpenAI and Anthropic separately reported a refutation of the exponential time hypothesis, a pillar of theoretical computer science for 27 years. Most strikingly, on 20 November Anthropic mathematician Levent Alpöge announced, in a four-page post on his personal website, that a proof of the Riemann hypothesis had been achieved with the model Claude. The hypothesis, posed in 1859 and concerned with the distribution of prime numbers, had resisted proof for 167 years.\n\nYet the very features that make these results exciting also make them difficult to evaluate. The key insight behind the Riemann result was reportedly buried in 17 million lines of code written in Lean, a programming language designed so that a computer can verify each logical step of a proof. A shortened version of about 300,000 lines followed days later. Machine verification is powerful, but it is not identical to human understanding, nor does it by itself guarantee that the statement formalised in code exactly matches the conjecture mathematicians intended to prove. Science itself acknowledged the controversy: AI companies have deployed vast resources to generate proofs and released them as manuscripts without peer review, and OpenAI withdrew three of its manuscripts within a day of the initial release. How many of the results will withstand sustained scrutiny remains, for now, an open question.\n\nWhy has mathematics been transformed ahead of other sciences? Science points to the ease of verification. A proof is, in principle, right or wrong, and an AI system can attempt a problem repeatedly, discard failures and retain only arguments that survive checking. In experimental fields, by contrast, each test may require expensive equipment, months of waiting and the management of countless confounding variables, so iteration is slower and feedback less decisive. Mathematics therefore offers an unusually clean training ground: the reward signal is unambiguous, the cost of failure is low and successful strategies can be scaled with computing power. The same logic helps explain why companies have been willing to spend, by some accounts, hundreds of millions of dollars on AI-generated proofs.\n\nThe deeper question is what kind of discipline emerges from this shift. If machines can search vast spaces of possible arguments far beyond human endurance, mathematicians may increasingly act as architects and judges: choosing which problems matter, formalising them precisely, interrogating machine-generated reasoning and extracting the ideas that make a proof illuminating rather than merely correct. That would not make human mathematicians obsolete, but it would redistribute prestige and labour, and it would strain a peer-review system already struggling with volume. There are also questions of access. If frontier results depend on proprietary models and enormous computing budgets, the openness that has traditionally characterised mathematics could erode. Science's award is therefore best read not as a certificate that every claimed proof is correct, but as a judgement that a threshold has been crossed. Whether 'math 2.0' produces understanding as reliably as it produces answers is the problem the field must now solve.",
+      "notes": [
+        {
+          "word": "theorem",
+          "pos": "n.",
+          "meaning": "定理"
+        },
+        {
+          "word": "inference",
+          "pos": "n.",
+          "meaning": "推论；推理"
+        },
+        {
+          "word": "frontier",
+          "pos": "n.",
+          "meaning": "前沿；边界"
+        },
+        {
+          "word": "manuscript",
+          "pos": "n.",
+          "meaning": "手稿；原稿"
+        },
+        {
+          "word": "refutation",
+          "pos": "n.",
+          "meaning": "驳斥；反驳"
+        },
+        {
+          "word": "hypothesis",
+          "pos": "n.",
+          "meaning": "假设；假说"
+        },
+        {
+          "word": "conjecture",
+          "pos": "n.",
+          "meaning": "猜想；推测"
+        },
+        {
+          "word": "formalise",
+          "pos": "v.",
+          "meaning": "使形式化"
+        },
+        {
+          "word": "scrutiny",
+          "pos": "n.",
+          "meaning": "仔细审查"
+        },
+        {
+          "word": "peer review",
+          "pos": "n.",
+          "meaning": "同行评审"
+        },
+        {
+          "word": "confounding",
+          "pos": "adj.",
+          "meaning": "混杂的；干扰的"
+        },
+        {
+          "word": "unambiguous",
+          "pos": "adj.",
+          "meaning": "明确无误的"
+        },
+        {
+          "word": "prestige",
+          "pos": "n.",
+          "meaning": "威望；声望"
+        },
+        {
+          "word": "proprietary",
+          "pos": "adj.",
+          "meaning": "专有的；专利的"
+        },
+        {
+          "word": "erode",
+          "pos": "v.",
+          "meaning": "侵蚀；削弱"
+        },
+        {
+          "word": "threshold",
+          "pos": "n.",
+          "meaning": "门槛；临界点"
+        },
+        {
+          "word": "illuminating",
+          "pos": "adj.",
+          "meaning": "有启发性的"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What did Science honour as its 2026 Breakthrough of the Year?",
+          "options": [
+            "A single new theorem about prime numbers",
+            "The transformation of mathematical research by AI",
+            "The invention of the Lean programming language",
+            "A new method of peer review"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What happened after OpenAI's Navier-Stokes announcement, according to the passage?",
+          "options": [
+            "It released 722 AI-generated manuscripts in one evening.",
+            "It immediately received a Millennium Prize.",
+            "It withdrew all of its manuscripts.",
+            "It stopped working on mathematics."
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Why does machine verification in Lean not settle every question about a proof?",
+          "options": [
+            "Lean cannot check logical steps.",
+            "The formalised statement may not exactly match the intended conjecture.",
+            "Computers are slower than human mathematicians.",
+            "The code is always published without review."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why has mathematics been transformed ahead of experimental sciences?",
+          "options": [
+            "Mathematicians have larger budgets.",
+            "Proofs offer a clear right-or-wrong signal and cheap repeated attempts.",
+            "Experimental scientists refuse to use computers.",
+            "Mathematical problems are generally easier."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "OpenAI withdrew three manuscripts within a day of releasing them.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The passage states that human mathematicians will become obsolete.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Science's award certifies that every AI-generated proof claimed in 2026 is correct.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "title": "The Unequal City: Why Heat Exposure, Not Just Heat, Drives Urban Emissions",
+      "source": "AlphaGalileo, reporting Tongji University and Tsinghua University research in Environmental Science and Ecotechnology (1 December 2026)",
+      "passage": "Cities are usually discussed as if heat were a single number: a daily maximum, a seasonal average, a record broken at an airport weather station. A study of built-up regions around the world suggests that this way of thinking misses something important. What matters for a city's carbon emissions, the researchers argue, is not only how hot it becomes, but how unevenly that heat is distributed across the people who live there. Where some neighbourhoods endure sustained high temperatures while others remain comparatively cool, emissions associated with homes and commercial buildings tend to be higher than average temperature alone would predict. Inequality of exposure, in other words, appears to carry a carbon cost of its own.\n\nThe study, by researchers at Tongji University and Tsinghua University and published in Environmental Science and Ecotechnology on 1 December 2026, assembled a twenty-year dataset covering 2001 to 2020. It combined monthly emissions from residential and commercial activity with population, daily temperature, urban form and socioeconomic data, using population-weighted temperature measures so that heat experienced where people actually live counted for more than heat over empty land. An interpretable machine-learning model then estimated how average heat, the frequency of hot periods and the inequality of exposure each contributed to per-capita emissions, allowing the authors to compare the relative importance of factors that are normally examined in isolation.\n\nThe headline trends describe a world whose urban emissions are shifting southwards. Summer emissions from the residential and commercial sectors rose from 20.1 million tonnes of carbon dioxide per month in 2001 to 29.5 million tonnes in 2020. In the Global South they increased from 5.58 million to 16.2 million tonnes per month, overtaking the Global North, where they fell from 14.5 million to 13.3 million. Yet per-capita emissions remained far higher in the North, even as they declined from 0.468 to 0.246 tonnes per person per month, compared with a rise from 0.055 to 0.065 tonnes in the South. The contrast is a reminder that aggregate growth and individual carbon intensity tell different stories, and that policy aimed at only one of them will misread the problem.\n\nWithin the model, inequality in sustained heat intensity accounted for 5.0 per cent of the attribution, more than average sustained heat itself, at 2.8 per cent, and more than inequality in heat frequency or average heat frequency. The association between sustained heat and emissions also became steeper around 35 degrees Celsius, suggesting a threshold beyond which cooling demand and other responses escalate rapidly. The authors are careful about interpretation: their analysis identifies conditional, model-based associations rather than proving that unequal exposure directly causes higher emissions, and the emissions measure excludes those assigned to electricity generation in the power sector. Nor can the study fully separate climatic effects from urban expansion and population redistribution over two decades of rapid growth.\n\nEven with those caveats, the practical implication is significant. Heat adaptation and urban decarbonisation are often planned by different departments, with different budgets and different measures of success; this research argues that they belong in the same conversation. Reducing sustained heat exposure, and reducing its inequality, could mean prioritising tree canopy, reflective surfaces and ventilation in the hottest and poorest districts rather than distributing green infrastructure where land is cheapest. The authors also suggest maintaining compact development within context-appropriate limits and combining urban form with ecological buffering, while warning that no universal design formula follows from their results. A city that cools only its affluent districts may lower its average temperature while leaving both its most exposed residents and a surprising share of its emissions untouched. Fairness, on this evidence, is not a decorative addition to climate policy. It is one of the variables through which climate policy succeeds or fails.",
+      "notes": [
+        {
+          "word": "sustained",
+          "pos": "adj.",
+          "meaning": "持续的"
+        },
+        {
+          "word": "inequality",
+          "pos": "n.",
+          "meaning": "不平等"
+        },
+        {
+          "word": "per-capita",
+          "pos": "adj.",
+          "meaning": "人均的"
+        },
+        {
+          "word": "interpretable",
+          "pos": "adj.",
+          "meaning": "可解释的"
+        },
+        {
+          "word": "aggregate",
+          "pos": "adj.",
+          "meaning": "总体的；合计的"
+        },
+        {
+          "word": "intensity",
+          "pos": "n.",
+          "meaning": "强度"
+        },
+        {
+          "word": "attribution",
+          "pos": "n.",
+          "meaning": "归因；归属"
+        },
+        {
+          "word": "threshold",
+          "pos": "n.",
+          "meaning": "阈值；门槛"
+        },
+        {
+          "word": "escalate",
+          "pos": "v.",
+          "meaning": "迅速增加；升级"
+        },
+        {
+          "word": "conditional",
+          "pos": "adj.",
+          "meaning": "有条件的"
+        },
+        {
+          "word": "caveat",
+          "pos": "n.",
+          "meaning": "警告；限定条件"
+        },
+        {
+          "word": "decarbonisation",
+          "pos": "n.",
+          "meaning": "脱碳"
+        },
+        {
+          "word": "canopy",
+          "pos": "n.",
+          "meaning": "树冠；遮篷"
+        },
+        {
+          "word": "ventilation",
+          "pos": "n.",
+          "meaning": "通风"
+        },
+        {
+          "word": "infrastructure",
+          "pos": "n.",
+          "meaning": "基础设施"
+        },
+        {
+          "word": "compact",
+          "pos": "adj.",
+          "meaning": "紧凑的"
+        },
+        {
+          "word": "affluent",
+          "pos": "adj.",
+          "meaning": "富裕的"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the central claim of the Tongji and Tsinghua study?",
+          "options": [
+            "Average temperature is the only factor affecting urban emissions.",
+            "Uneven distribution of heat exposure is associated with higher urban emissions.",
+            "Cities in the Global North emit less per person than those in the South.",
+            "Heat has no relationship with building emissions."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which period did the researchers' dataset cover?",
+          "options": [
+            "1991 to 2000",
+            "2001 to 2020",
+            "2010 to 2026",
+            "2020 to 2026"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How did summer residential and commercial emissions change between 2001 and 2020?",
+          "options": [
+            "They fell from 29.5 to 20.1 million tonnes per month.",
+            "They rose from 20.1 to 29.5 million tonnes per month.",
+            "They remained unchanged in the Global South.",
+            "They overtook emissions from electricity generation."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "In the model, which factor accounted for the largest share of attribution?",
+          "options": [
+            "Average heat frequency",
+            "Inequality in heat frequency",
+            "Inequality in sustained heat intensity",
+            "Average sustained heat"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "Per-capita emissions remained higher in the Global North than in the Global South.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The authors claim to have proved that unequal heat exposure directly causes higher emissions.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The study's emissions measure includes emissions assigned to electricity generation.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}
