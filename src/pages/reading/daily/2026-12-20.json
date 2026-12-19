@@ -1,0 +1,329 @@
+{
+  "date": "2026-12-20",
+  "newsReadings": [
+    {
+      "title": "Written in the Rings: Forests, Carbon and the Limits of Climate Models",
+      "source": "Science Advances study reported 19 December 2026 (Oregon State University / Michigan Technological University)",
+      "passage": "Forests are often described as the lungs of the planet, yet the metaphor conceals a more complicated physiological story. Trees do not merely absorb carbon dioxide; they regulate, through microscopic pores in their leaves, the exchange of gases and water vapour with the atmosphere. When those pores, known as stomata, open, carbon enters and photosynthesis proceeds, but water escapes. When they close, water is conserved at the cost of slower growth. How this trade-off has shifted over a century of rising carbon dioxide concentrations is therefore central to predicting whether forests will continue to offset a substantial fraction of human emissions, a role they currently perform by absorbing roughly a quarter of the carbon released each year.\n\nA study reported in December 2026, drawing on tree rings from nearly 500 forest sites and 140 species, suggests that the response has been considerably stronger than climate models anticipated. Led by Marja Haagsma of Oregon State University, with Steve Voelker of Michigan Technological University among the co-authors, the team reconstructed changes in net photosynthesis, stomatal conductance and transpiration from 1901 to 2014. Their principal evidence came from carbon isotopes preserved in annual growth rings. Because the ratio of these isotopes reflects how readily carbon dioxide passed through stomata during the growing season, the rings constitute, in effect, a chemical archive of leaf behaviour extending back more than a hundred years. Combined with climate reanalysis data, they allow researchers to separate the influence of rising carbon dioxide from variations in temperature, rainfall and vapour pressure.\n\nThe results, published in Science Advances, are striking in both magnitude and direction. Global forest photosynthesis is estimated to have increased by about 25 per cent between 1901 and 2014, whereas transpiration, the loss of water from leaves, declined by roughly 12 per cent. In other words, trees appear to have become markedly more efficient: they are taking up more carbon while losing less water. This improvement in water-use efficiency had long been recognised in principle, but its underlying mechanism was disputed. One school of thought held that trees mainly benefited by partially closing their stomata, thereby reducing water loss while maintaining a broadly stable rate of photosynthesis. The new analysis attributes more than 60 per cent of the efficiency gain to the opposite process, namely an increase in photosynthetic uptake itself.\n\nEqually significant is the discrepancy with existing simulations. The Community Land Model Version 5, a widely used component of Earth system models, produces a slight decline in photosynthesis over the same period rather than a substantial rise. The divergence does not imply that the models are useless; rather, it indicates that their representation of plant physiology, particularly the sensitivity of photosynthesis to carbon dioxide, may be too conservative. If models systematically underestimate how vigorously forests respond, they may also misjudge the future balance between carbon storage, soil moisture and regional climate. A forest that photosynthesises more actively can influence humidity, cloud formation and even rainfall patterns downwind, so the consequences extend well beyond the carbon budget alone.\n\nNevertheless, the authors and commentators urge caution against translating higher photosynthesis directly into greater long-term carbon storage. Christopher Still, a senior co-author at Oregon State, has emphasised that additional carbon fixed by leaves need not become durable wood. Trees allocate resources among roots, reproduction, defensive compounds, storage reserves and canopy expansion, and much of that carbon returns to the atmosphere relatively quickly through respiration and decomposition. Tree rings, moreover, record the behaviour of surviving trees, which may not represent forests that died, burned or were cleared. Nutrient limitation, drought, heat stress and disease could also constrain future responses in ways that a twentieth-century record cannot fully reveal.\n\nEven with those qualifications, the study supplies a benchmark that model developers have lacked: an empirically grounded, geographically broad estimate of how real forests have adjusted to a changing atmosphere. Its central lesson is not that nature will solve the climate problem unaided, but that the living world is neither passive nor perfectly predictable. Trees have adapted more dynamically than many simulations assumed, gaining carbon while economising on water. Whether that adaptability persists under faster warming, more frequent drought and intensifying disturbance remains an open question, and it is precisely the question that improved models, calibrated against records such as these, must now attempt to answer.",
+      "notes": [
+        {
+          "word": "stomata",
+          "pos": "n.",
+          "meaning": "气孔"
+        },
+        {
+          "word": "photosynthesis",
+          "pos": "n.",
+          "meaning": "光合作用"
+        },
+        {
+          "word": "transpiration",
+          "pos": "n.",
+          "meaning": "蒸腾作用"
+        },
+        {
+          "word": "isotope",
+          "pos": "n.",
+          "meaning": "同位素"
+        },
+        {
+          "word": "conductance",
+          "pos": "n.",
+          "meaning": "传导率；导度"
+        },
+        {
+          "word": "efficiency",
+          "pos": "n.",
+          "meaning": "效率"
+        },
+        {
+          "word": "discrepancy",
+          "pos": "n.",
+          "meaning": "差异；不一致"
+        },
+        {
+          "word": "simulation",
+          "pos": "n.",
+          "meaning": "模拟"
+        },
+        {
+          "word": "conservative",
+          "pos": "adj.",
+          "meaning": "保守的；低估的"
+        },
+        {
+          "word": "allocate",
+          "pos": "v.",
+          "meaning": "分配"
+        },
+        {
+          "word": "decomposition",
+          "pos": "n.",
+          "meaning": "分解"
+        },
+        {
+          "word": "nutrient",
+          "pos": "n.",
+          "meaning": "营养物质"
+        },
+        {
+          "word": "disturbance",
+          "pos": "n.",
+          "meaning": "干扰；扰动"
+        },
+        {
+          "word": "calibrate",
+          "pos": "v.",
+          "meaning": "校准"
+        },
+        {
+          "word": "archive",
+          "pos": "n.",
+          "meaning": "档案；记录"
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to the passage, forests currently absorb approximately what proportion of human carbon emissions each year?",
+          "options": [
+            "One tenth",
+            "One quarter",
+            "One half",
+            "Three quarters"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The tree-ring evidence was used primarily to reconstruct changes in:",
+          "options": [
+            "soil nutrient levels",
+            "leaf gas exchange over time",
+            "forest fire frequency",
+            "the age of the oldest trees"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Between 1901 and 2014, the study estimates that global forest photosynthesis:",
+          "options": [
+            "fell by about 12 per cent",
+            "remained broadly stable",
+            "rose by about 25 per cent",
+            "doubled"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "More than 60 per cent of the increase in water-use efficiency was attributed to:",
+          "options": [
+            "trees closing their stomata",
+            "increased photosynthetic uptake",
+            "higher rainfall",
+            "reduced leaf area"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The Community Land Model Version 5 differed from the tree-ring record because it showed:",
+          "options": [
+            "a slight decline in photosynthesis",
+            "a 25 per cent rise in transpiration",
+            "no change in stomatal conductance",
+            "a doubling of carbon storage"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "True/False/Not Given: The authors claim that higher photosynthesis necessarily means greater long-term carbon storage.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "True/False/Not Given: The study proves that forests will continue adapting at the same rate under future drought.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "The writer's main conclusion is that:",
+          "options": [
+            "climate models should be abandoned",
+            "nature will solve climate change unaided",
+            "forests responded more dynamically than many models assumed, but future adaptability is uncertain",
+            "tree rings are unreliable evidence"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "title": "Cleaner Ships, Warmer Seas? The Climate Cost of Cutting Sulphur",
+      "source": "Atmospheric Chemistry and Physics study reported 19 December 2026 (University of Exeter)",
+      "passage": "When the International Maritime Organization tightened limits on sulphur in shipping fuel in 2020, the policy was celebrated primarily as a public-health measure. Heavy fuel oil burned by large vessels had long released sulphur dioxide, a pollutant associated with respiratory disease and acid deposition, particularly in coastal communities and busy ports. The new rules, commonly known as IMO2020, required a sharp reduction in the sulphur content of marine fuels unless ships installed exhaust-cleaning systems. Air quality improved, as intended. Yet sulphur emissions had also exerted an inadvertent cooling influence on the climate, because sulphate aerosols reflect incoming sunlight and can brighten marine clouds. Removing them therefore raised a difficult question: how much warming might have been unmasked by an otherwise beneficial environmental regulation?\n\nA study reported on 19 December 2026 argues that previous estimates may have understated that effect. Led by Joshua Smith of the University of Exeter and published in Atmospheric Chemistry and Physics, the research revisits the radiative forcing attributable to the shipping rules, that is, the change in the balance between energy entering and leaving the Earth's climate system. Several recent studies had placed the warming influence at approximately 0.07 to 0.15 watts per square metre. Smith and colleagues, using a revised version of the UK Earth System Model, UKESM1.1, obtain a substantially higher range of 0.19 to 0.41 watts per square metre. The upper end of that range is large enough to have contributed noticeably to the exceptional warmth observed in recent years, although the authors do not claim that shipping policy alone explains recent temperature records.\n\nThe discrepancy arises not from disagreement about the direction of the effect, but from assumptions about how ship exhaust interacts with clouds. Aerosols emitted over the ocean provide particles on which water vapour can condense, potentially increasing cloud reflectivity along shipping lanes. The magnitude of this indirect effect depends on background conditions: in pristine marine air, additional particles may brighten clouds considerably, whereas in already polluted air the marginal impact is smaller. It also depends on the size and composition of the particles, the height at which they are released, and how rapidly they are removed by precipitation. By rebuilding the calculation with revised exhaust assumptions and comparing emissions before and after 2020, the Exeter team found a stronger loss of reflective cooling than earlier models had produced.\n\nSuch findings require careful interpretation. A model-derived forcing estimate is not a direct measurement of temperature change, and different Earth system models represent aerosol and cloud processes in markedly different ways. The authors themselves acknowledge that the result is model-dependent and intend to test the revised assumptions in other models. Nor does a larger estimate imply that the sulphur limits were a mistake. The health benefits of cleaner shipping fuel are immediate and well documented, whereas the aerosol cooling that preceded them was temporary, unevenly distributed and purchased at the cost of polluted air. Unlike carbon dioxide, which accumulates for centuries, sulphate aerosols remain in the atmosphere for only days or weeks; maintaining them as a deliberate cooling strategy would require continuous pollution and would do nothing to address ocean acidification.\n\nThe broader significance lies in what the episode reveals about the interaction between air-quality policy and climate policy. For decades, aerosol pollution masked a portion of greenhouse-gas warming, even as it harmed human health and ecosystems. As countries and industries clean up sulphur, particulate matter and other short-lived pollutants, that mask is being removed, potentially accelerating the rate at which warming becomes visible. This does not argue for preserving pollution, but it does argue for pairing clean-air measures with faster reductions in carbon dioxide and methane, so that the loss of aerosol cooling is compensated by declining greenhouse-gas forcing. Shipping itself offers multiple routes: more efficient hulls and operations, wind assistance, and low-carbon fuels, provided that their own emissions and life-cycle impacts are rigorously assessed.\n\nIMO2020 thus illustrates a recurring dilemma in environmental governance. A regulation can be justified on health grounds, produce a genuine improvement in air quality, and still complicate the climate outlook in the short term. Recognising that trade-off is not an argument against action; it is an argument for designing policies as a system rather than in isolation. If the Exeter estimates are corroborated, they will help explain part of the recent acceleration in warming and sharpen projections of the next decade. If they are revised downwards, the central lesson will remain: cleaning the air reveals the full extent of the greenhouse problem, and only sustained emissions cuts can prevent that revelation from becoming a lasting increase in global temperature.",
+      "notes": [
+        {
+          "word": "sulphur",
+          "pos": "n.",
+          "meaning": "硫"
+        },
+        {
+          "word": "aerosol",
+          "pos": "n.",
+          "meaning": "气溶胶"
+        },
+        {
+          "word": "radiative forcing",
+          "pos": "n.",
+          "meaning": "辐射强迫"
+        },
+        {
+          "word": "unmask",
+          "pos": "v.",
+          "meaning": "揭露；使显现"
+        },
+        {
+          "word": "reflective",
+          "pos": "adj.",
+          "meaning": "反射的"
+        },
+        {
+          "word": "pristine",
+          "pos": "adj.",
+          "meaning": "原始的；未受污染的"
+        },
+        {
+          "word": "marginal",
+          "pos": "adj.",
+          "meaning": "边际的；微小的"
+        },
+        {
+          "word": "precipitation",
+          "pos": "n.",
+          "meaning": "降水"
+        },
+        {
+          "word": "corroborate",
+          "pos": "v.",
+          "meaning": "证实"
+        },
+        {
+          "word": "accumulate",
+          "pos": "v.",
+          "meaning": "积累"
+        },
+        {
+          "word": "acidification",
+          "pos": "n.",
+          "meaning": "酸化"
+        },
+        {
+          "word": "compensate",
+          "pos": "v.",
+          "meaning": "补偿"
+        },
+        {
+          "word": "governance",
+          "pos": "n.",
+          "meaning": "治理"
+        },
+        {
+          "word": "life-cycle",
+          "pos": "adj.",
+          "meaning": "全生命周期的"
+        },
+        {
+          "word": "isolation",
+          "pos": "n.",
+          "meaning": "孤立"
+        }
+      ],
+      "questions": [
+        {
+          "q": "IMO2020 primarily required ships to:",
+          "options": [
+            "reduce carbon dioxide to zero",
+            "cut the sulphur content of fuel or clean exhaust",
+            "travel more slowly",
+            "avoid coastal waters"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Sulphate aerosols had cooled the climate mainly by:",
+          "options": [
+            "absorbing carbon dioxide",
+            "reflecting sunlight and brightening clouds",
+            "increasing ocean depth",
+            "reducing water vapour"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Smith and colleagues estimated the warming influence at:",
+          "options": [
+            "0.07 to 0.15 W/m²",
+            "0.19 to 0.41 W/m²",
+            "1.0 to 1.5 W/m²",
+            "exactly 0.41 W/m² in all models"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The difference from earlier studies mainly reflects assumptions about:",
+          "options": [
+            "ship speed",
+            "how exhaust interacts with clouds",
+            "port fees",
+            "fuel prices"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "True/False/Not Given: The authors argue that the sulphur limits were a mistake and should be reversed.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "True/False/Not Given: Sulphate aerosols remain in the atmosphere for centuries, like carbon dioxide.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "According to the passage, clean-air measures should be paired with:",
+          "options": [
+            "more aerosol pollution",
+            "faster cuts in carbon dioxide and methane",
+            "a ban on shipping",
+            "higher sulphur fuel"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The central lesson of IMO2020, as presented, is that:",
+          "options": [
+            "health and climate policy should be designed as a system",
+            "air quality does not matter",
+            "models can directly measure forcing",
+            "shipping causes all recent warming"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}
