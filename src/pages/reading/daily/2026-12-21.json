@@ -1,0 +1,337 @@
+{
+  "date": "2026-12-21",
+  "newsReadings": [
+    {
+      "title": "A Chemical Threshold in the Southern Ocean",
+      "source": "Science news report, December 2026 (American Geophysical Union meeting, San Francisco)",
+      "passage": "The Southern Ocean, the vast ring of water surrounding Antarctica, has long been regarded as remote from the centres of human activity. Yet remoteness offers no protection from a change that is global in origin. As carbon dioxide emitted by the burning of fossil fuels accumulates in the atmosphere, a substantial proportion is absorbed by seawater, where it forms carbonic acid and reduces the availability of carbonate ions. Reporting in Science in December 2026 described new evidence that parts of this ocean are approaching a chemical threshold with potentially serious consequences for the organisms at the base of its food web. The warning was presented by Ken Johnson of the Monterey Bay Aquarium Research Institute at a meeting of the American Geophysical Union in San Francisco.\n\nThe substance at the centre of the concern is aragonite, a form of calcium carbonate used by many marine animals to construct shells and skeletons. In water that is saturated with aragonite, building a shell is chemically feasible, although it still requires energy. Once concentrations fall below saturation, however, the balance shifts: aragonite tends to dissolve rather than precipitate. Johnson told the meeting that, if the present trend continues, winter waters near Antarctica could become undersaturated by 2030. His remark that 'we are there within four more years' was striking not because the date was entirely unexpected, but because it rested on direct observations gathered over roughly a decade rather than on models alone.\n\nThose observations come from robotic floats drifting through one of the least accessible environments on Earth. The global Argo network comprises about 4,000 instruments, each roughly a metre tall, which descend to depths of around 2,000 metres and return to the surface approximately every ten days to transmit measurements. Since 2014, researchers in the United States have deployed biogeochemical versions in the Southern Ocean equipped with additional sensors, including instruments that measure pH. In 2020 the National Science Foundation funded an expansion intended to place 500 such floats around the world. The floats do not measure aragonite directly; instead, scientists combine pH with other observations to reconstruct how much is available. Crucially, the instruments continue to operate through the Antarctic winter and beneath sea ice, when research vessels are largely absent and chemical conditions are at their most extreme.\n\nThe Southern Ocean is especially vulnerable for reasons of both temperature and circulation. Cold water absorbs carbon dioxide more readily than warm water, while deep water rising towards the surface around Antarctica is naturally rich in dissolved carbon. Seasonal sea ice and the respiration of organisms can further alter winter chemistry. The result is that a threshold which might be crossed much later in warmer oceans could be reached first at high southern latitudes. Earlier modelling had anticipated something similar: in 2008, Australian scientists Benjamin McNeil and Richard Matear warned that Southern Ocean winter waters could become undersaturated as early as 2030. The float data now suggest that this projection, once considered alarming, may prove broadly accurate.\n\nThe organisms most immediately exposed are pteropods, small swimming sea snails sometimes called sea butterflies. They feed on phytoplankton and are themselves eaten by fish and other predators, occupying an important intermediate position in the food web. If their thin aragonite shells begin to dissolve, the effects could extend to the species that depend on them, and other calcifying organisms, including certain corals and molluscs, face related risks. Oceanographer Joellen Russell of the University of Arizona has warned of mass deaths within a key layer of the trophic system. Nevertheless, chemistry does not translate mechanically into biology. Marine biologist Silke Lischka of the GEOMAR Helmholtz Centre has cautioned that pteropods may compensate by spending additional energy on shell formation, particularly where food is plentiful. Undersaturation is therefore better understood as a rising cost of survival than as a switch that kills every shelled animal simultaneously.\n\nThat qualification should not obscure the direction of travel. A seasonal threshold, once crossed, is likely to recur winter after winter, exposing successive generations to corrosive conditions and narrowing the margin within which adaptation is possible. At the same time, the capacity to monitor the change is weakening: support for the biogeochemical float programme is ending, and the United States has terminated operation of the Antarctic research icebreaker Nathaniel B. Palmer. The paradox is difficult to ignore. A fleet of autonomous instruments has made visible a transformation that ships alone would have missed, just as the funding that sustains that visibility becomes uncertain. Whether the threshold is crossed in 2030 or a few years later, the Southern Ocean is demonstrating that the consequences of carbon emissions are not confined to the atmosphere above it, but are being written into the chemistry of the water itself.",
+      "notes": [
+        {
+          "word": "threshold",
+          "pos": "n.",
+          "meaning": "临界点；门槛"
+        },
+        {
+          "word": "absorb",
+          "pos": "v.",
+          "meaning": "吸收"
+        },
+        {
+          "word": "carbonate",
+          "pos": "n.",
+          "meaning": "碳酸盐"
+        },
+        {
+          "word": "aragonite",
+          "pos": "n.",
+          "meaning": "文石（一种碳酸钙）"
+        },
+        {
+          "word": "saturated",
+          "pos": "adj.",
+          "meaning": "饱和的"
+        },
+        {
+          "word": "precipitate",
+          "pos": "v.",
+          "meaning": "沉淀；析出"
+        },
+        {
+          "word": "undersaturated",
+          "pos": "adj.",
+          "meaning": "不饱和的"
+        },
+        {
+          "word": "autonomous",
+          "pos": "adj.",
+          "meaning": "自主的；自动的"
+        },
+        {
+          "word": "respiration",
+          "pos": "n.",
+          "meaning": "呼吸作用"
+        },
+        {
+          "word": "projection",
+          "pos": "n.",
+          "meaning": "预测；推算"
+        },
+        {
+          "word": "pteropod",
+          "pos": "n.",
+          "meaning": "翼足类动物（海蝶）"
+        },
+        {
+          "word": "phytoplankton",
+          "pos": "n.",
+          "meaning": "浮游植物"
+        },
+        {
+          "word": "trophic",
+          "pos": "adj.",
+          "meaning": "营养的；食物链的"
+        },
+        {
+          "word": "compensate",
+          "pos": "v.",
+          "meaning": "补偿；弥补"
+        },
+        {
+          "word": "corrosive",
+          "pos": "adj.",
+          "meaning": "腐蚀性的"
+        },
+        {
+          "word": "paradox",
+          "pos": "n.",
+          "meaning": "悖论"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What chemical change is occurring in the Southern Ocean?",
+          "options": [
+            "Carbonate ions are becoming more available.",
+            "Aragonite is approaching undersaturation in winter waters.",
+            "Sea ice is preventing carbon dioxide absorption.",
+            "pH is rising as emissions increase."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Ken Johnson's warning was based principally on",
+          "options": [
+            "a single research voyage.",
+            "computer models with no observations.",
+            "about a decade of float measurements.",
+            "records kept by fishing fleets."
+          ],
+          "answer": 2
+        },
+        {
+          "q": "How do biogeochemical Argo floats estimate aragonite availability?",
+          "options": [
+            "They measure aragonite directly.",
+            "They combine pH with other observations.",
+            "They collect shells from pteropods.",
+            "They remain fixed beneath the ice."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why is the Southern Ocean especially vulnerable to acidification?",
+          "options": [
+            "Its water is warm and stagnant.",
+            "Cold water absorbs CO2 readily and deep carbon-rich water rises there.",
+            "It receives more rainfall than other oceans.",
+            "It contains no calcifying organisms."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The 2008 projection by McNeil and Matear has been shown to be entirely wrong.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Pteropods may respond to undersaturation by spending more energy on shell building.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The passage states that funding for Southern Ocean monitoring is secure for the next decade.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The author's overall view of undersaturation is that it is",
+          "options": [
+            "a sudden event that will kill all shelled animals at once.",
+            "a rising cost of survival for calcifying organisms.",
+            "a problem confined to warm oceans.",
+            "already irreversible in every ocean basin."
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "title": "The Ice Age Refuge That Had Visitors",
+      "source": "Nature study reported December 2026 (Breslin et al., 'The dynamic genomic prehistory of glacial western Europe')",
+      "passage": "The last glacial maximum, roughly 23,000 years ago, is easily imagined as a period in which human populations in Europe retreated into isolated southern refuges and remained there until the ice withdrew. Southwestern France, sheltered from the worst of the cold, has often been cast in precisely that role. A study published in Nature in December 2026 complicates this picture considerably. By sequencing the genomes of six people who lived in the region between about 23,000 and 13,000 years ago, researchers found that the population was not sealed off from the outside world. On the contrary, the oldest individual in the sample carried ancestry linked to Siberia, some 6,900 kilometres away, implying long-distance contact at the coldest point of the ice age.\n\nThe six genomes were recovered from teeth and petrous bones, the dense part of the skull that tends to preserve ancient DNA particularly well. Sampling was carried out in Bordeaux, while extraction and sequencing took place at Trinity College Dublin. The researchers then analysed their results alongside 216 previously published genomes from European hunter-gatherers dating from 45,000 to 6,000 years ago. This comparative framework allowed them to distinguish three broad ancestral strands: one associated with a Franco-Iberian refuge, another with a refuge spanning the Balkans and Italy, and a third known as Ancient North Eurasian ancestry, first identified in a roughly 24,000-year-old individual from Mal'ta, near Lake Baikal in Siberia.\n\nThe most surprising results came from a woman buried at Cuzoul de Vers, a rock shelter in southwestern France. Directly dated to between 22,970 and 22,440 years ago, she belonged to the Badegoulian, a culture recognised from its stone tools but previously lacking any sampled genome; her remains are the only skeletal material unequivocally associated with it. Statistical models that attempted to explain her ancestry as a mixture of one or two sources were rejected. Only a three-way combination of Franco-Iberian, Balkan-Italian and Ancient North Eurasian ancestry fitted the data. In other words, a woman living at Europe's western edge during the glacial maximum descended in part from populations whose closest known representative lay near Lake Baikal.\n\nThis finding revises the chronology of Siberian-linked ancestry in Europe. Before the study, its first described appearance on the continent dated to more than 10,000 years after the Mal'ta individual. The Cuzoul de Vers genome pushes that presence back to the height of the glaciation itself. The authors do not suggest that a single group necessarily walked the entire distance from Siberia to France. A more plausible reconstruction involves stages: Siberian-linked and Balkan-Italian groups may first have mixed somewhere further east, after which their descendants moved westwards and interbred with local populations. Nor can the researchers yet determine exactly when the Siberian ancestry entered the lineage. What the genome establishes is that, by the time this woman lived, the mixing had already occurred.\n\nEqually notable is what happened afterwards. The three-way ancestry found at Cuzoul de Vers does not persist in the later genomes from southwestern France, and Siberian-linked ancestry disappears from western Europe for nearly 14,000 years before reappearing. The six genomes instead reveal episodic pulses of gene flow into a persistent local background: newcomers arrived, mixed with residents and sometimes vanished from the genetic record. Such a pattern cautions against treating archaeological cultures as biologically uniform peoples. A distinctive style of stone tool may spread through learning and exchange as readily as through migration, while populations that share a culture need not share identical ancestry.\n\nThe evidence nevertheless has limits that the authors acknowledge. Six genomes spread across 10,000 years constitute a slender sample, and the Cuzoul de Vers genome was sequenced to less than onefold coverage, meaning that each position was read less than once on average. Ancestry proportions are therefore statistical inferences rather than direct observations, dependent on the reference populations available for comparison. Yet the convergence of several independent tests, including shared DNA variants and stretches inherited from a common ancestor, strengthens the conclusion. The broader implication extends beyond one burial. Even under the hostile conditions of the last glacial maximum, human groups maintained connections across immense distances, whether through gradual movement, exchange networks or chains of intermarriage. The ice age refuge, it turns out, had visitors, and some of their descendants carried in their genomes a record of journeys that archaeology alone could never have revealed.",
+      "notes": [
+        {
+          "word": "glacial",
+          "pos": "adj.",
+          "meaning": "冰川的；冰河期的"
+        },
+        {
+          "word": "refuge",
+          "pos": "n.",
+          "meaning": "避难所；庇护地"
+        },
+        {
+          "word": "genome",
+          "pos": "n.",
+          "meaning": "基因组"
+        },
+        {
+          "word": "ancestry",
+          "pos": "n.",
+          "meaning": "祖先；血统"
+        },
+        {
+          "word": "petrous",
+          "pos": "adj.",
+          "meaning": "岩骨的（颞骨岩部的）"
+        },
+        {
+          "word": "hunter-gatherer",
+          "pos": "n.",
+          "meaning": "狩猎采集者"
+        },
+        {
+          "word": "shelter",
+          "pos": "n.",
+          "meaning": "遮蔽处；岩棚"
+        },
+        {
+          "word": "unequivocally",
+          "pos": "adv.",
+          "meaning": "明确无误地"
+        },
+        {
+          "word": "chronology",
+          "pos": "n.",
+          "meaning": "年代学；时间顺序"
+        },
+        {
+          "word": "interbreed",
+          "pos": "v.",
+          "meaning": "杂交；通婚繁衍"
+        },
+        {
+          "word": "episodic",
+          "pos": "adj.",
+          "meaning": "间歇性的；偶发的"
+        },
+        {
+          "word": "pulse",
+          "pos": "n.",
+          "meaning": "脉冲；一阵"
+        },
+        {
+          "word": "caution",
+          "pos": "v.",
+          "meaning": "提醒；告诫"
+        },
+        {
+          "word": "coverage",
+          "pos": "n.",
+          "meaning": "覆盖度（测序）"
+        },
+        {
+          "word": "inference",
+          "pos": "n.",
+          "meaning": "推断"
+        },
+        {
+          "word": "convergence",
+          "pos": "n.",
+          "meaning": "汇聚；一致"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What did the Nature study sequence?",
+          "options": [
+            "Six genomes from southwestern France.",
+            "216 new genomes from Siberia.",
+            "Stone tools from Cuzoul de Vers.",
+            "Genomes of modern French populations."
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The woman from Cuzoul de Vers carried ancestry from",
+          "options": [
+            "only the Franco-Iberian refuge.",
+            "two sources, neither of them Siberian.",
+            "three sources including Ancient North Eurasian.",
+            "a population that arrived after the ice age."
+          ],
+          "answer": 2
+        },
+        {
+          "q": "How far is Cuzoul de Vers from Mal'ta, according to the passage?",
+          "options": [
+            "About 690 kilometres.",
+            "About 6,900 kilometres.",
+            "About 24,000 kilometres.",
+            "The passage does not say."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The authors believe the Siberian ancestry most plausibly arrived",
+          "options": [
+            "through one group walking directly from Siberia to France.",
+            "in stages, via mixing further east.",
+            "by sea along the Atlantic coast.",
+            "after farming reached France."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Siberian-linked ancestry persisted continuously in western Europe after 23,000 years ago.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The Cuzoul de Vers genome was sequenced to more than tenfold coverage.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The passage warns that archaeological cultures should not be assumed to be",
+          "options": [
+            "older than the genomes found at their sites.",
+            "biologically uniform peoples.",
+            "connected to stone tool traditions.",
+            "present in southwestern France."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The exact time when Siberian ancestry entered the woman's lineage is known.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}
