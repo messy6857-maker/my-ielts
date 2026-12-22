@@ -5,6 +5,11 @@ on:
   pull_request:
     branches: [master]
   workflow_dispatch:
+    inputs:
+      clean_old_assets:
+        description: 删除自己服务器 assets 里的旧构建文件，只留当前版本
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -98,3 +103,22 @@ jobs:
             if [ "$attempt" -lt 5 ]; then sleep 15; fi
           done
           exit 1
+      # 平时保留旧资源，让已打开的旧页面还能加载；需要清掉时手动运行并勾选。
+      # 放在验证之后：确认新版本完整上线了才删旧文件。
+      - name: Clean old assets
+        if: inputs.clean_old_assets
+        run: |
+          test -n "$(ls dist/assets)"
+          SSH="ssh -i $HOME/.ssh/deploy_key -o StrictHostKeyChecking=yes"
+          rsync -rlzi --checksum --delete -e "$SSH" dist/assets/ deploy@150.40.180.132:/assets/ > clean.log
+          sed -n 's/^\*deleting  *//p' clean.log | grep -v '/$' > deleted.txt || true
+          echo "已删除 $(wc -l < deleted.txt) 个旧文件"
+          node scripts/smoke-site.mjs https://messyey.com/ielts
+          # 抽查：旧文件不能再以脚本/样式的形式下载到
+          { grep -E '\.(js|css)$' deleted.txt || true; } | shuf -n 20 | while read -r file; do
+            type=$(curl -sS -o /dev/null -w '%{http_code} %{content_type}' "https://messyey.com/ielts/assets/$file")
+            case "$type" in
+              200*javascript*|200*css*) echo "::error::旧文件仍可下载：$file ($type)"; exit 1 ;;
+            esac
+            echo "$file -> $type"
+          done
