@@ -1,0 +1,319 @@
+{
+  "date": "2026-12-23",
+  "newsReadings": [
+    {
+      "title": "A Year Ahead of the Heat: Predicting When Temperature Records Will Fall",
+      "source": "Phys.org, 22 December 2026, reporting De Luca et al., Nature Communications (2026), led by the Barcelona Supercomputing Center",
+      "passage": "Extreme heat is dangerous in any circumstances, but heat that exceeds every previous record is dangerous in a particular way. Hospitals, power grids, crops and ecosystems are all, to some extent, designed around the conditions they have already experienced; when temperatures move beyond that historical envelope, systems are tested in ways for which no precedent exists. Global warming is making such unprecedented events more likely, yet until recently forecasters could say little about which specific year would see records fall in a given region. A study published in Nature Communications in December 2026, led by Paolo De Luca of the Barcelona Supercomputing Center, suggests that this may be about to change, at least for parts of the tropics.\n\nThe researchers' approach rests on a distinction between two kinds of climate simulation. The first kind is driven only by external forcings, such as rising greenhouse-gas concentrations. Such simulations reproduce the long-term trend towards more frequent record-breaking heat very well, but because they do not start from the observed state of the climate system, they cannot capture natural fluctuations such as El Niño, the periodic warming of the central and eastern Pacific. Consequently, they show little or no ability to anticipate which particular years will bring record temperatures. The second kind, known as initialized prediction, begins from measurements of the real ocean and atmosphere and then projects their evolution forwards, much as a weather forecast does, but over months and years rather than days.\n\nBy comparing the two approaches against observations, the team could isolate the value of knowing the climate system's current state. In a stable climate, temperature records should become progressively rarer, since each new record raises the bar for the next. Under warming, by contrast, records cluster in particular years, and observations show that in regions including northern South America, western Africa and mainland Southeast Asia, unprecedented heat occurs mainly during El Niño years. The initialized simulations were able to anticipate this clustering, predicting the occurrence of record-breaking extremes up to a year in advance in those regions. As senior author Markus Donat observes, El Niño events, in combination with global warming, cause regional temperature records to be broken, and prediction models can now foresee such episodes in some regions a year ahead.\n\nThe practical significance of a year's warning should not be underestimated. Seasonal forecasts issued a few months ahead already inform decisions about water storage, crop planting and electricity demand, but a twelve-month horizon opens a different category of preparation. Health authorities could plan cooling centres and staffing, farmers could choose more heat-tolerant varieties or adjust sowing dates, and energy planners could schedule maintenance away from periods of expected peak demand. None of these measures prevents the heat itself, yet much of the harm caused by extreme temperatures arises not from the temperature alone but from unpreparedness: the hospital that has not planned for a surge, or the reservoir emptied before a drought begins.\n\nImportant limitations nevertheless remain. The predictive skill demonstrated in the study is regional rather than universal, strongest in tropical areas where El Niño's influence is most direct, and considerably weaker elsewhere. Nor does predicting that a record will be broken in a given year amount to predicting its exact timing, duration or peak, the details that matter most for emergency response. The work was carried out within the European EXPECT and ASPECT projects, which aim to improve prediction of regional climate extremes over timescales from months to decades, and its authors present it as a scientific basis for future early-warning systems rather than a finished operational service.\n\nEven so, the timing of the findings is striking. The El Niño currently unfolding is among the strongest on record, and the study's results imply that large parts of the globe should expect to break previous temperature records in 2027. Whether governments and institutions use the interval to prepare is, as ever, a question that no climate model can answer. What the research establishes is that ignorance is becoming a less convincing excuse: in some of the world's most heat-exposed regions, the warning can now arrive a year before the event.",
+      "notes": [
+        {
+          "word": "unprecedented",
+          "pos": "adj.",
+          "meaning": "史无前例的"
+        },
+        {
+          "word": "envelope",
+          "pos": "n.",
+          "meaning": "范围；包络（此处指历史极值范围）"
+        },
+        {
+          "word": "forcing",
+          "pos": "n.",
+          "meaning": "强迫因子（气候）"
+        },
+        {
+          "word": "fluctuation",
+          "pos": "n.",
+          "meaning": "波动；起伏"
+        },
+        {
+          "word": "initialized",
+          "pos": "adj.",
+          "meaning": "初始化的（以观测状态为起点）"
+        },
+        {
+          "word": "isolate",
+          "pos": "v.",
+          "meaning": "分离；孤立出"
+        },
+        {
+          "word": "cluster",
+          "pos": "v.",
+          "meaning": "聚集；成群出现"
+        },
+        {
+          "word": "anticipate",
+          "pos": "v.",
+          "meaning": "预见；预料"
+        },
+        {
+          "word": "horizon",
+          "pos": "n.",
+          "meaning": "时间范围；地平线"
+        },
+        {
+          "word": "surge",
+          "pos": "n.",
+          "meaning": "激增；涌升"
+        },
+        {
+          "word": "duration",
+          "pos": "n.",
+          "meaning": "持续时间"
+        },
+        {
+          "word": "operational",
+          "pos": "adj.",
+          "meaning": "可投入运行的；业务化的"
+        },
+        {
+          "word": "timescale",
+          "pos": "n.",
+          "meaning": "时间尺度"
+        },
+        {
+          "word": "exposed",
+          "pos": "adj.",
+          "meaning": "暴露的；易受影响的"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why is record-breaking heat described as particularly dangerous?",
+          "options": [
+            "It lasts longer than ordinary heatwaves",
+            "Systems are designed around conditions already experienced",
+            "It occurs mainly in tropical regions",
+            "It cannot be measured accurately"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Simulations driven only by external forcings cannot predict which years bring record heat because they",
+          "options": [
+            "ignore greenhouse gases",
+            "do not start from the observed state of the climate",
+            "run for too short a period",
+            "exclude tropical regions"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Initialized prediction differs from ordinary climate simulation in that it",
+          "options": [
+            "uses only greenhouse-gas data",
+            "begins from measurements of the real ocean and atmosphere",
+            "predicts daily weather a year ahead",
+            "does not account for El Niño"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "In which regions was predictive skill strongest?",
+          "options": [
+            "Northern Europe and Canada",
+            "Northern South America, western Africa and mainland Southeast Asia",
+            "The Arctic and Antarctic",
+            "Western South America and Australia"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The study can predict the exact timing and peak of a record-breaking event a year ahead.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "A twelve-month warning could allow farmers to choose more heat-tolerant crop varieties.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The authors present their work as",
+          "options": [
+            "a finished operational warning service",
+            "a scientific basis for future early-warning systems",
+            "proof that El Niño causes global warming",
+            "a replacement for seasonal forecasts"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The writer's main conclusion is that",
+          "options": [
+            "preparation is impossible without exact forecasts",
+            "lack of warning is becoming a weaker excuse for unpreparedness",
+            "records will certainly fall everywhere in 2027",
+            "El Niño is the sole cause of extreme heat"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "title": "The Missing Juniors: What AI Coding Tools Are Doing to Hiring",
+      "source": "Singularity.Kiwi, 22 December 2026, reporting The New York Times (21 December 2026) and Raymond & Dillon (MIT and Microsoft Research), 'AI-Assisted Programming and Labor Demand' (November 2026)",
+      "passage": "For two years, debate about artificial intelligence and employment has been conducted largely in the subjunctive. Economists could point to rising graduate unemployment, executives to impressive demonstrations of software writing software, but separating the effect of AI from interest rates, post-pandemic overstaffing and ordinary business cycles proved remarkably difficult. That is why a working paper by Lindsey Raymond of MIT and Eleanor Dillon of Microsoft Research, discussed widely in December 2026, has attracted such attention. Rather than asking whether AI might one day displace programmers, it examines what actually happened to hiring at thousands of large firms after they adopted an AI coding assistant, and its answer is more specific, and in some respects more unsettling, than either optimists or pessimists had predicted.\n\nThe study's strength lies in an accident of corporate administration. Large firms buy enterprise software through contract-review cycles scheduled long in advance, so the moment at which a company had the opportunity to adopt GitHub Copilot was effectively arbitrary, unrelated to its current demand for programmers. By comparing firms whose reviews came earlier with those still waiting, the researchers could isolate the effect of adoption itself. Their sample is substantial: 5,414 multinational firms employing some 45 million people worldwide and accounting for roughly 38 per cent of the United States programming workforce, tracked from 2021 to mid-2025. One year after adoption, quarterly technical hiring among firms pushed into adopting by their review schedule had fallen by an estimated 29 per cent.\n\nEqually important is what did not happen. The study found no evidence of increased separations, no detectable reduction in overall technical headcount and no change in how long vacancies remained open. In other words, firms did not dismiss existing programmers; they simply hired fewer new ones. The slowdown was concentrated with striking precision on junior roles involving the highest share of routine coding work, where hiring of junior software engineers fell by roughly 40 per cent among induced adopters. Experienced engineers, and those in systems and infrastructure roles combining coding with broader design responsibilities, were largely unaffected. Before Copilot, about 72 per cent of junior technical hires entered code-intensive roles; the estimates imply that this share fell to around 52 per cent, leaving entry-level hiring almost evenly divided between more and less code-intensive work.\n\nInterpreted cautiously, the findings describe a shift in the composition of demand rather than its collapse. If an AI assistant can draft routine code, the marginal value of a beginner whose main contribution is producing such code declines, while the value of experience, judgement and system-level design rises. Firms appear to be responding rationally, substituting towards more experienced workers and broader roles. The difficulty is dynamic rather than static: today's senior engineers were once juniors who learned their craft by doing precisely the routine work now being automated. If the first rung of the ladder is removed, it is unclear where the next generation of experienced engineers will come from, or whether employers will eventually be forced to rebuild training pathways they are currently allowing to wither.\n\nThe authors and commentators alike stress the caveats. The headline 29 per cent figure is a point estimate whose statistical interval is wide enough to include no effect at all, so it should be read as an indication of direction and rough magnitude rather than a precise measurement. The sample consists of large, established firms headquartered in the Americas and Europe; start-ups and freelancers, who may behave quite differently, are absent. The data end in mid-2025, before the more autonomous coding agents that followed, and buying licences is not the same as using a tool well. Nor can a firm-level study observe whether candidates who were not hired at adopting firms simply found work elsewhere, so economy-wide conclusions require care.\n\nNevertheless, the pattern is consistent with evidence accumulating from other sources, and it reframes the policy question. The immediate risk posed by AI in this sector is apparently not mass dismissal but a quiet narrowing of the doorway through which newcomers enter. For graduates, the implication is that demonstrable judgement, design ability and domain knowledge may matter earlier in a career than they used to. For employers and educators, it is that training can no longer be treated as a by-product of routine production work. The hiring queue, it turns out, is where the future of the profession is being decided, long before the departure queue tells us anything at all.",
+      "notes": [
+        {
+          "word": "subjunctive",
+          "pos": "adj./n.",
+          "meaning": "虚拟语气的（此处指假设性讨论）"
+        },
+        {
+          "word": "displace",
+          "pos": "v.",
+          "meaning": "取代；使失业"
+        },
+        {
+          "word": "arbitrary",
+          "pos": "adj.",
+          "meaning": "任意的；随机的"
+        },
+        {
+          "word": "isolate",
+          "pos": "v.",
+          "meaning": "分离出；孤立"
+        },
+        {
+          "word": "separation",
+          "pos": "n.",
+          "meaning": "离职；解雇（劳动统计用语）"
+        },
+        {
+          "word": "headcount",
+          "pos": "n.",
+          "meaning": "员工总数"
+        },
+        {
+          "word": "vacancy",
+          "pos": "n.",
+          "meaning": "空缺职位"
+        },
+        {
+          "word": "induced",
+          "pos": "adj.",
+          "meaning": "被诱导的；受推动的"
+        },
+        {
+          "word": "composition",
+          "pos": "n.",
+          "meaning": "构成；组成"
+        },
+        {
+          "word": "marginal",
+          "pos": "adj.",
+          "meaning": "边际的；微小的"
+        },
+        {
+          "word": "rung",
+          "pos": "n.",
+          "meaning": "梯级；阶梯的一级"
+        },
+        {
+          "word": "caveat",
+          "pos": "n.",
+          "meaning": "限定条件；警告"
+        },
+        {
+          "word": "magnitude",
+          "pos": "n.",
+          "meaning": "量级；大小"
+        },
+        {
+          "word": "by-product",
+          "pos": "n.",
+          "meaning": "副产品"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why has the effect of AI on employment been hard to establish?",
+          "options": [
+            "Firms refuse to share hiring data",
+            "It is difficult to separate AI's effect from other economic factors",
+            "Graduate unemployment has not risen",
+            "AI tools were adopted only recently"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The contract-review cycle was useful to the researchers because its timing was",
+          "options": [
+            "chosen by firms planning to hire",
+            "effectively unrelated to demand for programmers",
+            "identical for every firm",
+            "set by Microsoft"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "One year after adoption, the study found that firms",
+          "options": [
+            "dismissed large numbers of programmers",
+            "reduced overall technical headcount sharply",
+            "hired fewer new technical staff",
+            "kept vacancies open much longer"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "The hiring slowdown was concentrated on",
+          "options": [
+            "experienced systems engineers",
+            "junior roles with the most routine coding",
+            "managers and designers",
+            "workers outside the United States"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The share of junior hires entering code-intensive roles fell from about 72 to about 52 per cent.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The 29 per cent estimate is statistically precise and excludes the possibility of no effect.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which limitation of the study is NOT mentioned?",
+          "options": [
+            "It covers only large established firms",
+            "Its data end before newer coding agents",
+            "It cannot see whether unhired candidates found work elsewhere",
+            "It surveyed programmers about job satisfaction"
+          ],
+          "answer": 3
+        },
+        {
+          "q": "The writer's main conclusion is that AI's immediate risk in this sector is",
+          "options": [
+            "mass dismissal of existing staff",
+            "a narrowing of entry routes for newcomers",
+            "a fall in software quality",
+            "the disappearance of senior roles"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}
