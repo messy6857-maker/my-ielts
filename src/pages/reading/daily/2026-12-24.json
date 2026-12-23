@@ -1,0 +1,317 @@
+{
+  "date": "2026-12-24",
+  "newsReadings": [
+    {
+      "title": "Clouds After Dark: A Night-Time Shift That Amplifies Warming",
+      "source": "Nature, 23 December 2026, reporting Deutloff et al., Nature Geoscience (15 December 2026); University of Hamburg CLICCS release, 15 December 2026",
+      "passage": "Clouds are among the most familiar features of the sky and, paradoxically, among the least certain elements in projections of future climate. They cool the planet by reflecting incoming sunlight back to space, yet they also warm it by trapping outgoing heat, rather as a blanket does. Which effect dominates depends on a cloud's height, thickness and composition, and on when it forms. A study published in Nature Geoscience in December 2026 adds a previously overlooked dimension to this balance: the time of day. As the tropics warm, thick high-altitude clouds appear to be forming less often in daylight and more often at night, a shift that reduces their cooling service precisely when it matters most.\n\nThe clouds in question are produced by deep convection, the vigorous rising of warm, moist air that builds towering storm systems across the tropics. Their upper portions spread into extensive anvils of ice crystals, high enough to intercept sunlight before it reaches the surface. During the day, such clouds reflect a substantial fraction of solar radiation. At night, by contrast, there is no sunlight to reflect, while the clouds continue to impede the escape of heat from below. Timing is therefore not a trivial detail. A cloud that migrates, statistically speaking, from afternoon to the small hours changes its climatic role even if the total amount of cloud remains unchanged.\n\nTo test whether such a migration is occurring, researchers led by Jakob Deutloff and Stefan Bühler at the University of Hamburg analysed satellite observations from 2000 to 2024, covering the tropical belt between thirty degrees south and thirty degrees north, roughly half the Earth's surface. They combined these data with atmospheric reanalysis, a reconstruction of past weather that assimilates observations into physical models, extending back to 1980. The pattern was consistent: in warmer conditions, deep convective clouds became somewhat less frequent during the day and more frequent at night. The shift appeared over both ocean and land, although the contrast between day and night is naturally larger over land, where surfaces heat and cool more rapidly.\n\nQuantifying the consequence requires translating a change in timing into a change in energy. Incoming sunlight varies enormously across the day, from zero at night to more than a thousand watts per square metre near noon in the tropics, whereas outgoing heat radiation from clear skies is comparatively steady. Fewer reflective clouds in daylight therefore allow appreciably more solar energy to be absorbed at the surface. Averaged over the globe, the authors estimate an additional warming effect of about 0.11 watts per square metre for each degree Celsius of global warming, with an uncertainty of roughly 0.03. That figure may sound small, but it is comparable in magnitude to other known cloud feedbacks, and it would enhance the total cloud feedback by an estimated ten to twenty per cent.\n\nThe finding matters because clouds have long been identified by the Intergovernmental Panel on Climate Change as the largest source of uncertainty in how much warming a given increase in greenhouse gases will produce. Most attention has focused on whether cloud cover will expand or contract, or whether clouds will rise to higher, colder altitudes. A diurnal, or daily-cycle, feedback is conceptually distinct: it can operate even if average cloudiness stays the same, simply by redistributing clouds across the hours. Models that represent convection only approximately, as many global climate models must, may capture this redistribution imperfectly, which could help explain why simulated cloud feedbacks diverge.\n\nSeveral caveats temper the conclusion. The estimate of reflectivity draws partly on idealised storm-resolving simulations rather than direct measurement of every cloud, contributing additional uncertainty. The long-term trend analysis likewise could not yield a separate radiative figure of the same precision. Nor does the feedback value translate directly into a specific number of extra degrees; it measures additional energy retained by the system, whose eventual temperature effect depends on other feedbacks and on future emissions. The authors are careful, in other words, to present a mechanism and its approximate size, not a revised forecast.\n\nEven so, the study illustrates a broader lesson about a warming planet. Climate change does not merely raise average temperatures; it reorganises rhythms, from the seasonal timing of rainfall to the daily cycle of tropical storms. A sky that looks, to a casual observer, much as it always has may nevertheless be performing its planetary functions at different hours, with consequences that accumulate silently. Recognising such shifts is essential if projections are to keep pace with the system they describe, for in climate science, as the new work suggests, timing can be as consequential as quantity.",
+      "notes": [
+        {
+          "word": "paradoxically",
+          "pos": "adv.",
+          "meaning": "矛盾地；反常地"
+        },
+        {
+          "word": "altitude",
+          "pos": "n.",
+          "meaning": "海拔；高度"
+        },
+        {
+          "word": "convection",
+          "pos": "n.",
+          "meaning": "对流"
+        },
+        {
+          "word": "anvil",
+          "pos": "n.",
+          "meaning": "砧状云顶；铁砧"
+        },
+        {
+          "word": "intercept",
+          "pos": "v.",
+          "meaning": "拦截；截住"
+        },
+        {
+          "word": "impede",
+          "pos": "v.",
+          "meaning": "阻碍"
+        },
+        {
+          "word": "reanalysis",
+          "pos": "n.",
+          "meaning": "再分析（气象数据重构）"
+        },
+        {
+          "word": "assimilate",
+          "pos": "v.",
+          "meaning": "吸收；同化"
+        },
+        {
+          "word": "diurnal",
+          "pos": "adj.",
+          "meaning": "昼夜的；每日的"
+        },
+        {
+          "word": "feedback",
+          "pos": "n.",
+          "meaning": "反馈"
+        },
+        {
+          "word": "magnitude",
+          "pos": "n.",
+          "meaning": "大小；重要性"
+        },
+        {
+          "word": "idealised",
+          "pos": "adj.",
+          "meaning": "理想化的"
+        },
+        {
+          "word": "caveat",
+          "pos": "n.",
+          "meaning": "警告；保留意见"
+        },
+        {
+          "word": "redistribute",
+          "pos": "v.",
+          "meaning": "重新分配"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What shift did the study detect in tropical clouds?",
+          "options": [
+            "They are forming only over oceans",
+            "Thick high clouds form less by day and more at night as it warms",
+            "They have disappeared from the tropics",
+            "They now form exclusively at noon"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why does the timing of cloud formation matter climatically?",
+          "options": [
+            "Night clouds reflect more sunlight",
+            "Daytime clouds reflect sunlight, whereas night clouds mainly trap heat",
+            "Clouds only exist during the day",
+            "Heat escapes faster at night regardless of clouds"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The satellite analysis covered which period and region?",
+          "options": [
+            "1980-2000, the Arctic",
+            "2000-2024, the tropics between 30°S and 30°N",
+            "2010-2024, Europe only",
+            "2000-2024, the southern ocean only"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The estimated global effect is about 0.11 watts per square metre per degree Celsius of warming.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The shift was observed over land but not over ocean.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "According to the passage, the IPCC regards clouds as",
+          "options": [
+            "irrelevant to climate projections",
+            "the largest source of uncertainty in warming projections",
+            "fully understood since 2000",
+            "a purely local phenomenon"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The feedback figure directly specifies how many extra degrees the planet will warm.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "A caveat mentioned is that reflectivity estimates rely partly on",
+          "options": [
+            "ancient ice cores",
+            "idealised storm-resolving simulations",
+            "ship logs from the nineteenth century",
+            "laboratory clouds only"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "title": "Before Markets: How Mesopotamia Wove the World's First Trade Networks",
+      "source": "Phys.org / The Conversation, 23 December 2026, reporting Benati & Lozano, Science Advances (2026)",
+      "passage": "How do large-scale institutions such as states and markets come into being? For generations, historians and social scientists have approached the question through agriculture: a surplus of grain, it was argued, allowed hierarchies to tax producers, organise defence and eventually administer exchange. A study published in Science Advances in December 2026 proposes a different starting point, connectivity. By reconstructing how distant communities in ancient Mesopotamia were linked to one another, the researchers argue that the structural conditions for decentralised exchange emerged gradually from the network itself, long before formal markets or capable states existed to organise it.\n\nThe setting is the Uruk expansion, roughly 3900 to 3000 BC, named after the city of Uruk in modern-day Iraq. During this episode, often called the Urban Revolution, the world's first cities appeared, populations grew, production became more specialised and writing was developed. Societies from Mesopotamia to Anatolia, the Levant and western Iran grew increasingly interconnected, in what may be one of the earliest examples of regional integration on a large scale. Yet how that integration actually functioned has remained surprisingly obscure, partly because the evidence is fragmentary and partly because no formal test of changing connectivity across the whole Uruk world had previously been attempted.\n\nExplanations have varied widely. Some archaeologists interpret the expansion as early colonisation, with powerful urban centres reaching outward for timber, metals and stone. Others emphasise migration, trade diasporas, in which merchant communities settled far from home, or more decentralised forms of exchange between peers. To adjudicate among these possibilities, Giacomo Benati, Sergi Lozano and their colleagues assembled what they describe as the largest geospatial dataset yet compiled for the period: more than 1,700 settlement occupations and nearly 1,000 securely dated and geolocated sites. Settlements belonging to the Uruk world were identified by a characteristic assemblage of pottery, cylinder seals, clay administrative tablets and public architecture, sometimes called the Uruk package.\n\nMapping sites, however, is only the beginning. The team also reconstructed ancient river courses, mountain passes, crossings and historical travel corridors, in order to model the routes along which people, goods and information could plausibly have moved. Combining these layers allowed them to trace, over almost a millennium, how the architecture of connection evolved.\n\nThe reconstruction reveals three broad phases. In the earliest, around 3800 to 3600 BC, interaction depended heavily on the Tigris and Euphrates river systems. Settlements formed long chains along the waterways, and long-distance movement relied on a handful of strategically placed crossings. The authors liken this to a corridor-based economy, concentrated along a few major routes in a manner reminiscent of later export-oriented systems. After about 3600 BC, overland routes gained importance. Regional clusters emerged, local interaction intensified and multiple centres developed in parallel, so that the network resembled a mosaic of interconnected regional systems rather than a single hierarchy.\n\nThe decisive transformation came between 3300 and 3000 BC. The regional clusters did not vanish; instead, they became linked by a limited number of long-distance connections, including routes along the Euphrates joining southern Mesopotamia with settlements in northern Syria, hundreds of kilometres away. Most interaction remained local, but a small number of bridging links made the whole system far more integrated. Crucially, integration did not require replacing local exchange with centralised control. Dense local networks structured everyday life, while intermediary communities, Uruk enclaves, trade diasporas and gateway settlements, sustained the longer connections between regions.\n\nWhat actually travelled along these routes is equally revealing. Everyday goods such as ceramics appear largely to have been produced locally rather than shipped over vast distances. The long-distance traffic consisted disproportionately of key resources, including bitumen, stone and metals, together with technical knowledge, tools, seals and people themselves. Information, in the form of accounting practices and administrative styles, moved alongside material goods. The late Uruk network therefore does not prove that formal markets existed; it cannot tell us about prices, contracts or market regulation. What it does demonstrate is the emergence of repeated local interaction, intermediary actors, multiple pathways and reduced dependence on individual bottlenecks, precisely the conditions that make decentralised exchange easier to sustain.\n\nThe broader implication is a revision of how integration is imagined. Large-scale order need not descend from a central authority; it can accumulate from below as neighbouring communities thicken their links and a few bridges join the resulting clusters. In the Uruk case, connectivity expanded through many routes, allowing goods, people and ideas to circulate without exclusive reliance on hierarchical coordination. The Urban Revolution was thus not only cities growing larger, but communities becoming connected, laying a foundation for later states and markets.",
+      "notes": [
+        {
+          "word": "surplus",
+          "pos": "n.",
+          "meaning": "盈余；过剩"
+        },
+        {
+          "word": "connectivity",
+          "pos": "n.",
+          "meaning": "连通性；连接"
+        },
+        {
+          "word": "decentralised",
+          "pos": "adj.",
+          "meaning": "去中心化的；分散的"
+        },
+        {
+          "word": "specialised",
+          "pos": "adj.",
+          "meaning": "专门的；专业化的"
+        },
+        {
+          "word": "obscure",
+          "pos": "adj.",
+          "meaning": "模糊的；费解的"
+        },
+        {
+          "word": "diaspora",
+          "pos": "n.",
+          "meaning": "散居群体；流散"
+        },
+        {
+          "word": "adjudicate",
+          "pos": "v.",
+          "meaning": "裁定；判定"
+        },
+        {
+          "word": "geospatial",
+          "pos": "adj.",
+          "meaning": "地理空间的"
+        },
+        {
+          "word": "assemblage",
+          "pos": "n.",
+          "meaning": "组合；集合"
+        },
+        {
+          "word": "corridor",
+          "pos": "n.",
+          "meaning": "走廊；通道"
+        },
+        {
+          "word": "mosaic",
+          "pos": "n.",
+          "meaning": "马赛克；拼凑而成的整体"
+        },
+        {
+          "word": "intermediary",
+          "pos": "n./adj.",
+          "meaning": "中介；中间的"
+        },
+        {
+          "word": "bottleneck",
+          "pos": "n.",
+          "meaning": "瓶颈"
+        },
+        {
+          "word": "hierarchical",
+          "pos": "adj.",
+          "meaning": "等级制的"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What starting point does the study propose for explaining early institutions?",
+          "options": [
+            "Agricultural taxation alone",
+            "Connectivity between communities",
+            "Military conquest",
+            "Coinage"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The Uruk expansion took place approximately",
+          "options": [
+            "3900-3000 BC",
+            "1000-500 BC",
+            "AD 300-700",
+            "6000-5500 BC"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "How did researchers identify settlements in the Uruk world?",
+          "options": [
+            "By their coin hoards",
+            "By characteristic pottery, seals, tablets and public buildings",
+            "By modern place names",
+            "By royal inscriptions only"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "In the earliest phase, interaction depended heavily on the Tigris and Euphrates rivers.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "After 3600 BC, a single hierarchy replaced all regional clusters.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which goods mainly travelled long distances?",
+          "options": [
+            "Everyday ceramics in bulk",
+            "Key resources such as bitumen, stone and metals, plus knowledge",
+            "Fresh grain only",
+            "Textiles exclusively"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The study proves that formal markets with regulated prices existed in late Uruk.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The authors' broader conclusion is that integration",
+          "options": [
+            "required centralised control from the start",
+            "accumulated through local links joined by bridging connections",
+            "was imposed by foreign colonists alone",
+            "collapsed whenever a river changed course"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}
