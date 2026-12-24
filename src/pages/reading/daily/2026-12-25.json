@@ -1,0 +1,325 @@
+{
+  "date": "2026-12-25",
+  "newsReadings": [
+    {
+      "title": "A Small Discount with Large Ambitions: India's Green Bond Market Passes $10 Billion",
+      "source": "Reuters, 24 December 2026, reporting India's sovereign green bond auction and outstanding issuance",
+      "passage": "When a government borrows money, investors normally demand a yield that compensates them for inflation, for the risk that repayment may be delayed, and for tying up their capital over a long period. Green bonds complicate that familiar calculation. Their proceeds are earmarked for projects with environmental benefits, such as renewable energy, clean transport, energy efficiency and sustainable infrastructure, and some investors are willing to accept a slightly lower return in exchange for that designation. The difference is known as the greenium. In India, that small discount has become a measurable feature of sovereign borrowing: on 24 December 2026, Reuters reported that the country's sovereign green bond market had crossed 10 billion US dollars, less than four years after New Delhi first issued such debt to fund climate-linked projects.\n\nThe milestone was reached through an auction earlier that day in which the government raised 30 billion rupees through 30-year sovereign green bonds. The sale brought India's outstanding sovereign green bond issuance to 997 billion rupees, or about 10.7 billion dollars. Strikingly, 30-year securities now account for nearly two-thirds of that total, so the market is not merely growing; it is also lengthening. The new bonds were issued at a greenium of three basis points, meaning that investors accepted a yield 0.03 percentage points below that on comparable conventional government debt.\n\nThat dependability was not always evident. According to Reuters, the greenium returned after New Delhi shifted, from January 2025, to issuing mostly 30-year green bonds. The change of maturity appears to have aligned the instrument with the needs of insurers and other long-term investors, whose own liabilities stretch far into the future and who therefore value assets that mature on a similar horizon.\n\nNevertheless, the composition of demand also exposes a limitation. Reports of the December auction noted that insurer demand had supported the sales, whereas foreign investors remained largely absent. That absence matters for two reasons. First, a market dominated by domestic institutions may be stable, but it recycles domestic savings rather than attracting additional capital from abroad. Second, international participation would provide a sterner test of whether India's green framework, reporting and project selection satisfy investors who can compare sovereign green bonds across many jurisdictions.\n\nA deeper question concerns additionality: whether green bonds cause projects to happen that would not otherwise have been funded, or whether they simply relabel expenditure already present in the budget. Because money is fungible, earmarking proceeds for eligible categories does not by itself guarantee a corresponding reduction in emissions. Without such disclosure, a larger stock of green debt proves that a government can borrow under a climate label; it does not, on its own, prove that the atmosphere has benefited proportionately.\n\nEven with those caveats, crossing 10 billion dollars in under four years is institutionally significant. Market participants quoted by Reuters described the milestone as evidence that green bonds are becoming a mainstream financing instrument in India, rather than a symbolic gesture.\n\nFor other emerging economies watching the experiment, the lesson is that credibility must be built through repeated issuance, clear eligibility rules and reporting that survives independent examination over time. The Indian case therefore illustrates a broader tension in climate policy. Financial innovation can mobilise capital at scale and, at the margin, reduce borrowing costs, but it cannot substitute for the engineering, land, transmission networks and administrative capacity required to build a low-carbon economy. A greenium of three basis points is best understood as a price signal: investors, particularly domestic insurers with long horizons, are prepared to reward a credible label. Whether that signal translates into additional emissions reductions will depend less on the auction result itself than on the projects financed, the transparency with which they are reported, and the willingness of a broader investor base to participate in future sales.",
+      "notes": [
+        {
+          "word": "earmark",
+          "pos": "v.",
+          "meaning": "专款专用；指定用途"
+        },
+        {
+          "word": "yield",
+          "pos": "n.",
+          "meaning": "收益率"
+        },
+        {
+          "word": "greenium",
+          "pos": "n.",
+          "meaning": "绿色溢价（投资者接受的较低收益率）"
+        },
+        {
+          "word": "sovereign",
+          "pos": "adj.",
+          "meaning": "主权的；政府的"
+        },
+        {
+          "word": "outstanding",
+          "pos": "adj.",
+          "meaning": "未偿付的；流通在外的"
+        },
+        {
+          "word": "maturity",
+          "pos": "n.",
+          "meaning": "到期期限"
+        },
+        {
+          "word": "basis point",
+          "pos": "n.",
+          "meaning": "基点（百分之零点零一）"
+        },
+        {
+          "word": "liability",
+          "pos": "n.",
+          "meaning": "负债；未来付款义务"
+        },
+        {
+          "word": "liquidity",
+          "pos": "n.",
+          "meaning": "流动性"
+        },
+        {
+          "word": "fungible",
+          "pos": "adj.",
+          "meaning": "可替代的；可互换的"
+        },
+        {
+          "word": "additionality",
+          "pos": "n.",
+          "meaning": "额外性（无此投入便不会发生）"
+        },
+        {
+          "word": "counterfactual",
+          "pos": "n.",
+          "meaning": "反事实情形"
+        },
+        {
+          "word": "scrutiny",
+          "pos": "n.",
+          "meaning": "仔细审查"
+        },
+        {
+          "word": "pipeline",
+          "pos": "n.",
+          "meaning": "储备项目；待实施项目清单"
+        },
+        {
+          "word": "mobilise",
+          "pos": "v.",
+          "meaning": "动员；调动"
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to the passage, what happened on 24 December 2026?",
+          "options": [
+            "India issued its first sovereign green bond.",
+            "India's sovereign green bond market crossed $10 billion.",
+            "Foreign investors bought most of India's green bonds.",
+            "India repaid all its 30-year green bonds."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The greenium on the new 30-year bonds was",
+          "options": [
+            "three percentage points",
+            "thirty basis points",
+            "three basis points",
+            "two-thirds of the yield"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "Why did the shift to mostly 30-year bonds matter?",
+          "options": [
+            "It matched the long-term liabilities of insurers.",
+            "It removed the need for auctions.",
+            "It forced foreign investors to participate.",
+            "It shortened the government's repayment period."
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What concern is raised about the composition of demand?",
+          "options": [
+            "Domestic insurers refuse to buy long bonds.",
+            "Foreign investors were largely absent.",
+            "Auctions were too unpredictable to plan for.",
+            "The bonds were bought only by pension funds."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Thirty-year securities account for nearly two-thirds of India's outstanding sovereign green bonds.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The passage states that earmarking proceeds guarantees a proportional reduction in emissions.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "India plans to double its sovereign green bond issuance during 2027.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "The writer suggests that financial innovation alone cannot build a low-carbon economy.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "title": "Robots in the Storm: Ocean Drones and the Search for Better Hurricane Forecasts",
+      "source": "NOAA Climate.gov, 24 December 2026; NOAA Pacific Marine Environmental Laboratory, 2026 Atlantic hurricane USV mission",
+      "passage": "A hurricane is, in physical terms, an engine that draws energy from warm ocean water and releases it through towering clouds, violent winds and torrential rain. Yet the part of the system that determines whether a storm merely strengthens or undergoes rapid intensification lies at a boundary that is exceptionally difficult to observe: the interface where air meets sea. Satellites can track a cyclone's spiral structure from above, aircraft can release instruments through its eyewall, and coastal radar can follow its approach to land.\n\nIn December 2026, NOAA Climate.gov highlighted the role of Saildrone vehicles in improving hurricane forecasts, noting that measurements collected by the ocean robots can detect sudden changes in ocean conditions not captured by satellites. The claim rests on a mission design that has expanded over successive seasons. For the 2026 Atlantic hurricane mission, NOAA's Pacific Marine Environmental Laboratory deployed 10 Saildrone Explorers together with 13 smaller Oshen C-Star vehicles across the western Atlantic, the Caribbean and the Gulf. The Explorers, reinforced to sustain hurricane-force winds and sea states, had been tested during the 2021 to 2024 hurricane missions, while the low-cost C-Stars had demonstrated their capability in 2025.\n\nCoordinated operation of capable and low-cost vehicles was the novelty in 2026, allowing different sections of a cyclone to be sampled simultaneously. The scientific logic is straightforward, even if the engineering is not. To forecast intensity, models require accurate initial conditions, including near-surface air temperature, humidity, wind, pressure, sea-surface temperature and the fluxes of energy and momentum between ocean and atmosphere. If a storm passes over a warm eddy, it may extract more heat and moisture than a model expects; if its own winds churn cooler water upwards, intensification may be limited. A vehicle positioned inside or ahead of the storm can measure those variables directly and transmit them in real time to operational prediction centres and to the National Hurricane Center.\n\nCoordination with other platforms extends that value. NOAA's stated objectives include synchronising surface vehicles with ocean gliders, aerial drones, moored buoys, drifters and airborne dropsondes, so that the upper ocean, the air-sea interface and the lower atmosphere are observed as a connected system. A thin warm surface layer, for example, may be mixed away by storm winds, whereas a deep one can keep feeding the storm. Rapid intensification is among the most consequential forecast problems because it compresses the time available for evacuation and emergency preparation, particularly when it occurs shortly before landfall.\n\nNone of this implies that ocean robots will make hurricane prediction exact. A fleet of 23 vehicles, however ingeniously deployed, samples only a minute fraction of a basin in which storms may form far from pre-positioned instruments, change course unexpectedly or intensify between observations.\n\nThe institutional arrangement is itself instructive. Rather than purchasing and crewing a conventional research fleet for every mission, NOAA increasingly obtains observations as a service from companies that own and operate uncrewed systems.\n\nFor coastal communities, even modest improvements in intensity guidance can affect decisions about evacuation zones, hospital preparation, port closures and the protection of power and water infrastructure before dangerous conditions arrive. What the Saildrone programme ultimately represents is a shift from observing storms primarily from a distance to sampling the physical exchanges that govern their behaviour. Satellites will remain indispensable for breadth, and crewed aircraft for detailed profiles, but neither can loiter for weeks at the surface waiting for a cyclone to arrive. A wind- and solar-powered vehicle can. If coordinated fleets repeatedly capture the ocean conditions preceding rapid intensification, forecasters may gain not certainty, but something almost as valuable: a few additional hours of justified confidence about whether a storm approaching the coast is likely to arrive as a manageable event or as a catastrophe.",
+      "notes": [
+        {
+          "word": "interface",
+          "pos": "n.",
+          "meaning": "界面；交界处"
+        },
+        {
+          "word": "eyewall",
+          "pos": "n.",
+          "meaning": "眼墙（台风眼周围的云墙）"
+        },
+        {
+          "word": "salinity",
+          "pos": "n.",
+          "meaning": "盐度"
+        },
+        {
+          "word": "flux",
+          "pos": "n.",
+          "meaning": "通量；流量"
+        },
+        {
+          "word": "uncrewed",
+          "pos": "adj.",
+          "meaning": "无人的；无人驾驶的"
+        },
+        {
+          "word": "reinforced",
+          "pos": "adj.",
+          "meaning": "加固的"
+        },
+        {
+          "word": "sequentially",
+          "pos": "adv.",
+          "meaning": "依次地；先后地"
+        },
+        {
+          "word": "assimilate",
+          "pos": "v.",
+          "meaning": "同化；纳入（模型）"
+        },
+        {
+          "word": "eddy",
+          "pos": "n.",
+          "meaning": "涡流；旋涡"
+        },
+        {
+          "word": "synchronise",
+          "pos": "v.",
+          "meaning": "使同步；协调"
+        },
+        {
+          "word": "dropsonde",
+          "pos": "n.",
+          "meaning": "下投式探空仪"
+        },
+        {
+          "word": "turbulent",
+          "pos": "adj.",
+          "meaning": "湍流的；紊乱的"
+        },
+        {
+          "word": "landfall",
+          "pos": "n.",
+          "meaning": "登陆（风暴到达陆地）"
+        },
+        {
+          "word": "calibration",
+          "pos": "n.",
+          "meaning": "校准"
+        },
+        {
+          "word": "loiter",
+          "pos": "v.",
+          "meaning": "逗留；徘徊等待"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What observational gap do ocean robots help to fill?",
+          "options": [
+            "Satellites cannot see cloud spirals.",
+            "Surface ocean conditions beneath a storm are hard to measure.",
+            "Coastal radar cannot follow storms near land.",
+            "Aircraft cannot release instruments."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The 2026 NOAA Atlantic mission deployed",
+          "options": [
+            "10 Saildrone Explorers and 13 Oshen C-Stars",
+            "23 Saildrone Explorers only",
+            "7 Saildrones in the Gulf only",
+            "13 Explorers and 10 C-Stars"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What was new about the 2026 mission?",
+          "options": [
+            "The first use of satellites.",
+            "Coordinated operation of capable and low-cost vehicles.",
+            "The use of crewed research ships inside hurricanes.",
+            "Forecasts issued without models."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why is rapid intensification especially dangerous?",
+          "options": [
+            "It only occurs over land.",
+            "It compresses time for evacuation and preparation.",
+            "It makes storms invisible to radar.",
+            "It prevents ocean robots from transmitting."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Saildrone Explorers had been tested in hurricane missions before 2026.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The passage claims ocean robots will make hurricane prediction exact.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "NOAA has already proved that Saildrone data extend warning times by exactly six hours.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "A warm surface layer that is thin may be mixed away by storm winds.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}
