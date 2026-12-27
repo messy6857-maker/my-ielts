@@ -1,0 +1,337 @@
+{
+  "date": "2026-12-28",
+  "newsReadings": [
+    {
+      "title": "Ahead of Schedule, After Sunset: India's Renewable Record and the Grid It Must Now Build",
+      "source": "India Ministry of New and Renewable Energy Year-End Review 2026, released 25 December 2026; reported 27 December 2026",
+      "passage": "For a country long described as the world's most difficult energy transition, the figures released in late December were startling in their simplicity. India's installed renewable energy capacity reached 309.70 gigawatts by 30 November 2026, according to the Year-End Review published by the Ministry of New and Renewable Energy on 25 December. The total was roughly 22 per cent higher than a year earlier, after a record 51.69 gigawatts were added in the first eleven months of the year. With that expansion, India overtook Brazil to become the third-largest holder of renewable capacity in the world, behind only China and the United States in the statistics compiled by the International Renewable Energy Agency and cited by the ministry.\n\nThe milestone was not merely symbolic. Including 8.78 gigawatts of nuclear power, India's non-fossil capacity stood at 318.48 gigawatts out of a total installed fleet of 569.35 gigawatts, or 55.94 per cent. That share already exceeds the revised commitment in India's nationally determined contribution under the Paris Agreement, which promised 50 per cent non-fossil installed capacity by 2030. Officials noted that the earlier 40 per cent target had been met in 2021, nine years early, and that the revised target was achieved in 2025, five years ahead of schedule. In other words, a pledge once treated as a test of whether a rapidly growing economy could decarbonise without constraining development has been surpassed while electricity demand continues to rise.\n\nSolar power accounts for most of the acceleration. Solar capacity added 44.73 gigawatts in eleven months to reach 180.54 gigawatts, whereas wind added 5.26 gigawatts to reach 59.77 gigawatts. Large hydropower contributed 52.31 gigawatts, small hydropower 5.19 gigawatts and bioenergy 11.89 gigawatts. The imbalance matters because solar generation is concentrated in daylight hours and peaks around midday, precisely when a grid must either absorb, store or export the surplus. A further 162.21 gigawatts of renewable projects are under implementation and 47.47 gigawatts have been tendered, implying that the constraint is shifting from a shortage of generation to the capacity of transmission lines, distribution networks and storage to move electricity from sunny western states such as Rajasthan and Gujarat to industrial centres where demand is highest in the evening.\n\nThat shift is already visible in curtailment and in projects waiting for buyers. Sector reporting in late December suggested that roughly 33 gigawatts of completed or near-ready capacity awaited power sale agreements with state utilities, even as midday solar output was increasingly curtailed when wires were full. Thermal plants, still 250.87 gigawatts or about 44 per cent of installed capacity, continue to carry much of the evening peak, which means that a majority share of capacity does not yet translate into a majority share of electricity actually generated. Critics therefore argue that headline capacity, however impressive, is an imperfect measure of emissions avoided, because the decisive question is how many fossil-fuel hours are displaced rather than how many panels are installed.\n\nPolicymakers appear to recognise the distinction. The Green Energy Corridor Phase-III programme, approved in September 2026, is intended to evacuate up to 135 gigawatts of renewable power and is paired with up to 50 gigawatt-hours of battery storage. Thirteen Renewable Energy Management Centres now forecast variable output and monitor it in real time, while static synchronous compensators are being installed to maintain voltage stability as inverter-based generation grows. India still aims for 500 gigawatts of non-fossil capacity by 2030, which would require roughly another 182 gigawatts in just over four years, or about 45 gigawatts a year, close to the pace achieved in 2026. Industry assessments cited in December put the required investment in generation, grid and storage at around 220 billion dollars, a sum that will test both public finance and the willingness of private capital to accept returns shaped by regulated tariffs.\n\nWhether India can sustain that pace without wasting the electricity it builds will determine the meaning of the December milestone. If transmission and storage lag, curtailment will erode project revenues, discourage lenders and slow the very expansion that produced the record. If they keep pace, India will have demonstrated that a large emerging economy can meet an international climate target early not by slowing growth, but by industrialising the production and integration of clean power. The next phase, as officials themselves concede, will be judged less by gigawatts installed than by reliability delivered after sunset.",
+      "notes": [
+        {
+          "word": "installed capacity",
+          "pos": "n.",
+          "meaning": "装机容量"
+        },
+        {
+          "word": "gigawatt",
+          "pos": "n.",
+          "meaning": "吉瓦（十亿瓦）"
+        },
+        {
+          "word": "overtake",
+          "pos": "v.",
+          "meaning": "超过；赶超"
+        },
+        {
+          "word": "non-fossil",
+          "pos": "adj.",
+          "meaning": "非化石的"
+        },
+        {
+          "word": "nationally determined contribution",
+          "pos": "n.",
+          "meaning": "国家自主贡献（巴黎协定）"
+        },
+        {
+          "word": "decarbonise",
+          "pos": "v.",
+          "meaning": "脱碳；减少碳排放"
+        },
+        {
+          "word": "curtailment",
+          "pos": "n.",
+          "meaning": "弃电；限发"
+        },
+        {
+          "word": "surplus",
+          "pos": "n.",
+          "meaning": "过剩；盈余"
+        },
+        {
+          "word": "tendered",
+          "pos": "adj.",
+          "meaning": "已招标的"
+        },
+        {
+          "word": "displace",
+          "pos": "v.",
+          "meaning": "替代；取代"
+        },
+        {
+          "word": "evacuate",
+          "pos": "v.",
+          "meaning": "（电力）外送；输送"
+        },
+        {
+          "word": "inverter-based",
+          "pos": "adj.",
+          "meaning": "基于逆变器的"
+        },
+        {
+          "word": "voltage stability",
+          "pos": "n.",
+          "meaning": "电压稳定性"
+        },
+        {
+          "word": "regulated tariff",
+          "pos": "n.",
+          "meaning": "受监管的电价"
+        },
+        {
+          "word": "erode",
+          "pos": "v.",
+          "meaning": "侵蚀；削弱"
+        },
+        {
+          "word": "reliability",
+          "pos": "n.",
+          "meaning": "可靠性"
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to the passage, what was India's installed renewable capacity on 30 November 2026?",
+          "options": [
+            "253.96 gigawatts",
+            "309.70 gigawatts",
+            "318.48 gigawatts",
+            "569.35 gigawatts"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "India's non-fossil share of total capacity was significant because it",
+          "options": [
+            "exceeded its 2030 Paris target five years early",
+            "reached exactly 40 per cent in 2026",
+            "eliminated thermal power from the fleet",
+            "was lower than Brazil's share"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Which source contributed most of the new capacity added in 2026?",
+          "options": [
+            "Wind power",
+            "Large hydropower",
+            "Solar power",
+            "Bioenergy"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "The writer suggests that headline capacity is an imperfect measure of emissions avoided because",
+          "options": [
+            "solar panels are expensive to manufacture",
+            "capacity does not show how many fossil-fuel hours are displaced",
+            "India has no evening electricity demand",
+            "thermal plants produce no emissions"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "True/False/Not Given: About 33 gigawatts of completed or near-ready capacity were waiting for power sale agreements in late December.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "True/False/Not Given: The Green Energy Corridor Phase-III is intended to evacuate up to 135 gigawatts of renewable power.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "True/False/Not Given: India will definitely reach 500 gigawatts of non-fossil capacity by 2030.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What will determine the meaning of the December milestone, according to the final paragraph?",
+          "options": [
+            "Whether Brazil builds more solar plants",
+            "Whether transmission and storage keep pace with generation",
+            "Whether electricity demand stops rising",
+            "Whether thermal capacity is renamed renewable"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "title": "The Forest Keeps Its Own Climate — Until the Canopy Is Gone",
+      "source": "Haesen et al., Nature Climate Change, published 22 December 2026 (DOI 10.1038/s41558-026-02824-5)",
+      "passage": "A thermometer in an open field and a thermometer fifteen centimetres above a forest floor may stand only a few hundred metres apart, yet over four decades they have recorded noticeably different climates. A study published in Nature Climate Change on 22 December 2026 found that summer temperatures beneath undisturbed forest canopies in Europe rose by about 0.30 degrees Celsius per decade between 1984 and 2023, compared with 0.51 degrees per decade in the broader macroclimate outside the forest. The understory, in other words, warmed roughly 41 per cent more slowly than the air above and beyond the trees, a phenomenon the authors term thermal decoupling.\n\nThe result addresses a long-standing blind spot in climate science. Standard weather stations are deliberately sited in open ground, away from buildings and vegetation, so that measurements are comparable across regions. That convention is excellent for tracking regional warming, but it says little about the conditions actually experienced by seedlings, forest herbs, fungi and the many invertebrates that live close to the ground. Ecologists had long suspected that canopies moderate temperature, yet whether that moderation merely made forests cooler on a given day, or actually slowed the rate at which they warm over decades, remained unresolved because no continent-wide network of understory thermometers existed.\n\nTo reconstruct the missing record, a team led by Stef Haesen of KU Leuven and Yale University, with fifty-four co-authors, combined 4,373 in situ summer temperature time series measured inside forests with satellite observations of historical canopy cover. Using a spatially explicit machine-learning framework, they modelled microclimate at thirty-metre resolution for forest patches across Europe from 1984 to 2023. The output is not a direct measurement of every woodland, and its credibility rests on how well the learned relationships generalise from instrumented sites to unmeasured ones. Nevertheless, the pattern was consistent enough, and persisted over a sufficiently long period, to suggest that intact canopies do not simply shade the ground in summer; they systematically dampen the trend in warming.\n\nThe mechanisms are familiar even if their cumulative effect was not. Leaves and needles intercept solar radiation before it reaches the soil, while water evaporating from foliage cools the surrounding air through evapotranspiration. At night, by contrast, a canopy reduces heat loss to the sky, which is why forests are often less cold than adjacent fields in winter. The study, which focused on summer temperatures from June to September, found that the buffering effect was strongest in the boreal forests of northern Europe and weakest in Mediterranean forests, where canopies are more open and water limitation constrains evaporative cooling. That geographical variation cautions against treating thermal decoupling as a uniform property of all forests.\n\nThe more sobering finding concerns disturbance. When storms, wildfires, bark-beetle outbreaks or harvesting open or remove the canopy, the buffer can disappear abruptly. Across the disturbance events analysed, maximum summer temperatures near the forest floor rose by an estimated 1.53 degrees Celsius on average relative to a scenario without canopy loss, exposing understory organisms to conditions equivalent to roughly three decades of additional macroclimate warming. Species that had been sheltered from the full pace of regional change may therefore face, in a single season, a thermal environment for which neither their physiology nor their local population structure is prepared, with limited opportunity to migrate through fragmented landscapes.\n\nThe implications extend beyond ecology. Climate-impact models that feed open-air temperatures directly into projections for forest biodiversity may overstate the heat that understory species have so far experienced, while simultaneously understating the shock that follows disturbance. Conversely, the findings strengthen the case that conserving intact canopy is itself a form of climate adaptation, buying time for species even though it does not halt warming: the understory still heated by about 1.2 degrees over four decades. The authors are careful not to claim that the buffer will persist at the same strength under faster future warming, nor does a European summer study settle the question for tropical or winter conditions. What it does establish is that the climate inside a forest has its own trajectory, and that losing the canopy means losing, at once, the protection that trajectory provided.",
+      "notes": [
+        {
+          "word": "understory",
+          "pos": "n.",
+          "meaning": "林下层"
+        },
+        {
+          "word": "canopy",
+          "pos": "n.",
+          "meaning": "树冠层"
+        },
+        {
+          "word": "macroclimate",
+          "pos": "n.",
+          "meaning": "大气候；区域气候"
+        },
+        {
+          "word": "thermal decoupling",
+          "pos": "n.",
+          "meaning": "热解耦"
+        },
+        {
+          "word": "blind spot",
+          "pos": "n.",
+          "meaning": "盲点"
+        },
+        {
+          "word": "seedling",
+          "pos": "n.",
+          "meaning": "幼苗"
+        },
+        {
+          "word": "invertebrate",
+          "pos": "n.",
+          "meaning": "无脊椎动物"
+        },
+        {
+          "word": "in situ",
+          "pos": "adj.",
+          "meaning": "原位（实测）的"
+        },
+        {
+          "word": "spatially explicit",
+          "pos": "adj.",
+          "meaning": "空间显式的"
+        },
+        {
+          "word": "dampen",
+          "pos": "v.",
+          "meaning": "减弱；抑制"
+        },
+        {
+          "word": "evapotranspiration",
+          "pos": "n.",
+          "meaning": "蒸散作用"
+        },
+        {
+          "word": "boreal",
+          "pos": "adj.",
+          "meaning": "北方针叶林的"
+        },
+        {
+          "word": "disturbance",
+          "pos": "n.",
+          "meaning": "干扰（如风暴、火灾、采伐）"
+        },
+        {
+          "word": "fragmented",
+          "pos": "adj.",
+          "meaning": "碎片化的"
+        },
+        {
+          "word": "overstate",
+          "pos": "v.",
+          "meaning": "夸大"
+        },
+        {
+          "word": "adaptation",
+          "pos": "n.",
+          "meaning": "适应"
+        }
+      ],
+      "questions": [
+        {
+          "q": "How fast did summer temperatures beneath undisturbed European canopies rise between 1984 and 2023?",
+          "options": [
+            "0.51°C per decade",
+            "0.30°C per decade",
+            "1.53°C per decade",
+            "41°C per decade"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why do standard weather stations say little about forest-floor conditions?",
+          "options": [
+            "They are deliberately sited in open ground",
+            "They only operate in winter",
+            "They are placed fifteen centimetres above the ground",
+            "They measure rainfall rather than temperature"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The researchers reconstructed understory temperatures by combining in situ records with",
+          "options": [
+            "interviews with foresters",
+            "satellite observations of canopy cover",
+            "ocean temperature data",
+            "tree-ring samples only"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where was the buffering effect weakest?",
+          "options": [
+            "Northern boreal forests",
+            "Mediterranean forests",
+            "Forests measured in summer",
+            "Undisturbed forests"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "True/False/Not Given: Disturbance raised maximum summer understory temperatures by an estimated 1.53°C on average relative to no canopy loss.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "True/False/Not Given: The study proves the canopy buffer will persist at the same strength under faster future warming.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "True/False/Not Given: The same 41 per cent slowdown was found in tropical forests.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What does the writer present as a form of climate adaptation?",
+          "options": [
+            "Removing canopies to release heat",
+            "Conserving intact canopy",
+            "Moving weather stations into forests",
+            "Planting only Mediterranean species"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}
