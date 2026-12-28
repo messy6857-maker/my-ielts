@@ -1,0 +1,337 @@
+{
+  "date": "2026-12-29",
+  "newsReadings": [
+    {
+      "title": "The Board Meeting That Never Happened: Italy, AI Gigafactories and the Price of Sovereign Computing",
+      "source": "Reuters, 28 December 2026",
+      "passage": "A cancelled board meeting can reveal as much as a press release. Telecom Italia, known as TIM, has dropped plans to hold a board meeting on 29 December to discuss a bid to host a European Union-backed artificial intelligence gigafactory, according to two people familiar with the matter cited by Reuters. The timing matters. Proposals are due by 30 December, so abandoning the meeting a day before the deadline is a further sign that Italy is unlikely to submit a bid at all. Reuters had already reported that the consortium considered the investment too risky. TIM and its main shareholder, the state-backed financial conglomerate Poste Italiane, had been expected to lead the bid. Neither company, nor the prime minister's office, commented.\n\nTo understand why the decision is significant, it helps to know what an AI gigafactory is meant to be. The European Commission plans seven such facilities as part of Brussels' effort to expand Europe's artificial intelligence computing capacity. Italy had been competing to host one of the larger facilities, eligible for up to one billion euros in EU support. In principle, a gigafactory concentrates very large numbers of advanced processors, together with the power supply, cooling systems, networking equipment and specialist staff needed to train and run large AI models. Such concentration is not merely a matter of prestige. Access to computing capacity increasingly determines which universities can conduct frontier research, which start-ups can test ambitious products, and which established firms must rent capacity from foreign cloud providers on terms they do not control.\n\nYet the same features that make gigafactories strategically attractive also make them financially forbidding. They are capital-intensive in a particularly unforgiving way: enormous sums must be committed before a single customer has paid for a single hour of computation, and much of the hardware may lose value rapidly as newer generations of chips appear. Electricity contracts, construction delays and shortages of specialised engineers can all raise costs, while future demand is difficult to forecast. If AI adoption grows faster than expected, an early investor may capture scarce capacity and considerable influence. If demand grows more slowly, or if model architectures become more efficient, the facility could be left with expensive machines that are underused or technologically dated. People familiar with the matter previously told Reuters that both TIM and Poste Italiane were reluctant to commit significant resources without greater clarity on potential returns.\n\nThat reluctance exposes a tension at the heart of industrial policy. Governments often justify subsidies on the grounds that private markets underinvest in infrastructure whose benefits are widely dispersed. A gigafactory might strengthen an entire national ecosystem — training engineers, attracting suppliers and enabling research — even if the operator itself earns only modest profits. From that perspective, one billion euros of EU support is not simply a discount on construction; it is a mechanism for sharing risk that individual firms would otherwise refuse to bear. Critics, however, ask whether public money should absorb the downside of a technology whose commercial winners remain uncertain, especially when the same funds could be spent on electricity grids, education or more conventional research facilities. The Italian consortium's hesitation suggests that, at least in this case, the subsidy did not fully bridge the gap between strategic ambition and commercial confidence.\n\nNone of this implies that Italy's likely withdrawal, if confirmed, would be irrational. Fiscal discipline is not the opposite of ambition; it can be a precondition for sustaining it. A government or state-backed company that commits to an open-ended project without a credible path to returns may crowd out other investments and damage its credibility with lenders. Moreover, hosting a gigafactory is only one route to AI capacity. A country could instead purchase access to facilities abroad, invest in smaller specialised clusters, or concentrate on applications in sectors where it already has expertise. Each alternative sacrifices some control, but each may offer a better balance of cost and flexibility. The relevant comparison is not between a gigafactory and nothing, but between a gigafactory and the best alternative use of the same money and organisational attention.\n\nWhat makes the episode instructive, then, is not simply that one bid appears to be faltering. It is that Europe's effort to build sovereign AI capacity depends on persuading firms — including firms partly owned by the state — that the returns justify the risk. Subsidies can change that calculation, but they cannot eliminate uncertainty about demand, technology and energy costs. Until those uncertainties narrow, some governments will move quickly, others will hesitate, and the map of European AI infrastructure will be drawn as much by boardroom caution as by political declarations. Industrial strategy is ultimately tested not in speeches, but in institutions' willingness to sign cheques.",
+      "notes": [
+        {
+          "word": "gigafactory",
+          "pos": "n.",
+          "meaning": "超级工厂（此处指大型 AI 算力设施）"
+        },
+        {
+          "word": "consortium",
+          "pos": "n.",
+          "meaning": "财团；联合体"
+        },
+        {
+          "word": "capital-intensive",
+          "pos": "adj.",
+          "meaning": "资本密集型的"
+        },
+        {
+          "word": "conglomerate",
+          "pos": "n.",
+          "meaning": "大型综合企业集团"
+        },
+        {
+          "word": "frontier",
+          "pos": "adj.",
+          "meaning": "前沿的"
+        },
+        {
+          "word": "forbidding",
+          "pos": "adj.",
+          "meaning": "令人生畏的；艰巨的"
+        },
+        {
+          "word": "subsidy",
+          "pos": "n.",
+          "meaning": "补贴"
+        },
+        {
+          "word": "dispersed",
+          "pos": "adj.",
+          "meaning": "分散的"
+        },
+        {
+          "word": "deadline",
+          "pos": "n.",
+          "meaning": "截止期限"
+        },
+        {
+          "word": "specialised",
+          "pos": "adj.",
+          "meaning": "专门的；专业化的"
+        },
+        {
+          "word": "crowd out",
+          "pos": "phr. v.",
+          "meaning": "挤出（其他投资）"
+        },
+        {
+          "word": "sovereign",
+          "pos": "adj.",
+          "meaning": "主权的；自主可控的"
+        },
+        {
+          "word": "reluctant",
+          "pos": "adj.",
+          "meaning": "不情愿的"
+        },
+        {
+          "word": "uncertainty",
+          "pos": "n.",
+          "meaning": "不确定性"
+        },
+        {
+          "word": "hesitation",
+          "pos": "n.",
+          "meaning": "犹豫"
+        },
+        {
+          "word": "credible",
+          "pos": "adj.",
+          "meaning": "可信的；切实可行的"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why is TIM's cancelled board meeting significant?",
+          "options": [
+            "It was scheduled after the proposal deadline.",
+            "It suggests Italy is unlikely to bid by the 30 December deadline.",
+            "It proves the EU cancelled the gigafactory programme.",
+            "It means Poste Italiane has bought TIM."
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How many AI gigafactories does the European Commission plan?",
+          "options": [
+            "One",
+            "Three",
+            "Seven",
+            "Thirty"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What was the maximum EU support for the larger facility Italy wanted to host?",
+          "options": [
+            "€100 million",
+            "€1 billion",
+            "€10 billion",
+            "€30 billion"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "According to the passage, why were TIM and Poste Italiane reluctant to commit?",
+          "options": [
+            "They lacked clarity about potential returns.",
+            "They opposed artificial intelligence in principle.",
+            "They had already built a larger facility.",
+            "They were forbidden by the EU to invest."
+          ],
+          "answer": 0
+        },
+        {
+          "q": "According to the passage, the EU subsidy did not fully _____.",
+          "options": [
+            "pay for construction",
+            "bridge the gap between ambition and commercial confidence",
+            "attract any engineers",
+            "cover electricity contracts"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "TIM and Poste Italiane publicly explained their reasons in detail.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The author claims that hosting a gigafactory is the only route to AI capacity.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The passage states which other European country will host the largest gigafactory.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "title": "When Interest Rates Rewrite a Decade: Brazil's Rising Debt Path",
+      "source": "Reuters, 28 December 2026",
+      "passage": "Brazil's Treasury has revised its fiscal outlook in a direction that few finance ministries welcome: upwards. In its semi-annual fiscal projections report, published on 28 December, the Treasury forecast that gross public debt would continue rising through 2031, when it would reach 92.1 per cent of gross domestic product. Only from 2032 would the ratio gradually decline, landing at 88.0 per cent of GDP by the end of 2036, the final year covered by the report. The new path is markedly higher than the one projected in June, when the Treasury expected debt to peak earlier and lower, at 87.9 per cent of GDP in 2029, before falling to 83.1 per cent by 2036. Even the estimate for the current year has been raised, from 83.5 per cent of GDP in the June forecast to 83.8 per cent. According to the Treasury, the revised estimates mainly reflect higher projections for interest rates in the country.\n\nA debt-to-GDP ratio is a deceptively simple statistic. It compares the stock of what a government owes with the annual flow of income produced by the economy, thereby giving a rough indication of how heavy the burden of repayment might be. The ratio can rise for several distinct reasons: because the government borrows more, because interest accumulates faster than expected, because economic growth disappoints, or because currency and valuation effects increase the measured stock of debt. Conversely, rapid growth can reduce the ratio even if the nominal amount owed continues to increase, a phenomenon sometimes described as outgrowing the debt. For that reason, analysts pay close attention to the relationship between the interest rate a government must pay and the growth rate of its economy. When interest rates exceed growth by a wide margin, stabilising the ratio requires correspondingly larger budget surpluses before interest payments are counted.\n\nThis arithmetic explains why a change in interest-rate projections can shift an entire decade of forecasts. Higher rates do not merely raise the cost of new borrowing; as old debt matures and is refinanced, they gradually raise the average cost of the whole stock. The effect compounds. More revenue must be devoted to servicing debt, leaving less for infrastructure, education, health or climate adaptation, unless taxes rise or other spending falls. If investors then begin to doubt that the government can sustain the necessary adjustment, they may demand still higher yields to compensate for risk, which worsens the very problem they fear. Economists call this a potentially self-reinforcing dynamic, although it is by no means inevitable: credible policy, economic growth and a deep domestic investor base can all interrupt the cycle.\n\nIt is nevertheless important not to read a projection as a prophecy. A ten-year fiscal forecast is a conditional statement, built from assumptions about growth, inflation, interest rates, exchange rates and future budgets, many of which will prove wrong in detail. The value of publishing such projections semi-annually lies partly in forcing a government to show its workings and to explain why its expectations have changed. In this case, the comparison with June is revealing. The peak has not only risen by more than four percentage points of GDP; it has also moved two years later, from 2029 to 2031, and the projected level in 2036 is almost five points higher than previously expected. The direction of travel, in other words, has become less favourable across the whole horizon, even though the Treasury still expects the ratio eventually to decline.\n\nFor households and firms, the significance of public debt is indirect but real. A government that must devote a growing share of revenue to interest has less fiscal space to respond to recessions, natural disasters or other emergencies without borrowing still more. High public borrowing can also compete with private borrowers for savings, potentially keeping interest rates higher than they would otherwise be, although the strength of that effect depends on monetary policy and on how much saving the economy generates. Debt is not inherently wasteful, however: borrowing that finances productive infrastructure may raise future income by more than it costs.\n\nBrazil's revised numbers therefore pose a familiar dilemma rather than a simple verdict. If interest rates remain higher than previously assumed, bringing the debt ratio down will require some combination of stronger growth, tighter budgets and time. Each option carries costs. Austerity imposed too abruptly can depress growth and, paradoxically, make the ratio harder to stabilise; delay, on the other hand, allows interest to accumulate and may convince investors that adjustment will never come. The Treasury's forecast that debt will peak in 2031 and then fall to 88.0 per cent by 2036 implicitly assumes that this balance can be struck. Whether that assumption proves justified will depend less on the elegance of the projection than on the credibility of the policies that follow it.",
+      "notes": [
+        {
+          "word": "gross public debt",
+          "pos": "n.",
+          "meaning": "政府债务总额"
+        },
+        {
+          "word": "trajectory",
+          "pos": "n.",
+          "meaning": "轨迹；走势"
+        },
+        {
+          "word": "semi-annual",
+          "pos": "adj.",
+          "meaning": "每半年一次的"
+        },
+        {
+          "word": "indebtedness",
+          "pos": "n.",
+          "meaning": "负债（程度）"
+        },
+        {
+          "word": "refinance",
+          "pos": "v.",
+          "meaning": "再融资；借新还旧"
+        },
+        {
+          "word": "compound",
+          "pos": "v.",
+          "meaning": "使复利式累积；加剧"
+        },
+        {
+          "word": "fiscal space",
+          "pos": "n.",
+          "meaning": "财政空间"
+        },
+        {
+          "word": "yield",
+          "pos": "n.",
+          "meaning": "（债券）收益率"
+        },
+        {
+          "word": "self-reinforcing",
+          "pos": "adj.",
+          "meaning": "自我强化的"
+        },
+        {
+          "word": "conditional",
+          "pos": "adj.",
+          "meaning": "有条件的；取决于假设的"
+        },
+        {
+          "word": "assumption",
+          "pos": "n.",
+          "meaning": "假设"
+        },
+        {
+          "word": "stabilise",
+          "pos": "v.",
+          "meaning": "使稳定"
+        },
+        {
+          "word": "austerity",
+          "pos": "n.",
+          "meaning": "财政紧缩"
+        },
+        {
+          "word": "paradoxically",
+          "pos": "adv.",
+          "meaning": "自相矛盾地；出人意料地"
+        },
+        {
+          "word": "credibility",
+          "pos": "n.",
+          "meaning": "可信度"
+        },
+        {
+          "word": "dilemma",
+          "pos": "n.",
+          "meaning": "两难困境"
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to the Treasury's new projection, Brazil's gross public debt will peak at _____.",
+          "options": [
+            "83.8% of GDP in 2026",
+            "87.9% of GDP in 2029",
+            "92.1% of GDP in 2031",
+            "88.0% of GDP in 2036"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What mainly caused the revised estimates, according to the Treasury?",
+          "options": [
+            "Higher projections for interest rates",
+            "A collapse in exports",
+            "Lower inflation than expected",
+            "A change in how GDP is measured"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "In the June report, debt in 2036 was projected to be _____.",
+          "options": [
+            "92.1% of GDP",
+            "88.0% of GDP",
+            "83.8% of GDP",
+            "83.1% of GDP"
+          ],
+          "answer": 3
+        },
+        {
+          "q": "Why can rapid economic growth reduce the debt-to-GDP ratio even when nominal debt rises?",
+          "options": [
+            "It increases the denominator of the ratio.",
+            "It cancels interest payments.",
+            "It reduces the stock of debt automatically.",
+            "It lowers the exchange rate."
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The author warns that a ten-year fiscal forecast should be read as _____.",
+          "options": [
+            "a guarantee",
+            "a conditional statement based on assumptions",
+            "a political speech with no value",
+            "a record of past budgets"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The Treasury expects the debt ratio to decline from 2032 onwards.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The passage says abrupt austerity always makes the debt ratio easier to stabilise.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The passage gives the exact interest rate Brazil will pay in 2031.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ]
+}
