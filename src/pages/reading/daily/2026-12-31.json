@@ -1,0 +1,337 @@
+{
+  "date": "2026-12-31",
+  "newsReadings": [
+    {
+      "title": "Stolen Code: When AI Models Became Espionage Targets",
+      "source": "Reuters, 30 December 2026",
+      "passage": "For years, the most valuable assets of an artificial intelligence company were discussed as if they were abstractions: talent, computing power and data. The events disclosed in the final days of December suggest a more literal interpretation. Code itself, the written instructions that shape how a model is built, tested or deployed, has become an object worth stealing, and the firms that produce it are now obliged to defend it with the seriousness once reserved for weapons designs or pharmaceutical formulae.\n\nOn Tuesday, Google said in a blog post that an attacker had, on 24 and 25 December, stolen software code from two of its recently released AI models, Gemini 4 Hydrogen and Gemini 4 Carbon. According to the company's account, the intruder exploited a vulnerability in a testing environment hosting the models and obtained the code over the Christmas holiday. Experts described the incident as the first disclosed theft of AI technology from a major Silicon Valley firm,\n\nThe disclosure did not remain an isolated admission for long. On Wednesday, a source familiar with the matter told Reuters that Anthropic had detected and foiled attempts to break into its systems that were similar to those disclosed by Google, while adding that Anthropic had no indication that anything had been stolen. The company, the source said, had found no impact on its source code, on customer or employee data, or on its models and model weights. Reuters could not establish whether the same actor was responsible for the intrusion at Google and the attempted break-in at Anthropic, and that uncertainty is central to interpreting the episode. Coincidence, imitation and coordination would each demand a different response, yet from the outside they can look remarkably alike.\n\nNor were Google and Anthropic the only firms in the frame. Google's disclosure came two days after the French AI company Mistral reported that it had suffered a security incident affecting its testing environments, although Mistral did not disclose when the incident happened or provide details of what, if anything, was compromised. Google itself said that it was aware of other attempts to steal model code from other AI companies, but it did not name them. Taken together, these fragments suggest a pattern rather than a single opportunistic raid: testing environments, which by definition sit between experimental development and finished products, appear to have become a point of particular vulnerability.\n\nWhat, precisely, was taken from Google remains unclear, and the company has not detailed the scope of the theft. Experts told Reuters that an assessment of the severity of the breach would hinge on what exactly was stolen. That caveat is more than a routine qualification. In modern AI development, the boundary between model code, training infrastructure, evaluation tools and the weights that encode a trained model's behaviour is not always sharp; stealing one component may reveal little, whereas stealing another could allow a rival to reproduce capabilities that required enormous expenditure to develop. Alphabet, Google's parent company, nevertheless sought to limit the inferred damage. In a disclosure to the United States Securities and Exchange Commission, filed under rules for material cybersecurity incidents, it said that it had found no signs of model tampering, insider involvement, or unauthorised access to customer, user or training data.\n\nThe institutional response has followed a familiar script, albeit one now applied to a new class of asset. Google said that it was cooperating with law enforcement efforts to identify who was responsible. Other leading AI firms, including OpenAI, Meta Platforms and SpaceX, did not immediately return messages seeking comment, while the Cybersecurity and Infrastructure Security Agency did not immediately respond and the FBI declined to comment. Reuters reported last month that the advanced technologies being developed by AI firms in the United States and elsewhere are prime espionage targets, and that AI companies around the world have responded by boosting spending on security and counterintelligence.\n\nPerhaps the most telling reaction came from the experts who had, in effect, been waiting for this moment. They told Reuters on Tuesday that news of other breaches or break-in attempts at AI companies was a matter of time. The logic is difficult to dispute. As models become more capable and more commercially consequential, the incentive to acquire them by illicit means rises in parallel, while the environments in which they are tested necessarily involve more people, more tools and more connections than a sealed vault would permit. The challenge for the industry is therefore not simply to build higher walls, but to reconcile two opposing requirements: the openness and rapid iteration on which research depends, and the secrecy that its most valuable results now demand. The Christmas theft at Google may be remembered not as an aberration, but as the point at which that tension became impossible to ignore.",
+      "notes": [
+        {
+          "word": "abstraction",
+          "pos": "n.",
+          "meaning": "抽象概念"
+        },
+        {
+          "word": "vulnerability",
+          "pos": "n.",
+          "meaning": "漏洞；脆弱性"
+        },
+        {
+          "word": "intruder",
+          "pos": "n.",
+          "meaning": "入侵者"
+        },
+        {
+          "word": "disclosed",
+          "pos": "adj.",
+          "meaning": "已披露的"
+        },
+        {
+          "word": "foiled",
+          "pos": "v.",
+          "meaning": "挫败；阻止"
+        },
+        {
+          "word": "espionage",
+          "pos": "n.",
+          "meaning": "间谍活动"
+        },
+        {
+          "word": "counterintelligence",
+          "pos": "n.",
+          "meaning": "反情报"
+        },
+        {
+          "word": "tampering",
+          "pos": "n.",
+          "meaning": "篡改"
+        },
+        {
+          "word": "unauthorised",
+          "pos": "adj.",
+          "meaning": "未经授权的"
+        },
+        {
+          "word": "severity",
+          "pos": "n.",
+          "meaning": "严重程度"
+        },
+        {
+          "word": "hinge on",
+          "pos": "phr. v.",
+          "meaning": "取决于"
+        },
+        {
+          "word": "opportunistic",
+          "pos": "adj.",
+          "meaning": "机会主义的"
+        },
+        {
+          "word": "iteration",
+          "pos": "n.",
+          "meaning": "迭代"
+        },
+        {
+          "word": "aberration",
+          "pos": "n.",
+          "meaning": "异常现象"
+        },
+        {
+          "word": "in parallel",
+          "pos": "phr.",
+          "meaning": "同时；并行地"
+        },
+        {
+          "word": "reconcile",
+          "pos": "v.",
+          "meaning": "调和；使一致"
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to Google, when was code stolen from its two AI models?",
+          "options": [
+            "On 24 and 25 December",
+            "On the Tuesday of the disclosure",
+            "Two days after Mistral's report",
+            "Last month"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What did the source say about the attempts at Anthropic?",
+          "options": [
+            "Model weights were stolen",
+            "They were foiled and nothing appeared to have been stolen",
+            "An insider was responsible",
+            "Customer data was accessed"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Why is it difficult to assess the severity of the Google breach?",
+          "options": [
+            "Google has refused to cooperate with law enforcement",
+            "The FBI has classified the investigation",
+            "It depends on exactly what was stolen",
+            "The models had not yet been released"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "Which environments appear to be a particular point of vulnerability?",
+          "options": [
+            "Customer service centres",
+            "Testing environments",
+            "University laboratories",
+            "Retail outlets"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Alphabet found signs of insider involvement in the breach.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Reuters established that the same actor targeted Google and Anthropic.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Mistral disclosed exactly what was compromised in its security incident.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the main tension described in the final paragraph?",
+          "options": [
+            "Between research openness and the secrecy valuable results demand",
+            "Between talent and computing power",
+            "Between law enforcement and regulators",
+            "Between customers and employees"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "title": "Conditional Optimism: Nigeria's Outlook for 2027",
+      "source": "Reuters, 30 December 2026",
+      "passage": "Economic forecasts are often read as predictions, yet their real function is closer to that of a map: they show which assumptions a government or central bank believes will hold, and therefore where the journey is most likely to go wrong. That distinction is particularly useful when reading the Central Bank of Nigeria's latest macroeconomic outlook, published on Wednesday, which envisages faster growth and slower inflation in 2027 while simultaneously listing the forces that could frustrate both ambitions.\n\nThe headline figures are encouraging. The central bank expects economic growth to rise to 5.13 per cent in 2027, from an estimated 4.63 per cent this year, supported by higher oil production, domestic refining and continued reforms. Average inflation, meanwhile, is forecast to slow to 12.64 per cent next year from an estimated 15.25 per cent in 2026, helped by tight monetary policy and exchange-rate stability. For an economy in which households have had to absorb prolonged price increases, even a gradual deceleration of inflation would matter, provided that it is actually delivered; disinflation, after all, means that prices rise more slowly, not that they fall back to earlier levels.\n\nThe composition of the expected growth is as significant as its rate. According to the bank, expansion will be driven by stronger activity in both the oil and non-oil sectors, particularly information technology, financial services, agriculture and manufacturing. Production, including condensates, is projected to rise to 1.72 million barrels per day from an estimated 1.65 million this year. Domestic refining adds a further dimension, since processing crude at home can, in principle, retain more value within the country and reduce exposure to the cost of importing refined products, even though the benefits depend on how efficiently and reliably the capacity operates.\n\nBeneath these projections lies a set of explicit assumptions that deserve as much attention as the numbers themselves. The bank's baseline forecast assumes that crude oil prices will average 84 dollars per barrel and that the naira will trade at an average of 1,320 per dollar next year. A baseline is not a promise; it is a conditional statement of the form: if these conditions obtain, then this outcome is plausible. Should oil prices fall substantially below the assumed level, government revenue and foreign-exchange earnings would come under pressure. Conversely, a weaker currency than anticipated could feed through into import prices and complicate the task of bringing inflation down, however firm monetary policy remained.\n\nThe fiscal position illustrates the same tension between improvement and vulnerability. The central bank forecasts a fiscal deficit of 22.55 trillion naira in 2027, equivalent to 3.2 per cent of gross domestic product, financed largely through domestic and external borrowing. Borrowing is not inherently imprudent, particularly if it funds investment that raises future productive capacity, but it does create obligations whose cost depends on interest rates, investor confidence and the exchange rate at the time of repayment. A deficit of this scale therefore links the growth forecast to the credibility of the broader reform programme: lenders must believe that tomorrow's economy will be strong enough to service today's debts.\n\nIt is to the bank's credit that its outlook does not present the future as a smooth ascent. It warned that election-related spending, insecurity in food-producing regions, adverse weather and global oil price volatility could undermine growth and slow disinflation. Each of these risks operates through a distinct channel. Election spending can expand demand and public borrowing at precisely the moment when restraint is required. Insecurity and bad weather, by contrast, constrain supply, especially of food, and can push prices upward even when monetary policy is tight, a combination that leaves a central bank with few painless options. Oil volatility, finally, is a reminder that a key variable in the forecast lies entirely beyond domestic control.\n\nRead in this light, the outlook is best understood not as a guarantee of prosperity but as a statement of conditional optimism. Nigeria's central bank is signalling that reforms, refining and a more diversified pattern of growth could lift expansion above 5 per cent while inflation continues to retreat. Whether that signal proves accurate will depend less on the elegance of the forecast than on the durability of its assumptions, and on the country's capacity to withstand the shocks that the bank itself has been careful to name.",
+      "notes": [
+        {
+          "word": "macroeconomic",
+          "pos": "adj.",
+          "meaning": "宏观经济的"
+        },
+        {
+          "word": "inflation",
+          "pos": "n.",
+          "meaning": "通货膨胀"
+        },
+        {
+          "word": "disinflation",
+          "pos": "n.",
+          "meaning": "通胀放缓"
+        },
+        {
+          "word": "condensates",
+          "pos": "n.",
+          "meaning": "凝析油"
+        },
+        {
+          "word": "refining",
+          "pos": "n.",
+          "meaning": "炼油；精炼"
+        },
+        {
+          "word": "baseline",
+          "pos": "n.",
+          "meaning": "基准情形"
+        },
+        {
+          "word": "fiscal deficit",
+          "pos": "n.",
+          "meaning": "财政赤字"
+        },
+        {
+          "word": "gross domestic product",
+          "pos": "n.",
+          "meaning": "国内生产总值"
+        },
+        {
+          "word": "credibility",
+          "pos": "n.",
+          "meaning": "可信度"
+        },
+        {
+          "word": "volatility",
+          "pos": "n.",
+          "meaning": "波动性"
+        },
+        {
+          "word": "constrain",
+          "pos": "v.",
+          "meaning": "限制；约束"
+        },
+        {
+          "word": "assumption",
+          "pos": "n.",
+          "meaning": "假设"
+        },
+        {
+          "word": "diversified",
+          "pos": "adj.",
+          "meaning": "多元化的"
+        },
+        {
+          "word": "durability",
+          "pos": "n.",
+          "meaning": "持久性"
+        },
+        {
+          "word": "frustrate",
+          "pos": "v.",
+          "meaning": "阻碍；使落空"
+        },
+        {
+          "word": "restraint",
+          "pos": "n.",
+          "meaning": "克制；紧缩"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What growth rate does Nigeria's central bank expect in 2027?",
+          "options": [
+            "4.63 per cent",
+            "5.13 per cent",
+            "12.64 per cent",
+            "15.25 per cent"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which sectors are expected to drive growth besides oil?",
+          "options": [
+            "Tourism and mining only",
+            "Information technology, financial services, agriculture and manufacturing",
+            "Construction and retail only",
+            "Defence and transport"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What oil price does the baseline forecast assume?",
+          "options": [
+            "64 dollars per barrel",
+            "72 dollars per barrel",
+            "84 dollars per barrel",
+            "120 dollars per barrel"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "How is the forecast fiscal deficit expected to be financed?",
+          "options": [
+            "Entirely by printing money",
+            "Largely through domestic and external borrowing",
+            "By selling oil reserves",
+            "Through foreign aid alone"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The central bank expects average inflation to be higher in 2027 than in 2026.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Disinflation means prices return to earlier, lower levels.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "The bank warned that adverse weather could slow disinflation.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "How does the writer characterise the outlook overall?",
+          "options": [
+            "As a guarantee of prosperity",
+            "As conditional optimism",
+            "As unduly pessimistic",
+            "As irrelevant to policy"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}
