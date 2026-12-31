@@ -1,0 +1,337 @@
+{
+  "date": "2027-01-01",
+  "newsReadings": [
+    {
+      "title": "A Quiet Reweighting: The Euro Moves Ahead in China's Currency Basket",
+      "source": "Reuters, 31 December 2026",
+      "passage": "On the first day of 2027, a small set of percentages in Beijing quietly rearranged the way China's currency is measured against the rest of the world. The China Foreign Exchange Trade System, known as CFETS and overseen by the central bank, announced that it would adjust the weightings of its yuan basket for the new year. The most striking feature of the revision was not the size of any single change, but the order it produced: the euro would overtake the US dollar as the most heavily weighted currency in the basket. For a tool that rarely attracts public attention, it offered a clear window onto China's evolving trade relationships.\n\nTo understand why the adjustment matters, it is necessary to understand what a currency basket is. A single bilateral exchange rate, such as the number of yuan required to buy one dollar, can be misleading. If the dollar strengthens against almost every currency in the world, the yuan may appear to weaken even if it has held steady against the currencies of China's other trading partners. A trade-weighted basket addresses this problem by combining many exchange rates into one index, with each foreign currency assigned a weighting that reflects its importance in China's external trade. When the index rises, the yuan has appreciated on average against that weighted group; when it falls, the yuan has depreciated. The basket is thus a diagnostic instrument, distinguishing movements caused by the yuan from those imported from abroad.\n\nThe 2027 revision follows what CFETS described as a routine annual review based on a trade-weighted methodology. From 1 January, the weightings of several major currencies, including the dollar, were reduced, while those of the euro, the Japanese yen, the South Korean won and the Hong Kong dollar were increased. The dollar's weighting fell from 18.307 per cent to 15.946 per cent, a reduction of more than two percentage points. The euro's weighting, by contrast, rose from 17.862 per cent to 18.375 per cent. The gap between the two is not enormous, yet it is symbolically significant, because the dollar had occupied the top position in a basket designed to summarise China's commercial connections with the outside world.\n\nSuch a shift should not be interpreted too hastily. A weighting is not a vote of confidence, nor does a larger share imply that a currency is about to replace another in reserves, invoicing or settlement. The methodology is backward-looking in an important sense: it is derived from trade patterns that have already occurred, rather than from a forecast of which currency policymakers expect to dominate in future. If trade with Europe has grown relative to trade with the United States, the basket's arithmetic will register that change regardless of political intention. CFETS itself sought to dampen speculation, noting that the operational trends of the new and existing versions of the index were largely consistent.\n\nNevertheless, measurement choices have consequences. Central banks, investors and exporters watch basket indices because they influence how exchange-rate policy is interpreted. If officials say that the yuan has remained broadly stable, the obvious question is: stable against what? A basket in which the euro carries the largest weight will respond somewhat differently to a surge in the dollar than a basket dominated by the dollar itself. During periods of global financial stress, when the dollar often appreciates sharply, a lower dollar weighting can make the yuan's overall position appear more resilient than the bilateral rate alone would suggest. Conversely, a stronger euro could pull the index up more strongly. The instrument is neutral in construction, but not in the narratives it makes available.\n\nThe simultaneous increases for the yen, the won and the Hong Kong dollar also deserve attention, because they point to the regional density of China's trade. East Asian supply chains are deeply intertwined: components cross borders several times before a finished product reaches its final market, so the currencies of neighbouring economies matter not merely as units of account but as reflections of shared production networks. This is one reason economists prefer effective exchange rates to headline bilateral rates when judging whether a currency is overvalued or undervalued.\n\nIn the end, the 2027 adjustment is best read as an act of recalibration rather than a declaration of intent. It records, in precise decimal places, a gradual rebalancing of the commercial geography against which the yuan is judged. Whether the euro retains its position will depend less on rhetoric than on the mundane accumulation of shipments, contracts and payments. The hierarchy of currencies is often discussed in terms of power, but in a trade-weighted basket it is expressed as arithmetic, which registers shifts that politics prefers to leave ambiguous.",
+      "notes": [
+        {
+          "word": "weighting",
+          "pos": "n.",
+          "meaning": "权重"
+        },
+        {
+          "word": "overtake",
+          "pos": "v.",
+          "meaning": "超过；赶上"
+        },
+        {
+          "word": "bilateral",
+          "pos": "adj.",
+          "meaning": "双边的"
+        },
+        {
+          "word": "trade-weighted",
+          "pos": "adj.",
+          "meaning": "贸易加权的"
+        },
+        {
+          "word": "appreciate",
+          "pos": "v.",
+          "meaning": "升值"
+        },
+        {
+          "word": "depreciate",
+          "pos": "v.",
+          "meaning": "贬值"
+        },
+        {
+          "word": "diagnostic",
+          "pos": "adj.",
+          "meaning": "诊断性的"
+        },
+        {
+          "word": "methodology",
+          "pos": "n.",
+          "meaning": "方法论；计算方法"
+        },
+        {
+          "word": "symbolically",
+          "pos": "adv.",
+          "meaning": "象征性地"
+        },
+        {
+          "word": "invoicing",
+          "pos": "n.",
+          "meaning": "开票；以某货币计价"
+        },
+        {
+          "word": "settlement",
+          "pos": "n.",
+          "meaning": "结算"
+        },
+        {
+          "word": "backward-looking",
+          "pos": "adj.",
+          "meaning": "回顾过去的；以后视数据为依据的"
+        },
+        {
+          "word": "speculation",
+          "pos": "n.",
+          "meaning": "猜测；投机"
+        },
+        {
+          "word": "resilient",
+          "pos": "adj.",
+          "meaning": "有韧性的"
+        },
+        {
+          "word": "recalibration",
+          "pos": "n.",
+          "meaning": "重新校准；重新调整"
+        },
+        {
+          "word": "hierarchy",
+          "pos": "n.",
+          "meaning": "等级体系；层级"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What change takes effect in the CFETS yuan basket from 1 January 2027?",
+          "options": [
+            "The yuan is removed from the basket",
+            "The euro becomes the most heavily weighted currency, ahead of the US dollar",
+            "The Hong Kong dollar receives the largest weighting",
+            "The basket is replaced by a single dollar rate"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "What is the dollar's new weighting in the basket?",
+          "options": [
+            "18.307 per cent",
+            "17.862 per cent",
+            "15.946 per cent",
+            "18.375 per cent"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "Why can a single bilateral exchange rate be misleading, according to the passage?",
+          "options": [
+            "It is updated only once a year",
+            "It may reflect movements in the foreign currency rather than the yuan itself",
+            "It excludes trade with neighbouring economies",
+            "It is set by private investors rather than the central bank"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How did CFETS characterise the adjustment?",
+          "options": [
+            "As an emergency response to financial stress",
+            "As a routine annual review based on a trade-weighted methodology",
+            "As a forecast that the euro will replace the dollar in reserves",
+            "As a decision to fix the yuan to the euro"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "True/False/Not Given: CFETS said the new and existing versions of the index would show largely consistent operational trends.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "True/False/Not Given: The passage states that a larger weighting means a currency will soon dominate invoicing and settlement.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "True/False/Not Given: The euro's weighting in the 2028 review has already been announced.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What does the author suggest the increases for the yen, won and Hong Kong dollar reflect?",
+          "options": [
+            "A decision to abandon trade with Europe",
+            "The regional density of China's trade and supply chains",
+            "A fall in the importance of manufacturing",
+            "Speculation by currency traders"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "title": "Copper at the Border: Tariffs Reshape a Metal the World Cannot Do Without",
+      "source": "Reuters, 31 December 2026",
+      "passage": "Copper is rarely the subject of public fascination, yet few materials are more deeply embedded in modern life. It carries electricity through homes and factories, connects components inside vehicles and computers, and forms part of the infrastructure on which renewable-energy systems depend. Precisely because demand for the metal is so broad, a change in the conditions under which it crosses borders can reverberate through markets far beyond mining. That is what happened at the end of December 2026, when the United States announced new tariffs on refined copper imports and investors responded by pushing up the shares of copper producers around the world.\n\nThe measure, announced by President Donald Trump on the Wednesday before the new year, imposed a tariff of 15 per cent from 1 January 2027, rising to 30 per cent a year later. The levies cover copper cathodes, the standardised form of the metal traded on major exchanges, as well as wire bars, billets and unwrought alloys such as brass and bronze. Notably, copper ores, concentrates and scrap were excluded. This distinction between refined products and raw materials is central to the policy's logic. By taxing metal that has already been processed abroad while leaving unprocessed inputs outside the tariff wall, the measure encourages refining capacity to be located inside the United States rather than merely discouraging copper from entering the country altogether.\n\nMarkets reacted immediately. Benchmark copper on the London Metal Exchange rose by 2.6 per cent to 12,321 dollars a ton by 1000 GMT on Thursday, having surged by as much as 9 per cent earlier in the session. The movement transformed the metal's annual performance: copper had earlier been set for its first yearly decline since 2022, but after the announcement it was on track for an annual gain of more than 3 per cent. Shares of mining companies told a similar story. Rio Tinto rose by 2.6 per cent and BHP Group by 4.8 per cent in US-listed trading, while Freeport-McMoRan jumped by nearly 13 per cent and Southern Copper gained 6.7 per cent. Canadian miners also advanced sharply, with Hudbay Minerals adding 12 per cent, Ero Copper rising by 9.8 per cent and Teck Resources climbing by about 6 per cent.\n\nThese gains may appear paradoxical. Tariffs raise costs for importers, so why would producers benefit? The answer lies in expectations about scarcity and location. If a tariff makes it more expensive to bring refined copper into the United States, metal already inside the country becomes more valuable, and companies with access to that market can command higher prices. At the same time, the prospect of a higher tariff in 2028 gives traders and manufacturers an incentive to secure supplies in advance, pulling metal towards the United States and tightening availability elsewhere. As Ole Hansen, head of commodity strategy at Saxo Bank, observed, with a 15 per cent tariff now being introduced and the prospect of it doubling in 2028, the incentive to retain copper within the US remains considerable.\n\nIndeed, Reuters reported that tariff prospects had already reshaped global copper trade flows since early 2025, keeping supply tight outside the United States, especially in China, the world's top consumer of the metal. This illustrates a general feature of trade policy in commodity markets: the announcement of a future restriction can alter behaviour long before the restriction itself takes full effect. Warehouses fill in one jurisdiction and empty in another, shipping routes are redrawn, and prices in different regions begin to diverge even though the underlying metal is chemically identical. Economists call this fragmentation, and it imposes real costs, because a market that once allocated supply to whoever valued it most is replaced by several partially separated markets, each governed by its own political risks.\n\nThe longer-term consequences are harder to predict. Supporters of such tariffs argue that dependence on foreign refining is a strategic vulnerability, particularly when copper is essential to electricity grids, defence equipment and the energy transition. Critics respond that building new smelters and refineries takes years, requires environmental permits and skilled labour, and may still leave domestic manufacturers paying more for a basic input in the meantime. Both claims can be true simultaneously: a policy may strengthen one link in a supply chain while weakening the competitiveness of the industries further down it. What the market reaction at the turn of the year demonstrated, however, is that investors believed scarcity would dominate in the short run. In a world competing for the materials of electrification, a border tax on copper is never only about copper; it is about who controls the capacity to turn rock into the wiring of the future.",
+      "notes": [
+        {
+          "word": "refined",
+          "pos": "adj.",
+          "meaning": "精炼的"
+        },
+        {
+          "word": "tariff",
+          "pos": "n.",
+          "meaning": "关税"
+        },
+        {
+          "word": "cathode",
+          "pos": "n.",
+          "meaning": "阴极铜；电解铜板"
+        },
+        {
+          "word": "billet",
+          "pos": "n.",
+          "meaning": "坯料；钢坯（此处为铜坯）"
+        },
+        {
+          "word": "unwrought",
+          "pos": "adj.",
+          "meaning": "未加工的；原状的"
+        },
+        {
+          "word": "alloy",
+          "pos": "n.",
+          "meaning": "合金"
+        },
+        {
+          "word": "concentrate",
+          "pos": "n.",
+          "meaning": "精矿"
+        },
+        {
+          "word": "benchmark",
+          "pos": "n.",
+          "meaning": "基准（价格）"
+        },
+        {
+          "word": "paradoxical",
+          "pos": "adj.",
+          "meaning": "看似矛盾的"
+        },
+        {
+          "word": "scarcity",
+          "pos": "n.",
+          "meaning": "稀缺"
+        },
+        {
+          "word": "incentive",
+          "pos": "n.",
+          "meaning": "激励；动机"
+        },
+        {
+          "word": "fragmentation",
+          "pos": "n.",
+          "meaning": "碎片化；分割"
+        },
+        {
+          "word": "vulnerability",
+          "pos": "n.",
+          "meaning": "脆弱性"
+        },
+        {
+          "word": "smelter",
+          "pos": "n.",
+          "meaning": "冶炼厂"
+        },
+        {
+          "word": "competitiveness",
+          "pos": "n.",
+          "meaning": "竞争力"
+        },
+        {
+          "word": "electrification",
+          "pos": "n.",
+          "meaning": "电气化"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What tariff rate applies to refined copper imports from 1 January 2027, and what happens a year later?",
+          "options": [
+            "30 per cent, falling to 15 per cent",
+            "15 per cent, rising to 30 per cent",
+            "15 per cent, then abolished",
+            "9 per cent, rising to 15 per cent"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which of the following is excluded from the new levies?",
+          "options": [
+            "Copper cathodes",
+            "Wire bars",
+            "Copper ores, concentrates and scrap",
+            "Unwrought alloys such as brass"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What happened to benchmark copper on the London Metal Exchange on Thursday?",
+          "options": [
+            "It fell by 2.6 per cent to 12,321 dollars a ton",
+            "It rose by 2.6 per cent to 12,321 dollars a ton, after surging as much as 9 per cent earlier",
+            "It recorded its first yearly decline since 2022",
+            "It was unchanged because markets were closed"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which company's shares jumped by nearly 13 per cent?",
+          "options": [
+            "Rio Tinto",
+            "BHP Group",
+            "Freeport-McMoRan",
+            "Teck Resources"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "True/False/Not Given: Tariff prospects had already reshaped global copper trade flows since early 2025, keeping supply tight outside the US.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "True/False/Not Given: Ole Hansen said the incentive to retain copper within the US had disappeared.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "True/False/Not Given: The passage gives the exact date on which new US refineries will open.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "Why, according to the passage, might producers benefit from a tariff that raises importers' costs?",
+          "options": [
+            "Because tariffs abolish demand for copper",
+            "Because metal already inside the US becomes more valuable amid expected scarcity",
+            "Because mining shares always rise at the new year",
+            "Because China stopped consuming copper"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}
