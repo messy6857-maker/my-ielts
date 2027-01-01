@@ -4,6 +4,7 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite --port 3333 --open",
+    "check:pages": "node scripts/check-pages.mjs",
     "lint": "eslint src test vite.config.ts uno.config.ts capacitor.config.ts eslint.config.mjs",
     "typecheck": "vue-tsc --noEmit",
     "preview": "vite preview",
@@ -32,6 +33,7 @@
     "eslint": "^10.15.0",
     "jsdom": "^31.0.1",
     "lint-staged": "^13.2.2",
+    "playwright-core": "1.63.0",
     "pnpm": "^8.6.0",
     "taze": "^0.10.2",
     "typescript": "^5.9.0",

@@ -135,6 +135,9 @@ pnpm run dev
 
 # 构建
 pnpm run build
+
+# 用真实浏览器把构建结果的每个页面点一遍（上线前自动跑，出错就不上线）
+pnpm check:pages
 ```
 
 ## 禁止将本项目用于任何商业目的！！！
