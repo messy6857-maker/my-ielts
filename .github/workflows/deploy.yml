@@ -92,11 +92,24 @@ jobs:
           echo '150.40.180.132 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID080b8q2mtp3Ljsk5dlQGvH1/tlpMeTEFblcjc+IZtl' > ~/.ssh/known_hosts
       - name: Upload site
         run: |
-          SSH="ssh -i $HOME/.ssh/deploy_key -o StrictHostKeyChecking=yes"
+          SSH="ssh -i $HOME/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ConnectTimeout=20"
+          # 服务器偶尔会拒绝连接（扫描程序占满 SSH 名额时），等一会儿再传：间隔 20、40、80、160 秒。
+          # rsync 只补没传完的部分，重复执行是安全的。
+          upload() {
+            local attempt
+            for attempt in 1 2 3 4 5; do
+              rsync -rlz --checksum -e "$SSH" "$@" && return 0
+              if [ "$attempt" -lt 5 ]; then
+                echo "::warning::第 $attempt 次上传失败，稍后重试"
+                sleep $((10 * 2 ** attempt))
+              fi
+            done
+            return 1
+          }
           # 先传带哈希的资源，最后换 index.html：新页面引用的文件一定已经在了。
           # 旧资源不删，已经打开旧页面的人按需加载旧代码块时不会 404。
-          rsync -rlz --checksum -e "$SSH" --exclude index.html dist/ deploy@150.40.180.132:/
-          rsync -rlz --checksum -e "$SSH" dist/index.html deploy@150.40.180.132:/index.html
+          upload --exclude index.html dist/ deploy@150.40.180.132:/
+          upload dist/index.html deploy@150.40.180.132:/index.html
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: 24
