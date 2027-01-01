@@ -313,20 +313,24 @@ function detailLines(detail: string) {
 
 <template>
   <div class="page">
-    <div class="mb-2">
+    <div class="mb-5 flex flex-col items-start gap-3">
       <StudyBack to="/" label="首页" />
+      <div>
+        <h3 class="page-title">
+          错词本
+        </h3>
+        <p class="page-desc">
+          做错的会自动收进来。答对后隔 1、3、7 天再考，连对 {{ MISTAKE_REVIEW_PASSES }} 次自动移出。
+        </p>
+      </div>
     </div>
     <div
       class="card p-4 sm:p-6"
     >
       <div class="items-center justify-between gap-3 lg:flex">
         <div class="mb-4 lg:mb-0">
-          <h3 class="mb-1.5 page-title">
-            错词本
-          </h3>
           <span class="text-sm text-gray-500 font-normal dark:text-gray-400">
-            词汇、模考、听写等记错项会自动收录（共 {{ totalCount }} 个；当前筛选
-            {{ filteredItems.length }} 个）。复习答对后隔 1、3、7 天再考，连对 {{ MISTAKE_REVIEW_PASSES }} 次自动移出。
+            共 {{ totalCount }} 个<template v-if="filteredItems.length !== totalCount">；当前筛选 {{ filteredItems.length }} 个</template>
           </span>
         </div>
         <div class="flex flex-wrap items-center gap-2">

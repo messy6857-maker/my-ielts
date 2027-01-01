@@ -95,21 +95,29 @@ describe('背单词 hub', () => {
     const tile = w.find('[data-checklist-item="review"]')
     expect(tile.attributes('href')).toBe('/study/review')
     expect(tile.text()).toContain('3 个到期')
-    const card = w.findAll('a').find((a: any) => a.attributes('href') === '/study' && a.text().includes('背单词'))
-    expect(card).toBeTruthy()
     expect(w.findAll('a').some((a: any) => a.attributes('href') === '/vocabulary/typing')).toBe(false)
-    // 首页入口：背单词、每日阅读、雅思考试、学习统计
-    expect(w.findAll('[data-home-entry]').map((a: any) => a.attributes('href'))).toEqual([
-      '/study',
-      '/reading/daily',
-      '/ielts',
-      '/stats',
-    ])
+    // 首页只留问候区和清单：入口在导航里，学习统计是一个小链接，没有未完成的内容时不占一张卡
+    expect(w.findAll('a').filter((a: any) => a.attributes('href') === '/stats')).toHaveLength(1)
+    expect(w.find('[data-home-resume]').exists()).toBe(false)
     // 错词本只在今日任务里出现一次；首页不再有学习进度（在学习统计里）
     expect(w.findAll('a').filter((a: any) => a.attributes('href') === '/mistakes')).toHaveLength(1)
     expect(w.find('[data-today-mistakes]').exists()).toBe(true)
     expect(w.text()).not.toContain('学习进度')
     expect(w.text()).not.toContain('我的 IELTS 备考中心')
+  })
+
+  it('phones get a fixed tab bar with the four entries, except while taking a mock test', async () => {
+    const w = await mountAt(TheHeader, '/study/learn')
+    const bar = w.find('[data-tab-bar]')
+    expect(bar.classes()).toContain('fixed')
+    expect(bar.findAll('a').map((a: any) => a.attributes('href'))).toEqual([
+      '/',
+      '/study',
+      '/reading/daily',
+      '/ielts',
+    ])
+    const mock = await mountAt(TheHeader, '/mock/reading-test')
+    expect(mock.find('[data-tab-bar]').exists()).toBe(false)
   })
 
   it('the menu has four entries; each stays lit on every page under it', async () => {
@@ -186,6 +194,7 @@ describe('雅思考试', () => {
       a.attributes('href'),
     ])).toEqual([
       ['listening', '/listening/intensive'],
+      ['reading', '/mock/reading-test'],
       ['writing', '/writing'],
       ['speaking', '/speaking'],
       ['grammar', '/grammar'],

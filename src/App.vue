@@ -163,5 +163,7 @@ watch(storageFailures, () => {
 
   <PageBookmark />
   <TheFooter />
+  <!-- 给手机底部标签栏留出位置 -->
+  <div aria-hidden="true" class="h-14 shrink-0 lg:hidden" />
   <AppDialog />
 </template>

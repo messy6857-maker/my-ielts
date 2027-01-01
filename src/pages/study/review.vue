@@ -12,6 +12,8 @@ import { DECK_IDS, DECK_META } from '../../utils/studyDeck'
 defineOptions({ name: 'StudyReviewPage' })
 
 const { currentUser } = useAuth()
+const route = useRoute()
+const router = useRouter()
 const stores = Object.fromEntries(DECK_IDS.map(d => [
   d,
   useStudyDeck(d),
@@ -156,6 +158,18 @@ function start() {
   if (cards.value && roundSize.value > 0)
     started.value = true
 }
+// 从首页“开始：复习到期的单词”进来（start=1）：默认勾选有到期词的词库，按上次的数量直接开始
+const quickStart = ref(route.query.start === '1')
+watch([cards, loadError], async () => {
+  if (!quickStart.value || (!cards.value && !loadError.value))
+    return
+  await nextTick()
+  quickStart.value = false
+  router.replace({
+    query: { ...route.query, start: undefined },
+  })
+  start()
+})
 function backToSetup() {
   started.value = false
   now.value = Date.now()
@@ -188,6 +202,9 @@ onMounted(load)
     empty-text="选中的词库里没有到期的词了"
     @exit="backToSetup"
   />
+  <p v-else-if="quickStart" class="page-narrow text-sm text-gray-500 dark:text-gray-400" role="status">
+    词表加载中…
+  </p>
   <div v-else class="page-narrow" data-setup>
     <div>
       <div class="mb-5 flex flex-col items-start gap-3">

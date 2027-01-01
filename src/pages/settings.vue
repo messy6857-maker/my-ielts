@@ -378,7 +378,7 @@ async function onDetect() {
         <i class="i-ph-folders-duotone text-lg text-primary-500" aria-hidden="true" />我的词表
       </h3>
       <p class="mb-4 text-sm text-gray-500 leading-6 dark:text-gray-400">
-        自己建的词表：粘贴、上传单词，或从网站词库里选。建好后在背单词的学新词、复习、练拼写和单词地牢里用。
+        自己整理想背的单词，建好后在背单词里练。
       </p>
       <RouterLink to="/study/lists" class="btn-secondary">
         管理我的词表 →
@@ -391,10 +391,17 @@ async function onDetect() {
       <h3 class="mb-2 flex items-center gap-2 card-title">
         <i class="i-ph-floppy-disk-duotone text-lg text-primary-500" aria-hidden="true" />学习记录与朗读
       </h3>
-      <p class="mb-4 text-sm text-gray-500 leading-6 dark:text-gray-400">
-        备份包含当前身份的学习记录及作文草稿，不包含密码、登录令牌或 API
-        Key。AI评分存档：新版写作保留最近30份、不超过1 MiB；口语与旧版作文评分永久保留，可手动清理。导出后可清理旧存档。
+      <p class="mb-2 text-sm text-gray-500 leading-6 dark:text-gray-400">
+        把学习记录和作文草稿存成一个文件。
       </p>
+      <details class="mb-4 text-sm text-gray-500 leading-6 dark:text-gray-400">
+        <summary class="cursor-pointer">
+          备份和存档说明
+        </summary>
+        <p class="mt-2">
+          备份不包含密码、登录令牌或 API Key。AI 评分存档：新版写作保留最近 30 份、不超过 1 MiB；口语与旧版作文评分永久保留，可手动清理，建议先导出备份。
+        </p>
+      </details>
       <button class="mr-2 btn-secondary" @click="backup">
         导出学习备份
       </button>
@@ -413,7 +420,7 @@ async function onDetect() {
         分钟
       </label>
       <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-        各页计时进度按此目标计算（15–480 分钟，默认 120 分钟），改完立即生效并同步到其他设备。
+        15–480 分钟，改完立即生效。
       </p>
       <div
         v-if="quarantined.length"
@@ -508,13 +515,21 @@ async function onDetect() {
       <h3 class="mb-2 flex items-center gap-2 card-title">
         <i class="i-ph-robot-duotone text-lg text-primary-500" aria-hidden="true" />AI 批改 / 口语评分
       </h3>
-      <p class="mb-5 text-sm text-gray-500 leading-6 dark:text-gray-400">
-        填好自己的 Key 后可点“按格式识别服务商”（只在本机看 Key 的格式，不会把 Key 发给任何服务商）；认不出时请手动选服务商、挑模型，再点“测试连接”验证。
-        可用于大小作文批改、口语转写评分和每日阅读翻译。
-        三项都要填齐（API 地址、密钥、模型）才会启用；未配置时口语页会提示并提供本地 4 项自评清单。
-        Key 只保存在本机浏览器，请求经 VPS 中转（浏览器直连第三方会被 CORS 拦截）。
-        注意：每个服务商各记一个 Key，切换服务商时密钥框跟着换（没填过就是空）；Key 按账号分开保存（游客单独一份），换账号或退出后不会被别人看到或使用，也不会同步到云端或写进备份。
+      <p class="mb-2 text-sm text-gray-500 leading-6 dark:text-gray-400">
+        选服务商，填 Key，选模型，保存后点“测试连接”。用于作文批改、口语评分和阅读翻译。
       </p>
+      <details class="mb-5 text-sm text-gray-500 leading-6 dark:text-gray-400">
+        <summary class="cursor-pointer">
+          Key 怎么保存、认不出服务商怎么办
+        </summary>
+        <p class="mt-2">
+          填好自己的 Key 后可点“按格式识别服务商”（只在本机看 Key 的格式，不会把 Key 发给任何服务商）；认不出时请手动选服务商、挑模型，再点“测试连接”验证。
+          可用于大小作文批改、口语转写评分和每日阅读翻译。
+          三项都要填齐（API 地址、密钥、模型）才会启用；未配置时口语页会提示并提供本地 4 项自评清单。
+          Key 只保存在本机浏览器，请求经 VPS 中转（浏览器直连第三方会被 CORS 拦截）。
+          注意：每个服务商各记一个 Key，切换服务商时密钥框跟着换（没填过就是空）；Key 按账号分开保存（游客单独一份），换账号或退出后不会被别人看到或使用，也不会同步到云端或写进备份。
+        </p>
+      </details>
       <div
         v-if="legacyAI"
         role="status"

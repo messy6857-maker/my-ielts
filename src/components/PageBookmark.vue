@@ -9,12 +9,26 @@ import {
   resolveBookmarkY,
 } from '../composables/usePageBookmark'
 
-// inline：嵌进每日阅读页的阅读索引里（直接当它的 flex 孩子，贴着阅读 1/2/3，
-// 有几个 pill 就自适应顶上去）；不 inline 时是全站右下角的固定按钮。
+// 书签收在页头的一个按钮里，点开才看到列表，不挡正文；右下角只留“回到顶部”。
+// inline：每日阅读页自己放的那一份（带日期和账号 scope），全站那份在该页不显示。
+// beforeJump：跳转前让页面先显示书签所在的文章；articleTitles：列表里显示书签属于哪篇。
 // contentKey：文章内容变化时 daily.vue 传入的新值（文章加载完成/换日期），
 // 用于在 DOM 更新后刷新锚点书签的位置与百分比；addDisabled：文章未加载时禁用「＋ 书签」。
-const props = withDefaults(defineProps<{ inline?: boolean, scope?: string, contentKey?: string, addDisabled?: boolean }>(), { inline: false })
+const props = withDefaults(defineProps<{ inline?: boolean, scope?: string, contentKey?: string, addDisabled?: boolean, article?: string, articleTitles?: Record<string, string>, beforeJump?: (article: string) => unknown }>(), { inline: false })
 const route = useRoute()
+// 页头先于页面挂载；单独挂载（没有页头）时原地显示
+const slot = document.querySelector('#header-tools')
+const open = ref(false)
+const root = ref<HTMLElement | null>(null)
+onClickOutside(root, () => {
+  open.value = false
+})
+onKeyStroke('Escape', () => {
+  open.value = false
+})
+watch(() => route.path, () => {
+  open.value = false
+})
 const path = computed(() => route.path)
 // 模考页不显示：考试页右下角已有“原文”按钮，且考试时不需要书签
 const hidden = computed(() => path.value.startsWith('/mock'))
@@ -30,6 +44,8 @@ const SHORT_PAGES = new Set([
   '/ielts',
   '/mistakes',
   '/settings',
+  '/stats',
+  '/login',
 ])
 // 固定版在每日阅读页不显示（那页由 daily.vue 内嵌一份，免得出现两个）
 const visible = computed(() => {
@@ -82,7 +98,6 @@ function bookmarkPercent(item: PageBookmarkItem): number {
   return Math.min(100, Math.max(0, Math.round((y / max) * 100)))
 }
 // 回到顶部：滚过 300px 才出现，点一下立刻回顶（跟书签跳转一样不用动画）
-// 按钮放在同一列的最下面（即右下角），书签增减时整列自适应上下移动。
 const showBackToTop = ref(false)
 function updateBackToTop() {
   showBackToTop.value = window.scrollY > 300
@@ -109,14 +124,26 @@ function onAdd() {
   notice.value = ''
   const added = addPageBookmark(scopedPath.value, window.scrollY, props.scope
     ? readingBookmarkAnchor()
-    : undefined)
+    : undefined, props.article)
   // 写入存储失败：书签没有加上，告诉用户，而不是先显示出来、过后又消失
   if (added === false)
     notice.value = '书签保存失败（可能是浏览器存储空间不足），请稍后重试'
 }
-function onJump(id: string) {
+async function onJump(item: PageBookmarkItem) {
   notice.value = ''
-  jumpFailed.value = !jumpToPageBookmark(bookmarkPath.value, id)
+  const article = item.anchor?.article ?? item.article
+  if (article && props.beforeJump) {
+    props.beforeJump(article)
+    await nextTick()
+  }
+  jumpFailed.value = !jumpToPageBookmark(bookmarkPath.value, item.id)
+  if (!jumpFailed.value)
+    open.value = false
+}
+/** 书签属于哪篇文章（每日阅读）；别的页面显示在页面百分之几 */
+function bookmarkLabel(item: PageBookmarkItem): string {
+  const article = item.anchor?.article ?? item.article
+  return (article && props.articleTitles?.[article]) || `页面 ${bookmarkPercent(item)}% 处`
 }
 function onRemove(id: string) {
   jumpFailed.value = false
@@ -139,70 +166,86 @@ function onRemove(id: string) {
 </script>
 
 <template>
-  <div
-    v-if="visible"
-    :class="props.inline
-      ? 'flex flex-col items-end gap-2'
-      : 'fixed bottom-4 right-3 z-40 flex flex-col items-end gap-2 sm:bottom-6 sm:right-6'"
-  >
-    <p v-if="jumpFailed" role="status" class="rounded bg-white px-2 py-1 text-xs text-gray-600 dark:bg-gray-800 dark:text-gray-300">
-      当前文章未加载或原段落已变更
-    </p>
-    <p v-if="notice" role="status" class="rounded bg-white px-2 py-1 text-xs text-gray-600 dark:bg-gray-800 dark:text-gray-300">
-      {{ notice }}
-    </p>
-    <button
-      v-if="hasLegacy"
-      type="button"
-      class="rounded bg-white px-2 py-1 text-xs text-gray-600 shadow dark:bg-gray-800 dark:text-gray-300"
-      :aria-expanded="showLegacy"
-      @click="showLegacy = !showLegacy; jumpFailed = false"
-    >
-      {{ showLegacy ? '返回当前日期书签' : '查看旧书签（日期未知）' }}
-    </button>
-    <div
-      v-for="(bm, i) in bookmarks"
-      :key="bm.id"
-      class="relative"
-    >
+  <Teleport v-if="visible" :to="slot ?? 'body'" :disabled="!slot">
+    <div ref="root">
       <button
         type="button"
-        class="border border-gray-200 rounded-full bg-white/90 px-3.5 py-1.5 text-xs text-gray-600 font-medium shadow-md backdrop-blur transition-colors dark:border-gray-700 hover:border-primary-300 dark:bg-gray-800/90 hover:bg-primary-50 dark:text-gray-300 hover:text-primary-700 dark:hover:border-primary-500/60 dark:hover:bg-primary-500/15 dark:hover:text-primary-300"
-        :title="`回到书签 ${i + 1}（页面 ${bookmarkPercent(bm)}% 处）`"
-        :aria-label="`回到书签 ${i + 1}`"
-        @click="onJump(bm.id)"
+        class="relative icon-btn"
+        title="书签"
+        aria-label="书签"
+        :aria-expanded="open"
+        data-bookmark-toggle
+        @click="open = !open"
       >
-        <i class="i-ph-bookmark-simple-fill mr-1 inline-block align-[-2px] text-primary-500" aria-hidden="true" /><span class="hidden sm:inline">书签</span> {{ i + 1 }}<span class="hidden sm:inline"> · {{ bookmarkPercent(bm) }}%</span>
+        <i class="text-lg" :class="bookmarks.length ? 'i-ph-bookmark-simple-fill text-primary-500' : 'i-ph-bookmark-simple'" aria-hidden="true" />
+        <span v-if="bookmarks.length" class="absolute right-0.5 top-0.5 rounded-full bg-primary-600 px-1 text-[10px] text-white font-bold leading-4">{{ bookmarks.length }}</span>
       </button>
-      <button
-        type="button"
-        class="absolute h-5 w-5 flex items-center justify-center rounded-full bg-gray-500 text-xs text-white leading-none shadow -right-2 -top-2 hover:bg-red-500"
-        title="删除这个书签"
-        :aria-label="`删除书签 ${i + 1}`"
-        @click="onRemove(bm.id)"
+      <div
+        v-show="open"
+        class="absolute right-2 top-16 mt-1 max-h-[60vh] w-72 overflow-y-auto border border-gray-200 rounded-xl bg-white p-3 text-sm shadow-xl dark:border-gray-700 dark:bg-gray-800"
+        data-bookmark-panel
       >
-        ×
-      </button>
+        <p v-if="jumpFailed" role="status" class="mb-2 text-xs text-gray-600 dark:text-gray-300">
+          当前文章未加载或原段落已变更
+        </p>
+        <p v-if="notice" role="status" class="mb-2 text-xs text-gray-600 dark:text-gray-300">
+          {{ notice }}
+        </p>
+        <p v-if="!bookmarks.length" class="mb-2 text-xs text-gray-500 dark:text-gray-400">
+          还没有书签。记下现在读到的位置，下次可以直接跳回来。
+        </p>
+        <ul v-else class="mb-2 space-y-1">
+          <li v-for="(bm, i) in bookmarks" :key="bm.id" class="flex items-center gap-1">
+            <button
+              type="button"
+              class="min-w-0 flex-1 rounded-lg px-2 py-2 text-left text-gray-700 transition hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-700/60"
+              :title="`回到书签 ${i + 1}`"
+              :aria-label="`回到书签 ${i + 1}`"
+              @click="onJump(bm)"
+            >
+              <span class="block truncate">书签 {{ i + 1 }} · {{ bookmarkLabel(bm) }}</span>
+            </button>
+            <button
+              type="button"
+              class="icon-btn hover:text-red-600"
+              title="删除这个书签"
+              :aria-label="`删除书签 ${i + 1}`"
+              @click.stop="onRemove(bm.id)"
+            >
+              <i class="i-ph-x" aria-hidden="true" />
+            </button>
+          </li>
+        </ul>
+        <button
+          type="button"
+          class="w-full btn-secondary px-3 py-1.5"
+          :title="props.addDisabled ? '文章加载中，加载完成后再加书签' : '在当前位置增加一个书签'"
+          aria-label="增加书签"
+          :disabled="props.addDisabled"
+          @click="onAdd"
+        >
+          <i class="i-ph-plus" aria-hidden="true" />在当前位置加书签
+        </button>
+        <button
+          v-if="hasLegacy"
+          type="button"
+          class="mt-2 text-xs text-gray-500 underline dark:text-gray-400"
+          :aria-expanded="showLegacy"
+          @click="showLegacy = !showLegacy; jumpFailed = false"
+        >
+          {{ showLegacy ? '返回当前日期书签' : '查看旧书签（日期未知）' }}
+        </button>
+      </div>
     </div>
-    <button
-      type="button"
-      class="h-10 w-10 flex items-center justify-center gap-1 border border-gray-200 rounded-full bg-white/90 text-sm text-gray-600 font-medium shadow-md backdrop-blur transition sm:h-auto sm:w-auto disabled:cursor-not-allowed dark:border-gray-700 hover:border-primary-300 dark:bg-gray-800/90 sm:px-3.5 sm:py-2 dark:text-gray-300 hover:text-primary-700 disabled:opacity-50 dark:hover:border-primary-500/60 dark:hover:text-primary-300"
-      :title="props.addDisabled ? '文章加载中，加载完成后再加书签' : '在当前位置增加一个书签'"
-      aria-label="增加书签"
-      :disabled="props.addDisabled"
-      @click="onAdd"
-    >
-      <i class="i-ph-bookmark-simple-duotone text-base" aria-hidden="true" /><span class="hidden sm:inline">书签</span>
-    </button>
-    <button
-      v-if="showBackToTop"
-      type="button"
-      class="h-10 w-10 flex items-center justify-center gap-1 border border-gray-200 rounded-full bg-white/90 text-sm text-gray-600 font-medium shadow-md backdrop-blur transition sm:h-auto sm:w-auto dark:border-gray-700 hover:border-primary-300 dark:bg-gray-800/90 sm:px-3.5 sm:py-2 dark:text-gray-300 hover:text-primary-700 dark:hover:border-primary-500/60 dark:hover:text-primary-300"
-      title="回到页面顶部"
-      aria-label="回到顶部"
-      @click="backToTop"
-    >
-      <i class="i-ph-arrow-up" aria-hidden="true" /><span class="hidden sm:inline">顶部</span>
-    </button>
-  </div>
+  </Teleport>
+  <button
+    v-if="visible && showBackToTop"
+    type="button"
+    class="fixed bottom-18 right-3 z-20 h-10 w-10 flex items-center justify-center border border-gray-200 rounded-full bg-white/90 text-gray-600 shadow-md backdrop-blur transition lg:bottom-6 lg:right-6 dark:border-gray-700 hover:border-primary-300 dark:bg-gray-800/90 dark:text-gray-300 hover:text-primary-700 dark:hover:text-primary-300"
+    title="回到页面顶部"
+    aria-label="回到顶部"
+    @click="backToTop"
+  >
+    <i class="i-ph-arrow-up" aria-hidden="true" />
+  </button>
 </template>

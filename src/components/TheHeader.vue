@@ -24,7 +24,6 @@ const menus = reactive([
     link: '/ielts',
   },
 ])
-const showMobileMenu = ref(false)
 // 红色角标只数今天到期该复习的错题（按记忆曲线排到以后的不算）
 const { totalCount: mistakeTotal, dueCount: mistakeCount } = useMistakes()
 const { currentUser, loggingOut, logout } = useAuth()
@@ -91,6 +90,9 @@ function isActive(link: string) {
   return sectionOf(route.path) === link
 }
 
+// 手机和平板用底部标签栏；模考答题页自己占满屏幕底部，不显示
+const showTabBar = computed(() => !/^\/mock\/.+-test$/.test(route.path))
+
 const syncDotClass = computed(() => {
   switch (status.value) {
     case 'syncing':
@@ -111,7 +113,6 @@ async function onLogout() {
   if (!pushOk)
     accountNotice.value = '退出前有记录未能上传，下次登录将自动补推，请勿清理浏览器数据'
   clearAuthError()
-  showMobileMenu.value = false
   // 退出回首页：页面卸载，旧账号的页内状态自然清掉，关闭退出不清屏家族。
   // 已在首页时不重复导航（首页数据来自响应式 store，退出后自动刷新为游客数据）。
   if (route.path !== '/')
@@ -119,8 +120,6 @@ async function onLogout() {
 }
 
 async function onManualSync() {
-  // 移动端菜单内点同步后先收起菜单，避免重登跳转后菜单仍展开
-  showMobileMenu.value = false
   // 老本地会话或 token 过期：先退出再重登，才能拿到云同步 token
   if (needsRelogin.value) {
     const result = await logout()
@@ -181,6 +180,8 @@ async function onManualSync() {
           </div>
         </div>
         <div class="flex shrink-0 items-center justify-between lg:order-2">
+          <!-- 书签按钮由 PageBookmark 放到这里，不再浮在内容上 -->
+          <div id="header-tools" class="flex items-center" />
           <template v-if="currentUser">
             <button
               v-if="syncEnabled"
@@ -218,7 +219,7 @@ async function onManualSync() {
                   needsRelogin ? 'bg-orange-500 animate-pulse' : syncDotClass
                 "
               />
-              <span class="sr-only">{{ needsRelogin ? '请重新登录' : statusText }}</span>
+              <span :class="needsRelogin ? 'ml-1.5 text-xs' : 'sr-only'">{{ needsRelogin ? '重新登录' : statusText }}</span>
             </button>
             <span
               class="mr-1 hidden text-sm text-gray-700 sm:inline dark:text-gray-300"
@@ -263,98 +264,33 @@ async function onManualSync() {
           >
             <div i-ph-sun text-lg dark:i-ph-moon />
           </button>
-
-          <button
-            type="button"
-            class="icon-btn lg:hidden"
-            :aria-expanded="showMobileMenu"
-            aria-controls="mobile-menu"
-            @click="showMobileMenu = !showMobileMenu"
-          >
-            <span class="sr-only">{{ showMobileMenu ? '关闭菜单' : '打开菜单' }}</span>
-            <svg
-              class="h-5 w-5"
-              aria-hidden="true"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                fill-rule="evenodd"
-                d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
-                clip-rule="evenodd"
-              />
-            </svg>
-          </button>
         </div>
       </div>
     </nav>
-    <nav aria-label="移动端菜单" class="bg-white shadow-sm dark:bg-gray-900">
-      <!-- Mobile menu -->
-      <ul
-        v-show="showMobileMenu"
-        id="mobile-menu"
-        class="mt-0 w-full flex-col pt-16 text-sm font-medium lg:hidden"
-      >
-        <li
-          v-for="m in menus"
-          :key="m.label"
-          class="block border-b border-gray-100 dark:border-gray-800"
-        >
+    <!-- 手机、平板：底部标签栏，四个入口一点就到 -->
+    <nav
+      v-if="showTabBar"
+      aria-label="底部导航"
+      data-tab-bar
+      class="tab-bar fixed inset-x-0 bottom-0 z-30 border-t border-gray-200/80 bg-white/95 backdrop-blur-md lg:hidden dark:border-gray-800 dark:bg-gray-900/95"
+    >
+      <ul class="grid grid-cols-4 mx-auto h-14 max-w-lg">
+        <li v-for="m in menus" :key="m.label">
           <router-link
-            class="block px-4 py-3 text-gray-900 lg:px-0 lg:py-0 dark:text-white lg:hover:underline"
             :to="m.link"
-            @click="showMobileMenu = false"
+            class="h-full flex flex-col items-center justify-center gap-0.5 text-xs font-medium transition"
+            :class="isActive(m.link) ? 'text-primary-700 dark:text-primary-300' : 'text-gray-500 dark:text-gray-400'"
           >
-            <i class="mr-1 inline-block" :class="m.icon" /> {{ m.label }}
-            <span
-              v-if="m.link === '/' && mistakeCount > 0"
-              class="ml-1 rounded-full bg-red-600 px-1.5 py-0.5 text-xs text-white font-bold"
-              :title="`错词本今天到期 ${mistakeCount} 个（共 ${mistakeTotal} 个）`"
-            >{{ mistakeCount }}</span>
+            <span class="relative">
+              <i class="block text-xl" :class="m.icon" aria-hidden="true" />
+              <span
+                v-if="m.link === '/' && mistakeCount > 0"
+                class="absolute left-3 rounded-full bg-red-600 px-1.5 text-[10px] text-white font-bold leading-4 -top-1"
+                :title="`错词本今天到期 ${mistakeCount} 个（共 ${mistakeTotal} 个）`"
+              >{{ mistakeCount > 99 ? '99+' : mistakeCount }}</span>
+            </span>
+            {{ m.label }}
           </router-link>
-        </li>
-        <!-- 小屏同步状态行：复用桌面端同一 statusText/needsRelogin，过期时显示“请重新登录”，点按走同一 onManualSync 重登分支 -->
-        <li v-if="currentUser && syncEnabled" class="block border-b border-gray-100 dark:border-gray-800">
-          <button
-            type="button"
-            class="block px-4 py-3 text-gray-900 lg:px-0 lg:py-0 dark:text-white lg:hover:underline"
-            :title="
-              needsRelogin
-                ? '点我退出并重新登录，以启用云同步'
-                : errorMsg || '点击立即同步'
-            "
-            @click="onManualSync"
-          >
-            <span
-              class="mr-1 inline-block h-2 w-2 rounded-full"
-              :class="
-                needsRelogin ? 'bg-orange-500 animate-pulse' : syncDotClass
-              "
-            />
-            {{ needsRelogin ? '请重新登录' : statusText }}
-          </button>
-        </li>
-        <li v-if="!currentUser" class="block border-b border-gray-100 dark:border-gray-800">
-          <router-link
-            class="block px-4 py-3 text-gray-900 lg:px-0 lg:py-0 dark:text-white lg:hover:underline"
-            to="/login"
-            @click="showMobileMenu = false"
-          >
-            <i class="i-carbon-login mr-1 inline-block" /> 登录
-          </router-link>
-        </li>
-        <li v-else class="block border-b border-gray-100 dark:border-gray-800">
-          <button
-            type="button"
-            class="block px-4 py-3 text-gray-900 lg:px-0 lg:py-0 dark:text-white lg:hover:underline"
-            :disabled="loggingOut"
-            @click="onLogout"
-          >
-            <i class="i-carbon-logout mr-1 inline-block" /> 退出（{{
-              currentUser
-            }}）
-          </button>
         </li>
       </ul>
     </nav>
@@ -362,6 +298,9 @@ async function onManualSync() {
 </template>
 
 <style scoped>
+.tab-bar {
+  padding-bottom: env(safe-area-inset-bottom);
+}
 @media (max-width: 360px) {
   .logo-prefix {
     display: none;

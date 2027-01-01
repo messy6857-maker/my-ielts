@@ -321,7 +321,7 @@ function switchPassage(index: number) {
             class="btn-ghost shrink-0 px-2.5 py-1.5 text-gray-500 -ml-2.5 dark:text-gray-400"
             @click="handleBack"
           >
-            ← 返回
+            <i class="i-ph-arrow-left" aria-hidden="true" />返回
           </button>
         </MockTopBar>
 
@@ -467,7 +467,7 @@ function switchPassage(index: number) {
             class="border border-gray-300 rounded-lg px-6 py-2 text-sm text-gray-600 dark:border-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
             @click="router.push('/ielts')"
           >
-            ← 返回雅思考试
+            <i class="i-ph-arrow-left" aria-hidden="true" />返回雅思考试
           </button>
           <button
             type="button"

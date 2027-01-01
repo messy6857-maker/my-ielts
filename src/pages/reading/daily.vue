@@ -180,22 +180,10 @@ onUnmounted(() => {
   vocabController?.abort()
 })
 
-// 生词注释：点击展开/收起中文（复用自测卡片的彩色样式）
-const dotColors = [
-  'bg-blue-500',
-  'bg-purple-500',
-  'bg-pink-500',
-  'bg-orange-500',
-  'bg-teal-500',
-  'bg-indigo-500',
-]
+// 生词注释：点击展开/收起中文
+// 生词统一用一种颜色，正文里不花
 const textColors = [
-  'text-blue-600 dark:text-blue-400',
-  'text-purple-600 dark:text-purple-400',
-  'text-pink-600 dark:text-pink-400',
-  'text-orange-600 dark:text-orange-400',
-  'text-teal-600 dark:text-teal-400',
-  'text-indigo-600 dark:text-indigo-400',
+  'text-primary-700 dark:text-primary-300',
 ]
 // 生词送进“我的词表”，之后在背单词里练（阅读页本身不做练习）
 const wordList = useAddToList()
@@ -273,16 +261,6 @@ watch(currentUser, (user) => {
     migrateGuestPageBookmarks(guestId, user)
 }, { flush: 'sync' })
 
-// 右下角阅读索引：点击直接跳到对应文章（词汇阅读 + 热点阅读按顺序编号）
-const readingIndex = computed(() => {
-  const items: { id: string, label: string }[] = []
-  if (myVocabReading.value)
-    items.push({ id: 'reading-vocab', label: '阅读1' })
-  const n = daily.value?.newsReadings.length ?? 0
-  for (let i = 0; i < n; i++)
-    items.push({ id: `reading-news-${i}`, label: `阅读${items.length + 1}` })
-  return items
-})
 // 顶部“今天的内容”目录：每篇文章的标题、词数、预计阅读时间和题数
 function wordCount(text: string) {
   return text.trim()
@@ -325,10 +303,42 @@ function answeredCount(prefix: string, total: number) {
   }
   return n
 }
-function jumpTo(id: string) {
+
+// 一次只显示一篇：没选过时显示第一篇；词汇阅读还在加载时先等它，免得正文中途换掉
+const chosenId = ref('')
+const activeId = computed(() => {
+  if (contents.value.some(c => c.id === chosenId.value))
+    return chosenId.value
+  return vocabLoading.value
+    ? ''
+    : contents.value[0]?.id ?? ''
+})
+watch([selectedDate, currentUser], () => {
+  chosenId.value = ''
+}, { flush: 'sync' })
+const nextArticle = computed(() => {
+  const i = contents.value.findIndex(c => c.id === activeId.value)
+  return i < 0
+    ? undefined
+    : contents.value[i + 1]
+})
+async function openArticle(id: string) {
+  chosenId.value = id
+  await nextTick()
   document
     .getElementById(id)
     ?.scrollIntoView({ behavior: 'instant', block: 'start' })
+}
+// 书签用的文章标识（data-article）：vocab / news-0 / news-1
+const articleKey = (id: string) => id.replace('reading-', '')
+const articleTitles = computed(() => Object.fromEntries(contents.value.map(c => [
+  articleKey(c.id),
+  c.title,
+])))
+function showBookmarkArticle(article: string) {
+  const id = `reading-${article}`
+  if (contents.value.some(c => c.id === id))
+    chosenId.value = id
 }
 
 // 词汇注释：音标 + 朗读
@@ -490,14 +500,14 @@ function paragraphs(passage: string): string[] {
   <p v-if="dailyLoading" class="m-4" role="status">
     正在加载文章…
   </p>
-  <div class="page-narrow pb-20 sm:pb-0">
+  <div class="page-narrow">
     <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
         <h2 class="page-title">
           每日阅读
         </h2>
         <p class="page-desc">
-          每天早上更新：按你昨天学过的单词写的词汇阅读，加上热点新闻精读。
+          每天早上更新：用你昨天学的词写的文章，加上热点新闻。
         </p>
       </div>
       <div v-if="dates.length" class="flex items-center gap-2">
@@ -533,7 +543,7 @@ function paragraphs(passage: string): string[] {
     <template v-else>
       <template v-if="daily">
         <!-- 今天的内容：目录 -->
-        <nav v-if="contents.length" class="mb-8 card p-4 sm:p-5" aria-label="今天的内容" data-daily-contents>
+        <nav v-if="contents.length" class="mb-6 card p-4 sm:p-5" aria-label="今天的内容" data-daily-contents>
           <p class="mb-3 section-label">
             今天的内容 · {{ contents.length }} 篇
           </p>
@@ -541,8 +551,10 @@ function paragraphs(passage: string): string[] {
             <li v-for="c in contents" :key="c.id">
               <button
                 type="button"
-                class="group w-full flex items-center gap-3 rounded-lg px-2 py-2 text-left transition -mx-2 hover:bg-gray-50 dark:hover:bg-gray-700/40"
-                @click="jumpTo(c.id)"
+                class="group w-[calc(100%+1rem)] flex items-center gap-3 rounded-lg px-2 py-2 text-left transition -mx-2"
+                :class="c.id === activeId ? 'bg-primary-50 dark:bg-primary-500/15' : 'hover:bg-gray-50 dark:hover:bg-gray-700/40'"
+                :aria-current="c.id === activeId ? 'true' : undefined"
+                @click="openArticle(c.id)"
               >
                 <span class="tile h-9 w-9 rounded-lg text-lg" :class="c.kind === 'vocab' ? 'tile-blue' : 'tile-amber'" aria-hidden="true">
                   <i :class="c.kind === 'vocab' ? 'i-ph-book-open-text-duotone' : 'i-ph-newspaper-duotone'" />
@@ -553,28 +565,22 @@ function paragraphs(passage: string): string[] {
                     {{ c.kind === 'vocab' ? '词汇阅读' : '热点阅读' }} · {{ c.words }} 词 · 约 {{ c.minutes }} 分钟<template v-if="c.questions"> · {{ c.questions }} 道题</template>
                   </span>
                 </span>
-                <i class="i-ph-arrow-down shrink-0 text-gray-300 transition dark:text-gray-600 group-hover:text-primary-500" aria-hidden="true" />
+                <span v-if="c.id === activeId" class="shrink-0 text-xs text-primary-700 font-medium dark:text-primary-300">正在看</span>
+                <i v-else class="i-ph-caret-right shrink-0 text-gray-300 transition dark:text-gray-600 group-hover:text-primary-500" aria-hidden="true" />
               </button>
             </li>
           </ul>
         </nav>
 
         <!-- 第一部分：词汇阅读（按账号个性化；游客不显示） -->
-        <section v-if="myVocabReading" class="mb-8">
-          <h3 class="mb-4 flex items-center gap-2 text-lg text-gray-900 font-bold dark:text-white">
-            <span class="tile h-8 w-8 tile-blue text-lg" aria-hidden="true"><i class="i-ph-book-open-text-duotone" /></span>
-            词汇阅读
-            <span
-              class="text-sm text-gray-500 font-normal dark:text-gray-400"
-            >基于你昨天学过的单词</span>
-          </h3>
+        <section v-if="myVocabReading" v-show="activeId === 'reading-vocab'" class="mb-8">
           <article
             id="reading-vocab"
             class="scroll-mt-20 card p-5 sm:p-8"
           >
-            <h4 class="article-title mb-2">
+            <h3 class="article-title mb-2">
               {{ myVocabReading.title }}
-            </h4>
+            </h3>
             <p class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-400 dark:text-gray-500">
               <span class="inline-flex items-center gap-1"><i class="i-ph-clock" aria-hidden="true" />约 {{ readMinutes(myVocabReading.passage) }} 分钟</span>
               <span>{{ wordCount(myVocabReading.passage) }} 词</span>
@@ -638,13 +644,9 @@ function paragraphs(passage: string): string[] {
                   :key="i"
                   class="rounded-lg bg-white px-3 py-2 text-sm ring-1 ring-gray-100 dark:bg-gray-800 dark:ring-gray-700/60"
                 >
-                  <span
-                    class="mr-1.5 inline-block h-2 w-2 rounded-full"
-                    :class="dotColors[i % dotColors.length]"
-                  />
                   <button
                     class="font-bold underline underline-offset-2 decoration-dotted"
-                    :class="textColors[i % textColors.length]"
+                    :class="textColors[0]"
                     @click="toggleNote(`${selectedDate}-vocab-${i}`)"
                   >
                     {{ n.word }}
@@ -756,7 +758,7 @@ function paragraphs(passage: string): string[] {
         <!-- 登录用户本日暂无词汇阅读 -->
         <section v-else-if="currentUser" class="mb-8">
           <div
-            class="border border-gray-300 rounded-xl border-dashed bg-white/60 p-6 text-center dark:border-gray-700 dark:bg-gray-800/40"
+            class="border border-gray-300 rounded-xl border-dashed bg-white/60 px-4 py-2.5 text-center dark:border-gray-700 dark:bg-gray-800/40"
           >
             <p class="text-sm text-gray-500 dark:text-gray-400">
               <i class="i-ph-book-open-text-duotone mr-1 inline-block align-[-2px] text-primary-500" aria-hidden="true" />本日暂无词汇阅读
@@ -766,7 +768,7 @@ function paragraphs(passage: string): string[] {
         <!-- 游客提示：登录后可看个性化词汇阅读 -->
         <section v-else-if="!currentUser" class="mb-8">
           <div
-            class="border border-gray-300 rounded-xl border-dashed bg-white/60 p-6 text-center dark:border-gray-700 dark:bg-gray-800/40"
+            class="border border-gray-300 rounded-xl border-dashed bg-white/60 px-4 py-2.5 text-center dark:border-gray-700 dark:bg-gray-800/40"
           >
             <p class="text-sm text-gray-500 dark:text-gray-400">
               <i class="i-ph-book-open-text-duotone mr-1 inline-block align-[-2px] text-primary-500" aria-hidden="true" />词汇阅读是按你的学词记录个性化生成的，
@@ -782,23 +784,17 @@ function paragraphs(passage: string): string[] {
         </section>
 
         <!-- 第二部分：热点阅读 -->
-        <section v-if="daily.newsReadings.length" class="mb-8">
-          <h3 class="mb-4 flex items-center gap-2 text-lg text-gray-900 font-bold dark:text-white">
-            <span class="tile h-8 w-8 tile-amber text-lg" aria-hidden="true"><i class="i-ph-newspaper-duotone" /></span>
-            热点阅读
-            <span
-              class="text-sm text-gray-500 font-normal dark:text-gray-400"
-            >{{ daily.newsReadings.length }} 篇</span>
-          </h3>
+        <section v-if="daily.newsReadings.length">
           <article
             v-for="(art, ai) in daily.newsReadings"
+            v-show="activeId === `reading-news-${ai}`"
             :id="`reading-news-${ai}`"
             :key="ai"
             class="mb-6 scroll-mt-20 card p-5 sm:p-8"
           >
-            <h4 class="article-title mb-2">
+            <h3 class="article-title mb-2">
               {{ art.title }}
-            </h4>
+            </h3>
             <p class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-400 dark:text-gray-500">
               <span class="inline-flex items-center gap-1"><i class="i-ph-clock" aria-hidden="true" />约 {{ readMinutes(art.passage) }} 分钟</span>
               <span>{{ wordCount(art.passage) }} 词</span>
@@ -861,13 +857,9 @@ function paragraphs(passage: string): string[] {
               </p>
               <ul class="grid gap-2 sm:grid-cols-2">
                 <li v-for="(n, i) in art.notes" :key="i" class="rounded-lg bg-white px-3 py-2 text-sm ring-1 ring-gray-100 dark:bg-gray-800 dark:ring-gray-700/60">
-                  <span
-                    class="mr-1.5 inline-block h-2 w-2 rounded-full"
-                    :class="dotColors[i % dotColors.length]"
-                  />
                   <button
                     class="font-bold underline underline-offset-2 decoration-dotted"
-                    :class="textColors[i % textColors.length]"
+                    :class="textColors[0]"
                     @click="toggleNote(`${selectedDate}-news${ai}-${i}`)"
                   >
                     {{ n.word }}
@@ -948,6 +940,16 @@ function paragraphs(passage: string): string[] {
             </div>
           </article>
         </section>
+        <button
+          v-if="nextArticle"
+          type="button"
+          class="mb-6 w-full btn-secondary justify-between gap-3 px-4 py-3 text-left"
+          data-next-article
+          @click="openArticle(nextArticle.id)"
+        >
+          <span class="min-w-0"><span class="block text-xs text-gray-500 font-normal dark:text-gray-400">下一篇</span><span class="block truncate">{{ nextArticle.title }}</span></span>
+          <i class="i-ph-arrow-right shrink-0" aria-hidden="true" />
+        </button>
         <!-- 这里只读文章；想练雅思真题的题型去限时模考 -->
         <p class="mb-8 flex flex-wrap items-center justify-center gap-x-1 rounded-xl bg-primary-50/60 px-4 py-3 text-center text-sm text-gray-600 dark:bg-primary-500/10 dark:text-gray-300" data-exam-hint>
           <i class="i-ph-sparkle-duotone text-base text-primary-500" aria-hidden="true" />生词点“＋ 词表”加进我的词表，在背单词里练。想练雅思真题的题型？
@@ -958,29 +960,16 @@ function paragraphs(passage: string): string[] {
       </template>
     </template>
 
-    <!-- 右下角：书签贴着阅读索引（自适应，有几个 pill 就顶上去） -->
-    <nav
-      class="fixed inset-x-0 bottom-0 z-40 flex flex-row items-end justify-end gap-2 border-t border-gray-200 bg-white/90 px-3 py-2 backdrop-blur sm:inset-x-auto sm:bottom-6 sm:right-6 sm:flex-col sm:border-0 dark:border-gray-700 dark:bg-gray-900/90 sm:bg-transparent sm:p-0 sm:backdrop-blur-none sm:dark:bg-transparent"
-      aria-label="书签与阅读目录"
-    >
-      <PageBookmark
-        inline
-        :scope="JSON.stringify([selectedDate, currentUser ?? guestId])"
-        :content-key="daily ? selectedDate : ''"
-        :add-disabled="!daily"
-      />
-      <template v-if="readingIndex.length > 1">
-        <button
-          v-for="item in readingIndex"
-          :key="item.id"
-          type="button"
-          class="border border-gray-200 rounded-full bg-white/90 px-3.5 py-1.5 text-xs text-gray-600 font-medium shadow-md backdrop-blur transition-colors dark:border-gray-700 hover:border-primary-300 dark:bg-gray-800/90 hover:bg-primary-50 dark:text-gray-300 hover:text-primary-700 dark:hover:border-primary-500/60 dark:hover:bg-primary-500/15 dark:hover:text-primary-300"
-          @click="jumpTo(item.id)"
-        >
-          {{ item.label }}
-        </button>
-      </template>
-    </nav>
+    <!-- 书签按钮在页头 -->
+    <PageBookmark
+      inline
+      :scope="JSON.stringify([selectedDate, currentUser ?? guestId])"
+      :content-key="daily ? `${selectedDate}|${activeId}` : ''"
+      :add-disabled="!daily || !activeId"
+      :article="activeId ? articleKey(activeId) : undefined"
+      :article-titles="articleTitles"
+      :before-jump="showBookmarkArticle"
+    />
 
     <!-- 点词查义 / 选中翻译：单词旁边的浮动卡片 -->
     <div

@@ -296,7 +296,7 @@ function scoreColor(s: number): string {
         class="mb-4 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-800"
         @click="backHome"
       >
-        ← 返回选题
+        <i class="i-ph-arrow-left" aria-hidden="true" />返回选题
       </button>
 
       <div class="lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">
@@ -432,7 +432,7 @@ function scoreColor(s: number): string {
         class="mb-4 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-800"
         @click="backHome"
       >
-        ← 返回
+        <i class="i-ph-arrow-left" aria-hidden="true" />返回
       </button>
 
       <div

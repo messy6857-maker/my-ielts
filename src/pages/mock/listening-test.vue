@@ -552,7 +552,7 @@ async function fetchTranscript() {
             class="border border-gray-300 rounded-lg px-6 py-2 text-sm text-gray-600 dark:border-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
             @click="router.push('/ielts')"
           >
-            ← 返回雅思考试
+            <i class="i-ph-arrow-left" aria-hidden="true" />返回雅思考试
           </button>
           <button
             type="button"

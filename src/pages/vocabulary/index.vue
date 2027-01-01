@@ -475,6 +475,16 @@ function copyAllError() {
   }
   navigator.clipboard.writeText(errorWords.join('\n\n'))
 }
+
+// 手机上每个词只显示单词和释义，点一下那一行再展开例句和拓展（桌面表格本来就全部显示）
+const openRows = ref(new Set())
+function toggleRow(event, id) {
+  if (isTrainingModel.value || event.target.closest('a, input, .wt-play'))
+    return
+  if (openRows.value.has(id))
+    openRows.value.delete(id)
+  else openRows.value.add(id)
+}
 </script>
 
 <template>
@@ -611,15 +621,12 @@ function copyAllError() {
         </div>
       </div>
       <!-- Table -->
-      <p class="mt-4 flex items-center gap-1 text-xs text-gray-400 sm:hidden">
-        <i class="i-ph-hand-swipe-left inline-block" aria-hidden="true" />表格可左右滑动，查看例句和拓展
-      </p>
-      <div class="mt-2 flex flex-col sm:mt-6">
+      <div class="mt-4 flex flex-col sm:mt-6">
         <div class="overflow-x-auto rounded-lg">
           <div class="inline-block min-w-full align-middle">
             <div class="ring-1 ring-gray-200 sm:rounded-lg dark:ring-gray-700">
               <table
-                class="min-w-[620px] w-full divide-y divide-gray-200 dark:divide-gray-700"
+                class="word-table w-full sm:min-w-[620px] divide-y divide-gray-200 dark:divide-gray-700"
               >
                 <thead class="bg-gray-50 dark:bg-gray-900/50">
                   <tr>
@@ -661,7 +668,7 @@ function copyAllError() {
                   </tr>
                 </thead>
                 <tbody class="bg-white dark:bg-gray-800">
-                  <tr class="bg-primary-50/60 dark:bg-primary-500/10">
+                  <tr class="wt-head bg-primary-50/60 dark:bg-primary-500/10">
                     <td
                       colspan="7"
                       class="px-3 py-4 text-sm text-gray-900 font-normal sm:px-4 sm:py-5 dark:text-white"
@@ -710,13 +717,16 @@ function copyAllError() {
                       :class="{
                         'bg-gray-50 dark:bg-gray-900/30': item.id % 2 === 0,
                         [`group-color-${i % 15}`]: true,
+                        'wt-open': openRows.has(item.id),
+                        'wt-train': isTrainingModel,
                       }"
                       class="text-sm text-gray-900 dark:text-white"
+                      @click="toggleRow($event, item.id)"
                     >
-                      <td class="px-2 py-3 text-gray-400 sm:p-4">
+                      <td class="wt-idx px-2 py-3 text-gray-400 sm:p-4">
                         {{ item.id }}
                       </td>
-                      <td>
+                      <td class="wt-play">
                         <i
                           class="i-ph-speaker-simple-high-bold inline-block cursor-pointer"
                           @click="
@@ -787,7 +797,7 @@ function copyAllError() {
                           该词有多个旧答案未选，请到拼写练习选择保留哪一个。
                         </div>
                       </td>
-                      <td class="group relative whitespace-nowrap px-2 py-3 font-medium sm:p-4">
+                      <td class="wt-word group relative whitespace-nowrap px-2 py-3 font-medium sm:p-4">
                         <div
                           v-if="
                             !isTrainingModel
@@ -816,16 +826,25 @@ function copyAllError() {
                           </div>
                         </div>
                       </td>
-                      <td style="font-style: italic; font-family: times">
+                      <td class="wt-pos" style="font-style: italic; font-family: times">
                         {{ item.pos }}
                       </td>
-                      <td class="min-w-[7.5rem] px-2 py-3 sm:whitespace-nowrap sm:p-4">
+                      <td class="wt-mean px-2 py-3 sm:min-w-[7.5rem] sm:whitespace-nowrap sm:p-4">
                         {{ isShowMeaning ? item.meaning : "" }}
+                        <button
+                          v-if="!isTrainingModel"
+                          type="button"
+                          class="float-right px-1 text-gray-400 sm:hidden"
+                          :aria-expanded="openRows.has(item.id)"
+                          :aria-label="`${item.word[0]} 的例句和拓展`"
+                        >
+                          <i class="block transition" :class="openRows.has(item.id) ? 'i-ph-caret-up' : 'i-ph-caret-down'" aria-hidden="true" />
+                        </button>
                       </td>
-                      <td class="min-w-[14rem] px-2 py-3 text-gray-600 sm:p-4 dark:text-gray-300">
+                      <td class="wt-more wt-fold px-2 py-3 text-gray-600 sm:min-w-[14rem] sm:p-4 dark:text-gray-300">
                         {{ isTrainingModel ? "" : item.example }}
                       </td>
-                      <td class="px-2 py-3 text-gray-600 sm:p-4 dark:text-gray-300">
+                      <td :class="{ 'wt-empty': !item.extra || item.extra === '-' }" class="wt-extra wt-fold px-2 py-3 text-gray-600 sm:p-4 dark:text-gray-300">
                         {{ isTrainingModel ? "" : item.extra }}
                       </td>
                     </tr>

@@ -83,6 +83,13 @@ describe('页面位置书签（多个）', () => {
     expect(addPageBookmark('/vocabulary', 800)).toBeNull()
     expect(getPageBookmarks('/vocabulary')).toHaveLength(1)
   })
+  it('每日阅读一次只显示一篇：两篇里滚动位置相同不算重复，按文章顺序排', () => {
+    expect(addPageBookmark('/reading/daily:x', 1200, undefined, 'news-1')).toBeTruthy()
+    expect(addPageBookmark('/reading/daily:x', 1200, undefined, 'news-0')).toBeTruthy()
+    expect(addPageBookmark('/reading/daily:x', 1210, undefined, 'news-0')).toBeNull()
+    reloadPageBookmarks()
+    expect(getPageBookmarks('/reading/daily:x').map(b => b.article)).toEqual(['news-0', 'news-1'])
+  })
   it('l2：锚点段落找不到了回退到记录时的 y，而不是不跳', () => {
     const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
     addPageBookmark('/reading/daily', 1200, { article: 'news-0', paragraph: 0, offset: 30 })
@@ -231,7 +238,7 @@ describe('「＋ 书签」按钮（文章未加载时禁用，L1）', () => {
   })
 })
 
-describe('回到顶部按钮（与书签同一列右下角）', () => {
+describe('回到顶部按钮（右下角）', () => {
   async function mountBookmark() {
     const router = createRouter({
       history: createMemoryHistory(),
@@ -277,15 +284,18 @@ describe('回到顶部按钮（与书签同一列右下角）', () => {
     wrapper.unmount()
   })
 
-  it('按钮在书签列的最下面（右下角），书签增减不影响它的位置', async () => {
+  it('书签收在面板里，点开才显示；右下角只有回到顶部', async () => {
     const wrapper = await mountBookmark()
     setScrollY(800)
     await wrapper.vm.$nextTick()
     addPageBookmark('/grammar', 1200)
     await wrapper.vm.$nextTick()
-    const buttons = wrapper.findAll('button')
-    const last = buttons[buttons.length - 1]
-    expect(last.attributes('aria-label')).toBe('回到顶部')
+    const panel = wrapper.find('[data-bookmark-panel]')
+    expect((panel.element as HTMLElement).style.display).toBe('none')
+    await wrapper.find('[data-bookmark-toggle]').trigger('click')
+    expect((panel.element as HTMLElement).style.display).toBe('')
+    expect(panel.find('[aria-label="回到书签 1"]').exists()).toBe(true)
+    expect(panel.find('[aria-label="回到顶部"]').exists()).toBe(false)
     wrapper.unmount()
   })
 })

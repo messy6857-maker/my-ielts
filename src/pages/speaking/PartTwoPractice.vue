@@ -109,7 +109,7 @@ onUnmounted(() => {
       class="mb-4 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-800"
       @click="goBack"
     >
-      ← 返回卡片列表
+      <i class="i-ph-arrow-left" aria-hidden="true" />返回卡片列表
     </button>
 
     <!-- Cue card -->
