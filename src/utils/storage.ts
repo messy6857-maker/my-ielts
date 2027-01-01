@@ -20,6 +20,8 @@ let batchSource: 'local' | 'remote' | null = null
 // 跨文件残留的旧下限带进 fake 时间的用例；生产中首写前存储未被清过，语义相同。
 const CLOCK_FLOOR_KEY = 'myielts_clock_floor_v1'
 let clock: number | null = null
+/** 批量写入期间下限有变化、还没存到 localStorage */
+let clockUnsaved = false
 function currentClockFloor(): number {
   clock ??= 0
   try {
@@ -129,22 +131,25 @@ const legacyBases = [
   'study_time_v1',
   'stats_attempts_v1',
 ]
+// 每次同步要对全部记录各判一次：用集合查，不在每次调用时重新拼数组
+const collectionBaseSet = new Set(collectionBases)
+const wholeBaseSet = new Set([
+  ...collectionBases,
+  ...scalarBases,
+  ...legacyBases,
+])
 export function isStudyBase(base: string): boolean {
   const [table, suffix, extra] = base.split('__entry_')
   return (
     extra === undefined
     && ((suffix !== undefined
-      && collectionBases.includes(table)
+      && collectionBaseSet.has(table)
       && /^(?:[a-f\d]{4})+$/i.test(suffix))
     || (suffix === undefined
-      && [
-        ...collectionBases,
-        ...scalarBases,
-        ...legacyBases,
-      ].includes(base))
-      || /^study_time_v1_[a-z\d-]+$/i.test(base)
-      || /^aigrade_(?:speaking_)?v1_(?:[a-z\d]+_)?-?[a-z\d]+$/i.test(base)
-      || /^aigrade_v2_[a-z\d]+$/i.test(base))
+      && wholeBaseSet.has(base))
+    || /^study_time_v1_[a-z\d-]+$/i.test(base)
+    || /^aigrade_(?:speaking_)?v1_(?:[a-z\d]+_)?-?[a-z\d]+$/i.test(base)
+    || /^aigrade_v2_[a-z\d]+$/i.test(base))
   )
 }
 export function accountPrefix(user: string | null) {
@@ -183,12 +188,12 @@ export function encodeId(id: string) {
     .join('')
 }
 export function decodeId(id: string) {
-  return /^(?:[a-f\d]{4})+$/i.test(id)
-    ? id
-        .match(/.{4}/g)!
-        .map(x => String.fromCharCode(Number.parseInt(x, 16)))
-        .join('')
-    : null
+  if (!/^(?:[a-f\d]{4})+$/i.test(id))
+    return null
+  let out = ''
+  for (let i = 0; i < id.length; i += 4)
+    out += String.fromCharCode(Number.parseInt(id.slice(i, i + 4), 16))
+  return out
 }
 export function isEnvelope(value: unknown): value is Envelope {
   const e = value as Envelope | null
@@ -267,10 +272,16 @@ export function batchStorage<T>(work: () => T): T {
     return work()
   }
   finally {
-    if (--batchDepth === 0 && batchSource) {
-      const source = batchSource
-      batchSource = null
-      notifyStorage('', source)
+    if (--batchDepth === 0) {
+      if (clockUnsaved) {
+        clockUnsaved = false
+        persistClock(clock ?? 0)
+      }
+      if (batchSource) {
+        const source = batchSource
+        batchSource = null
+        notifyStorage('', source)
+      }
     }
   }
 }
@@ -281,9 +292,17 @@ export function saveEnvelope(
 ) {
   try {
     localStorage.setItem(key, JSON.stringify(e))
-    clock = Math.max(currentClockFloor(), e.stamp[0])
-    persistClock(clock)
-    storageFailures.value = storageFailures.value.filter(k => k !== key)
+    if (batchDepth) {
+      // 一批可能有几千条：时间戳下限在批末统一存一次（批是同步跑完的，中途不会被打断）
+      clock = Math.max(clock ?? currentClockFloor(), e.stamp[0])
+      clockUnsaved = true
+    }
+    else {
+      clock = Math.max(currentClockFloor(), e.stamp[0])
+      persistClock(clock)
+    }
+    if (storageFailures.value.includes(key))
+      storageFailures.value = storageFailures.value.filter(k => k !== key)
     notifyStorage(key, source)
     return true
   }
@@ -517,28 +536,28 @@ export function readRecords<T>(
   const prefix = `${key}__entry_`
   const records: Record<string, T> = Object.create(null)
   const retirementCache = new Map<string, any>()
-  for (const storedKey of Object.keys(localStorage)) {
+  const storedKeys = Object.keys(localStorage)
+  // 没有任何删除存档时（多数账号），不用逐条去查“是不是已删除”
+  const archivePrefix = `${accountKey('deletion_archive_v3', user)}__entry_`
+  const hasArchive = storedKeys.some(k => k.startsWith(archivePrefix))
+  for (const storedKey of storedKeys) {
     if (!storedKey.startsWith(prefix))
       continue
     const id = decodeId(storedKey.slice(prefix.length))
     if (id === null)
       continue
     const raw = localStorage.getItem(storedKey)
-    if (raw) {
-      try {
-        if (retiredEntry(storedKey, envelope(raw).stamp, user, retirementCache))
-          continue
-      }
-      catch {}
+    if (!raw)
+      continue
+    try {
+      const e = envelope(raw)
+      if (e.deleted || e.value === undefined)
+        continue
+      if (hasArchive && retiredEntry(storedKey, e.stamp, user, retirementCache))
+        continue
+      records[id] = e.value as T
     }
-    if (raw) {
-      try {
-        const e = envelope(raw)
-        if (!e.deleted && e.value !== undefined)
-          records[id] = e.value as T
-      }
-      catch {}
-    }
+    catch {}
   }
   return records
 }

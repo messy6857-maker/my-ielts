@@ -301,7 +301,7 @@ function tokenClass(t: DiffToken): string {
         去登录
       </button>
       <button
-        v-else-if="aiError.includes('API Key')"
+        v-else-if="aiError.includes('设置页')"
         class="ml-2 btn-primary px-3 py-1 text-xs"
         @click="$router.push('/settings')"
       >

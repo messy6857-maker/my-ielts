@@ -1,10 +1,10 @@
 function decodeId(encoded) {
-  return /^(?:[a-f\d]{4})+$/i.test(encoded || '')
-    ? encoded
-        .match(/.{4}/g)
-        .map(x => String.fromCharCode(Number.parseInt(x, 16)))
-        .join('')
-    : ''
+  if (!/^(?:[a-f\d]{4})+$/i.test(encoded || ''))
+    return ''
+  let out = ''
+  for (let i = 0; i < encoded.length; i += 4)
+    out += String.fromCharCode(Number.parseInt(encoded.slice(i, i + 4), 16))
+  return out
 }
 function dayNumber(date) {
   const m = String(date).match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)

@@ -525,6 +525,22 @@ export interface AIGradeResult {
   /** 改写后的文章全文（新版才有） */
   rewritten?: string
 }
+/** AI 服务商拒绝请求时的中文说明：写清是哪边的问题、下一步怎么做 */
+export function aiUpstreamErrorMessage(status: number): string {
+  if (status === 401)
+    return 'API Key 无效或已过期，请去设置页检查 Key 是否正确'
+  if (status === 402)
+    return 'AI 服务商提示余额不足，请充值，或在设置页换一个服务商'
+  if (status === 403)
+    return '这个 API Key 没有权限使用所选模型，请去设置页换模型或检查 Key'
+  if (status === 404)
+    return 'AI 服务商找不到这个模型或地址，请去设置页检查 API 地址和模型'
+  if (status === 429)
+    return 'AI 服务商限制了请求（请求太频繁，或账户额度用完），请等一分钟再试；还不行就去服务商后台看余额'
+  if (status >= 500)
+    return 'AI 服务商暂时出错了，请过几分钟再试'
+  return `AI 服务商没有接受这次请求（${status}），请去设置页检查模型和 API 地址`
+}
 async function callChatApi(
   settings: AISettings,
   system: string,
@@ -580,12 +596,10 @@ async function callChatApi(
   }
   // 401 可能是登录过期，也可能是用户的 API Key 无效（后端透传 Hive 的 401）
   // 后端 auth 中间件返回的 message 是"登录已过期"，透传的是"AI 接口返回 401"
-  if (res.status === 401) {
-    const msg = body?.message || ''
-    if (msg.includes('AI 接口返回'))
-      throw new Error('API Key 无效或已过期，请去设置页检查 Key 是否正确')
+  if (!res.ok && String(body?.message ?? '').includes('AI 接口返回'))
+    throw new Error(aiUpstreamErrorMessage(res.status))
+  if (res.status === 401)
     throw new Error('登录已过期，请重新登录')
-  }
   if (res.status === 403)
     throw new Error(body?.message || '无权限使用 AI 功能')
   if (!res.ok || !body?.ok)
@@ -704,7 +718,7 @@ export async function gradeEssayWithAI(
   const raw = await callChatApi(settings, system, user, signal)
   let parsed: AIGradeResult
   try {
-    parsed = JSON.parse(extractJson(raw))
+    parsed = numericScores(JSON.parse(extractJson(raw)))
   }
   catch {
     throw new Error('AI 返回格式异常，请重试')
@@ -739,6 +753,17 @@ export function normalizeTask2Grade(parsed: AIGradeResult): AIGradeResult {
   if (a && a.tr !== undefined && a.ta === undefined) {
     a.ta = a.tr
     delete a.tr
+  }
+  return parsed
+}
+/** 有的模型把分数写成字符串（"6.5"）：纯数字的转成数字，其余原样留给校验去拦 */
+export function numericScores<T>(parsed: T): T {
+  const s = (parsed as { scores?: Record<string, unknown> } | null)?.scores
+  if (s && typeof s === 'object') {
+    for (const [k, v] of Object.entries(s)) {
+      if (typeof v === 'string' && /^\s*\d(?:\.\d+)?\s*$/.test(v))
+        s[k] = Number(v)
+    }
   }
   return parsed
 }
@@ -993,7 +1018,7 @@ export async function gradeSpeakingWithAI(
   const raw = await callChatApi(settings, SPEAKING_SYSTEM_PROMPT, user, signal)
   let parsed: AISpeakingResult
   try {
-    parsed = JSON.parse(extractJson(raw))
+    parsed = numericScores(JSON.parse(extractJson(raw)))
   }
   catch {
     throw new Error('AI 返回格式异常，请重试')

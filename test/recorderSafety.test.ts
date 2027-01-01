@@ -139,7 +139,7 @@ it('surfaces transcription errors while retaining the recording', async () => {
   const r = make()
   await r.start()
   recognizer.onerror({ error: 'network' })
-  expect(r.error.value).toContain('network')
+  expect(r.error.value).toContain('Edge')
   expect(r.isRecording.value).toBe(true)
 })
 it('onend restart 抛错后不进入“健康却永久停摆”：延迟重试仍失败则明确降级', async () => {
