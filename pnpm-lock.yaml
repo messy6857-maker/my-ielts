@@ -61,6 +61,9 @@ devDependencies:
   lint-staged:
     specifier: ^13.2.2
     version: 13.2.2
+  playwright-core:
+    specifier: 1.63.0
+    version: 1.63.0
   pnpm:
     specifier: ^8.6.0
     version: 8.6.10
@@ -7526,6 +7529,12 @@ packages:
       confbox: 0.3.2
       exsolve: 1.2.0
       pathe: 2.0.3
+    dev: true
+
+  /playwright-core@1.63.0:
+    resolution: {integrity: sha512-rYCsBF/M5HjUch52bbtVONEFjv6Xu8sm8h72dNlR5bzIE1fvC/bxgspzkjSfU+MweEMmPM8KJebG6nnyxo5mCg==}
+    engines: {node: '>=20'}
+    hasBin: true
     dev: true
 
   /plist@3.1.1:
