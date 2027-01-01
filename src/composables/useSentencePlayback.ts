@@ -8,6 +8,24 @@ import { speechLanguage } from './useAudioGroup'
 // 只有确认音频里没有这一句时才用浏览器朗读兜底。播放状态（哪一句在读、出错提示）
 // 写回页面传进来的 ref。
 
+/** 短于这个时长（秒）的片段单独播几乎听不清 */
+export const MIN_SENTENCE_SECONDS = 0.45
+
+/**
+ * 点读一句时实际播放的起止时间。个别“句子”只有一个几乎连读进下一句的词（如 “Oh.”），
+ * 单独播只有一声短响：接着播到下一句结尾。下一句没有原音时只播自己。
+ */
+export function sentencePlayRange(
+  timing: SentenceTiming,
+  next: SentenceTiming | undefined,
+): { start: number, end: number } {
+  const start = timing[0]!
+  const end = timing[1]!
+  if (end - start < MIN_SENTENCE_SECONDS && prefersOriginalAudio(next) && next![0]! - end < 1)
+    return { start, end: next![1]! }
+  return { start, end }
+}
+
 export function useSentencePlayback(options: {
   sentences: ComputedRef<string[]>
   sentenceEntries: ComputedRef<Array<{ text: string }>>
@@ -225,7 +243,8 @@ export function useSentencePlayback(options: {
     // tts/skip 下与旧内联逻辑逐项一致；未知状态默认不播，fail-closed）。
     // ok/weak：一律原音。仅 status=tts（对齐确认音频中无此句）才朗读兜底。
     if (prefersOriginalAudio(timing)) {
-      playOriginalSentence(idx, timing![0]!, timing![1]!)
+      const range = sentencePlayRange(timing!, sentenceTiming(idx + 1))
+      playOriginalSentence(idx, range.start, range.end)
       return
     }
     if (!shouldUseTtsFallback(timing))

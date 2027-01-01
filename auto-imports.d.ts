@@ -19,6 +19,7 @@ declare global {
   const MAX_PASSWORD_BYTES: typeof import('./src/composables/useAuth').MAX_PASSWORD_BYTES
   const MEDIA_BASE: typeof import('./src/composables/useAudio').MEDIA_BASE
   const MIN_NEW_PASSWORD_LENGTH: typeof import('./src/composables/useAuth').MIN_NEW_PASSWORD_LENGTH
+  const MIN_SENTENCE_SECONDS: typeof import('./src/composables/useSentencePlayback').MIN_SENTENCE_SECONDS
   const MISTAKE_MODULE_LABEL: typeof import('./src/composables/useStudyData').MISTAKE_MODULE_LABEL
   const MODEL_STRENGTH_LABELS: typeof import('./src/composables/useAISettings').MODEL_STRENGTH_LABELS
   const PROGRESS_MODULE_LABEL: typeof import('./src/composables/useStudyData').PROGRESS_MODULE_LABEL
@@ -32,6 +33,7 @@ declare global {
   const adoptLegacyGuestPageBookmarks: typeof import('./src/composables/usePageBookmark').adoptLegacyGuestPageBookmarks
   const aiSettingsKey: typeof import('./src/composables/useAISettings').aiSettingsKey
   const aiSettingsState: typeof import('./src/composables/useAISettings').aiSettingsState
+  const aiUpstreamErrorMessage: typeof import('./src/composables/useAISettings').aiUpstreamErrorMessage
   const alertDialog: typeof import('./src/composables/useDialog').alertDialog
   const apiLogin: typeof import('./src/composables/syncClient').apiLogin
   const apiPull: typeof import('./src/composables/syncClient').apiPull
@@ -164,6 +166,7 @@ declare global {
   const normalizeBaseUrl: typeof import('./src/composables/useAISettings').normalizeBaseUrl
   const normalizeTask2Grade: typeof import('./src/composables/useAISettings').normalizeTask2Grade
   const nsKey: typeof import('./src/composables/useStudyData').nsKey
+  const numericScores: typeof import('./src/composables/useAISettings').numericScores
   const onActivated: typeof import('vue').onActivated
   const onBeforeLogout: typeof import('./src/composables/useAuth').onBeforeLogout
   const onBeforeMount: typeof import('vue').onBeforeMount
@@ -232,12 +235,14 @@ declare global {
   const roundHalf: typeof import('./src/composables/useAISettings').roundHalf
   const saveAISettings: typeof import('./src/composables/useAISettings').saveAISettings
   const saveMockRecord: typeof import('./src/composables/useMockHistory').saveMockRecord
+  const sentencePlayRange: typeof import('./src/composables/useSentencePlayback').sentencePlayRange
   const setAuthPendingPush: typeof import('./src/composables/syncClient').setAuthPendingPush
   const setToken: typeof import('./src/composables/syncClient').setToken
   const settleDialog: typeof import('./src/composables/useDialog').settleDialog
   const shallowReactive: typeof import('vue').shallowReactive
   const shallowReadonly: typeof import('vue').shallowReadonly
   const shallowRef: typeof import('vue').shallowRef
+  const speechErrorMessage: typeof import('./src/composables/useRecorder').speechErrorMessage
   const speechLanguage: typeof import('./src/composables/useAudioGroup').speechLanguage
   const startAppUpdateWatch: typeof import('./src/composables/useAppUpdate').startAppUpdateWatch
   const stopAllAudio: typeof import('./src/composables/useSingleAudio').stopAllAudio
@@ -582,6 +587,7 @@ declare module 'vue' {
     readonly MAX_PASSWORD_BYTES: UnwrapRef<typeof import('./src/composables/useAuth')['MAX_PASSWORD_BYTES']>
     readonly MEDIA_BASE: UnwrapRef<typeof import('./src/composables/useAudio')['MEDIA_BASE']>
     readonly MIN_NEW_PASSWORD_LENGTH: UnwrapRef<typeof import('./src/composables/useAuth')['MIN_NEW_PASSWORD_LENGTH']>
+    readonly MIN_SENTENCE_SECONDS: UnwrapRef<typeof import('./src/composables/useSentencePlayback')['MIN_SENTENCE_SECONDS']>
     readonly MISTAKE_MODULE_LABEL: UnwrapRef<typeof import('./src/composables/useStudyData')['MISTAKE_MODULE_LABEL']>
     readonly MODEL_STRENGTH_LABELS: UnwrapRef<typeof import('./src/composables/useAISettings')['MODEL_STRENGTH_LABELS']>
     readonly PROGRESS_MODULE_LABEL: UnwrapRef<typeof import('./src/composables/useStudyData')['PROGRESS_MODULE_LABEL']>
@@ -595,6 +601,7 @@ declare module 'vue' {
     readonly adoptLegacyGuestPageBookmarks: UnwrapRef<typeof import('./src/composables/usePageBookmark')['adoptLegacyGuestPageBookmarks']>
     readonly aiSettingsKey: UnwrapRef<typeof import('./src/composables/useAISettings')['aiSettingsKey']>
     readonly aiSettingsState: UnwrapRef<typeof import('./src/composables/useAISettings')['aiSettingsState']>
+    readonly aiUpstreamErrorMessage: UnwrapRef<typeof import('./src/composables/useAISettings')['aiUpstreamErrorMessage']>
     readonly alertDialog: UnwrapRef<typeof import('./src/composables/useDialog')['alertDialog']>
     readonly apiLogin: UnwrapRef<typeof import('./src/composables/syncClient')['apiLogin']>
     readonly apiPull: UnwrapRef<typeof import('./src/composables/syncClient')['apiPull']>
@@ -727,6 +734,7 @@ declare module 'vue' {
     readonly normalizeBaseUrl: UnwrapRef<typeof import('./src/composables/useAISettings')['normalizeBaseUrl']>
     readonly normalizeTask2Grade: UnwrapRef<typeof import('./src/composables/useAISettings')['normalizeTask2Grade']>
     readonly nsKey: UnwrapRef<typeof import('./src/composables/useStudyData')['nsKey']>
+    readonly numericScores: UnwrapRef<typeof import('./src/composables/useAISettings')['numericScores']>
     readonly onActivated: UnwrapRef<typeof import('vue')['onActivated']>
     readonly onBeforeLogout: UnwrapRef<typeof import('./src/composables/useAuth')['onBeforeLogout']>
     readonly onBeforeMount: UnwrapRef<typeof import('vue')['onBeforeMount']>
@@ -792,12 +800,14 @@ declare module 'vue' {
     readonly roundHalf: UnwrapRef<typeof import('./src/composables/useAISettings')['roundHalf']>
     readonly saveAISettings: UnwrapRef<typeof import('./src/composables/useAISettings')['saveAISettings']>
     readonly saveMockRecord: UnwrapRef<typeof import('./src/composables/useMockHistory')['saveMockRecord']>
+    readonly sentencePlayRange: UnwrapRef<typeof import('./src/composables/useSentencePlayback')['sentencePlayRange']>
     readonly setAuthPendingPush: UnwrapRef<typeof import('./src/composables/syncClient')['setAuthPendingPush']>
     readonly setToken: UnwrapRef<typeof import('./src/composables/syncClient')['setToken']>
     readonly settleDialog: UnwrapRef<typeof import('./src/composables/useDialog')['settleDialog']>
     readonly shallowReactive: UnwrapRef<typeof import('vue')['shallowReactive']>
     readonly shallowReadonly: UnwrapRef<typeof import('vue')['shallowReadonly']>
     readonly shallowRef: UnwrapRef<typeof import('vue')['shallowRef']>
+    readonly speechErrorMessage: UnwrapRef<typeof import('./src/composables/useRecorder')['speechErrorMessage']>
     readonly speechLanguage: UnwrapRef<typeof import('./src/composables/useAudioGroup')['speechLanguage']>
     readonly startAppUpdateWatch: UnwrapRef<typeof import('./src/composables/useAppUpdate')['startAppUpdateWatch']>
     readonly stopAllAudio: UnwrapRef<typeof import('./src/composables/useSingleAudio')['stopAllAudio']>

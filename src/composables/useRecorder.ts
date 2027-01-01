@@ -6,6 +6,19 @@ let active: {
   stop: () => void
   busy: boolean
 } | null = null
+/** 语音识别失败的中文说明：识别停了不影响录音，写清原因和怎么恢复 */
+export function speechErrorMessage(code: string | undefined): string {
+  const kept = '录音不受影响，可以回放'
+  if (code === 'network')
+    return `连不上浏览器的语音识别服务，转写停了；${kept}。Chrome 的识别要连谷歌服务器，在国内常常连不上，可以换 Edge 浏览器再录`
+  if (code === 'not-allowed' || code === 'service-not-allowed')
+    return `浏览器不允许使用语音识别，转写停了；${kept}。请在浏览器的网站设置里允许麦克风，或换 Edge 浏览器再录`
+  if (code === 'audio-capture')
+    return `语音识别收不到麦克风声音，转写停了；${kept}。请检查麦克风是否被其他应用占用`
+  if (code === 'language-not-supported')
+    return `这个浏览器不支持英语语音识别，转写停了；${kept}。可以换 Edge 浏览器再录`
+  return `语音转写中断了；${kept}，停止后可重录`
+}
 export function useRecorder() {
   const isRecording = ref(false)
   const processing = ref(false)
@@ -232,7 +245,7 @@ export function useRecorder() {
               if (event.error !== 'no-speech' && event.error !== 'aborted') {
                 healthy = false
                 transcriptionStopped.value = true
-                error.value = `语音转写失败（${event.error || '未知错误'}），录音仍可回放；停止后可重录`
+                error.value = speechErrorMessage(event.error)
               }
             }
           }

@@ -63,14 +63,16 @@ const metrics = computed(() => {
   const r = result.value
   if (!r)
     return []
-  const list: { label: string, value: string, warn: boolean, hint: string }[] = [
-    {
+  const list: { label: string, value: string, warn: boolean, hint: string }[] = []
+  // 没识别出文字时，语速、填充词、重复都是假的 0，不显示
+  if (r.words > 0) {
+    list.push({
       label: '语速',
       value: `${r.wpm} 词/分`,
       warn: r.wpm > 0 && r.wpm < 90,
       hint: '自然交谈约 120~160 词/分钟',
-    },
-  ]
+    })
+  }
   if (r.hasAudio) {
     list.push({
       label: '长停顿',
@@ -79,20 +81,22 @@ const metrics = computed(() => {
       hint: '超过 1.2 秒的停顿',
     })
   }
-  list.push(
-    {
-      label: '填充词',
-      value: `${r.fillerCount} 个`,
-      warn: r.words > 0 && r.fillerCount / r.words > 0.03,
-      hint: 'um / uh / you know 等',
-    },
-    {
-      label: '重复',
-      value: `${r.repetitions.length} 处`,
-      warn: r.repetitions.length > 2,
-      hint: '连说两遍的词',
-    },
-  )
+  if (r.words > 0) {
+    list.push(
+      {
+        label: '填充词',
+        value: `${r.fillerCount} 个`,
+        warn: r.fillerCount / r.words > 0.03,
+        hint: 'um / uh / you know 等',
+      },
+      {
+        label: '重复',
+        value: `${r.repetitions.length} 处`,
+        warn: r.repetitions.length > 2,
+        hint: '连说两遍的词',
+      },
+    )
+  }
   if (r.confidence != null) {
     list.push({
       label: '识别把握',

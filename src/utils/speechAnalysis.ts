@@ -430,7 +430,7 @@ export function analyzeSpeaking(
     fluency = band(f)
   }
   else {
-    fNotes.push('没有识别出文字，无法估算流利度。')
+    fNotes.push('没有识别出文字，算不出语速，所以流利度没有估分。')
   }
 
   // —— 发音 ——
@@ -455,7 +455,11 @@ export function analyzeSpeaking(
     pronunciation = band(p, 4, 8)
   }
   else {
-    pNotes.push('当前浏览器没有提供识别置信度，发音无法估分。用电脑版 Chrome 或 Edge 录音可以看到发音估分。')
+    pNotes.push(!t.words
+      ? '没有识别出文字，发音没有估分。可以先回放录音确认声音清楚，再用电脑版 Edge 重录一次。'
+      : confWords > 0
+        ? '识别出的词太少，发音没有估分，多说几句再试。'
+        : '当前浏览器没有提供识别置信度，发音无法估分。用电脑版 Chrome 或 Edge 录音可以看到发音估分。')
     if (audio?.pitchSd != null) {
       pNotes.push(audio.pitchSd < 1.5
         ? `语调起伏偏小（${audio.pitchSd} 个半音），听起来有点平。`

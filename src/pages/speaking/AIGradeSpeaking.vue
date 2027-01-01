@@ -226,7 +226,7 @@ function scoreColor(s: number) {
         去登录
       </button>
       <button
-        v-else-if="error.includes('API Key')"
+        v-else-if="error.includes('设置页')"
         class="ml-2 rounded-lg bg-blue-600 px-2 py-0.5 text-xs text-white font-medium hover:bg-blue-700"
         @click="$router.push('/settings')"
       >
