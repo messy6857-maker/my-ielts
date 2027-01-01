@@ -162,8 +162,7 @@ export const useSync = createGlobalState(() => {
         owner,
         Object.keys(payload).filter(k => !rejectedKeys.has(k)),
       )
-      if (result.data)
-        applySyncData(result.data, owner)
+      // 响应数据 apiPush 已经合并进本机
       if (atStart === generation)
         localStorage.removeItem(pendingKey(owner))
       // 成功同步后清掉“已通知”标记，下一次失败（即使原因相同）是新一轮失败，应再提示一次。

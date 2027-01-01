@@ -6,6 +6,7 @@ import { resolveMediaUrl } from '../../composables/useAudio'
 import { useAuth } from '../../composables/useAuth'
 import { useMistakes } from '../../composables/useStudyData'
 import { useStudyTimer } from '../../composables/useStudyTimer'
+import { readChapterPreference, writeChapterPreference } from '../../utils/chapterPreference'
 import { diffDictation } from '../../utils/dictationDiff'
 import {
   getDictationPartProgress,
@@ -72,8 +73,21 @@ const partOptions = [
   { id: 'part4', label: 'Part 4' },
 ]
 
-const selectedTest = ref('cam18-test1')
-const selectedPart = ref('part1')
+// 记住上次练到哪套、哪个 Part、哪种模式，下次打开接着练
+const TEST_KEY = 'listening_intensive_test'
+const PART_KEY = 'listening_intensive_part'
+const MODE_KEY = 'listening_intensive_mode'
+const { currentUser } = useAuth()
+function readSelection(user: string | null) {
+  return {
+    test: readChapterPreference(TEST_KEY, testOptions.map(t => t.id), user),
+    part: readChapterPreference(PART_KEY, partOptions.map(p => p.id), user),
+    mode: readChapterPreference(MODE_KEY, ['intensive', 'dictation'], user) as StudyMode,
+  }
+}
+const initialSelection = readSelection(currentUser.value)
+const selectedTest = ref(initialSelection.test)
+const selectedPart = ref(initialSelection.part)
 const transcript = ref('')
 const showTranscript = ref(false)
 const loading = ref(false)
@@ -89,9 +103,13 @@ const timingsLoading = ref(false)
 const timingsError = ref(false)
 
 type StudyMode = 'intensive' | 'dictation'
-const mode = ref<StudyMode>('intensive')
+const mode = ref<StudyMode>(initialSelection.mode)
+watch([selectedTest, selectedPart, mode], ([test, part, studyMode]) => {
+  writeChapterPreference(TEST_KEY, test, currentUser.value)
+  writeChapterPreference(PART_KEY, part, currentUser.value)
+  writeChapterPreference(MODE_KEY, studyMode, currentUser.value)
+})
 
-const { currentUser } = useAuth()
 const { addMistake } = useMistakes()
 const timer = useStudyTimer()
 

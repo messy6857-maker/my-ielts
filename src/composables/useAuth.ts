@@ -368,9 +368,7 @@ export const useAuth = createGlobalState(() => {
       // Merge independently versioned entries; never choose one whole table over another.
       const pushed = pull.ok
         ? await apiPush(collectSyncData(username), username)
-        : { ok: false, data: null }
-      if (pushed.ok && pushed.data)
-        applySyncData(pushed.data, username)
+        : { ok: false }
       if (!pushed.ok || handleRejectedKeys(username, pushed))
         setAuthPendingPush(true)
     }

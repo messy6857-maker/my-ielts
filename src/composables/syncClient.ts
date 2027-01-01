@@ -8,10 +8,10 @@ import {
   accountKey,
   batchStorage,
   collectionBases,
+  ensureTableMigrated,
   envelope,
   importTable,
   notifyStorage,
-  readRecords,
   removeStoredValue,
   saveEnvelope,
   saveValue,
@@ -27,6 +27,18 @@ const TOKEN_KEY = 'myielts_sync_token_v1'
 const capabilities = new Map<string, number>()
 const compactServers = new Set<string>()
 const deletionServers = new Set<string>()
+/**
+ * 服务器已经有的版本（key → 原文），只存在内存里。上传时跳过它们，只传改过的记录：
+ * 以前每次都把整个账号传一遍，学习数据多时一边学一边不停上传，还会碰到服务器的次数上限。
+ * 每次拉取都按云端的实际内容重建；超过 CONFIRMED_TTL_MS 就先重新拉取一次，
+ * 这样别的设备的更新能及时看到，云端数据若被恢复成旧备份，缺的记录也会补传。
+ */
+const confirmed = new Map<string, { at: number, entries: Map<string, string> }>()
+const CONFIRMED_TTL_MS = 5 * 60 * 1000
+function confirmedStale(username: string) {
+  const at = confirmed.get(username)?.at
+  return at === undefined || Math.abs(Date.now() - at) > CONFIRMED_TTL_MS
+}
 interface SessionToken {
   token: string
   username: string
@@ -79,6 +91,7 @@ export function setToken(token: string | null, username?: string) {
     for (const owner of [previous?.username, username]) {
       if (owner) {
         capabilities.delete(owner)
+        confirmed.delete(owner)
         compactServers.delete(owner)
         deletionServers.delete(owner)
       }
@@ -552,6 +565,10 @@ export async function apiPull(username = getTokenOwner() ?? '') {
     }
     if (result.ok) {
       capabilities.set(username, result.protocolVersion ?? 1)
+      confirmed.set(username, {
+        at: Date.now(),
+        entries: new Map(Object.entries(all)),
+      })
       reopenSupportedEntries(username, result)
       if (result.compactDeletes)
         deletionServers.add(username)
@@ -585,7 +602,7 @@ export function apiPush(
         message: '账号会话已变化，未上传旧账号记录',
       }
     }
-    if (capabilities.get(username) !== 2) {
+    if (capabilities.get(username) !== 2 || confirmedStale(username)) {
       const probe = await apiPull(username)
       if (!probe.ok)
         return probe
@@ -698,16 +715,30 @@ export function apiPush(
         if (reply.compactStats)
           compactServers.add(username)
         else compactServers.delete(username)
-        if (reply.data)
-          applySyncData(reply.data, username)
+        const rejected = new Set(rejectedKeysOf(reply.rejected))
+        const known = confirmed.get(username)?.entries
+        for (const [key, raw] of entries) {
+          if (!rejected.has(key))
+            known?.set(key, reply.data?.[key] ?? raw)
+        }
         result.rejected!.push(...(reply.rejected ?? []))
         Object.assign(result.data!, reply.data ?? {})
       }
       return reply
     }
+    // 各批的响应攒到最后合并一次：合并要整理整个账号的数据，每批都做会让页面反复卡顿。
+    // 中途失败也要合并已经收到的部分。
+    const finish = (reply: ApiResult) => {
+      if (Object.keys(result.data!).length && !sessionOwnerChanged(username))
+        applySyncData(result.data!, username)
+      return reply
+    }
+    const known = confirmed.get(username)?.entries
     let batch: Array<[string, string]> = []
     let bytes = 0
     for (const entry of Object.entries(data)) {
+      if (known?.get(entry[0]) === entry[1])
+        continue
       const size = encoder.encode(JSON.stringify(entry)).length + 2
       if (size > 4 * 1024 * 1024) {
         result.rejected!.push({ key: entry[0], reason: 'entry-too-large' })
@@ -716,7 +747,7 @@ export function apiPush(
       if (batch.length && bytes + size > 256 * 1024) {
         const reply = await send(batch)
         if (!reply.ok)
-          return reply
+          return finish(reply)
         batch = []
         bytes = 0
       }
@@ -725,11 +756,11 @@ export function apiPush(
     }
     const reply = await send(batch)
     if (!reply.ok)
-      return reply
-    return {
+      return finish(reply)
+    return finish({
       ...reply,
       ...result,
-    }
+    })
   })
   pushQueue = task.then(
     () => {},
@@ -741,7 +772,7 @@ export function collectSyncData(username: string): Record<string, string> {
   migrateStudy(username)
   pruneArchives(username)
   batchStorage(() => {
-    for (const base of collectionBases) readRecords(base, username)
+    for (const base of collectionBases) ensureTableMigrated(base, username)
   })
   if (!storageFailures.value.some(key => studyBaseOf(key, username)))
     saveValue(accountKey('migration_version_v2', username), 2)
@@ -851,6 +882,7 @@ export function onSyncApplied(cb: () => void) {
 export function applySyncData(data: Record<string, string>, username: string) {
   data = pruneCollectionData(data, username)
   let count = 0
+  let imported = 0
   batchStorage(() => {
     for (const [key, raw] of Object.entries(data)) {
       const base = studyBaseOf(key, username)
@@ -860,7 +892,7 @@ export function applySyncData(data: Record<string, string>, username: string) {
         const incoming = envelope(raw)
         if (collectionBases.includes(base)) {
           if (!incoming.deleted)
-            importTable(base, incoming.value, username)
+            imported += importTable(base, incoming.value, username).imported
           continue
         }
         const previousRaw = localStorage.getItem(key)
@@ -877,6 +909,9 @@ export function applySyncData(data: Record<string, string>, username: string) {
         /* Ignore malformed remote entries without replacing local records. */
       }
     }
+    // 本机没有任何变化（平时上传后的回包都是这样）就不用再整理整个账号的数据
+    if (!count && !imported)
+      return
     migrateStudy(username)
     pruneArchives(username)
     collectSyncData(username)

@@ -484,10 +484,8 @@ export function importTable(
   }
   return result
 }
-export function readRecords<T>(
-  base: string,
-  user: string | null,
-): Record<string, T> {
+/** 旧整表第一次用到时拆成逐条记录；已拆过（有标记）就什么都不做 */
+export function ensureTableMigrated(base: string, user: string | null) {
   const key = accountKey(base, user)
   const marker = `myielts_local_migrated:${key}`
   if (!localStorage.getItem(marker)) {
@@ -509,6 +507,13 @@ export function readRecords<T>(
       /* Repeating an idempotent import is safe. */
     }
   }
+}
+export function readRecords<T>(
+  base: string,
+  user: string | null,
+): Record<string, T> {
+  ensureTableMigrated(base, user)
+  const key = accountKey(base, user)
   const prefix = `${key}__entry_`
   const records: Record<string, T> = Object.create(null)
   const retirementCache = new Map<string, any>()
@@ -543,9 +548,7 @@ export function readRecord<T>(
   id: string | number,
   user: string | null,
 ): T | undefined {
-  const marker = `myielts_local_migrated:${accountKey(base, user)}`
-  if (!localStorage.getItem(marker))
-    readRecords(base, user)
+  ensureTableMigrated(base, user)
   const key = entryKey(base, String(id), user)
   const raw = localStorage.getItem(key)
   if (raw) {
