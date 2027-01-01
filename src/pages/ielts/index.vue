@@ -15,6 +15,14 @@ const GROUPS = [
         to: '/listening/intensive',
       },
       {
+        id: 'reading',
+        icon: 'i-ph-book-open-text-duotone',
+        tone: 'tile tile-teal',
+        title: '阅读',
+        desc: '剑桥 18–21 阅读真题，限时作答',
+        to: '/mock/reading-test',
+      },
+      {
         id: 'writing',
         icon: 'i-ph-pen-nib-duotone',
         tone: 'tile tile-amber',

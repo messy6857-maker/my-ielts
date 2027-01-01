@@ -297,7 +297,7 @@ onMounted(loadLists)
             class="btn-ghost shrink-0 px-2.5 py-1.5 text-gray-500 -ml-2.5 dark:text-gray-400"
             @click="selectedId = ''"
           >
-            ← 返回词表列表
+            <i class="i-ph-arrow-left" aria-hidden="true" />返回词表列表
           </button>
           <input
             :value="selected.name"

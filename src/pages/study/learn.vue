@@ -164,6 +164,19 @@ function start() {
   if (ready.value)
     started.value = true
 }
+// 从首页“开始：学新词”进来（start=1）：词表一加载好就用上次的设置开始；没有可学的词就停在选择页。
+// 用过就从地址里去掉，返回或刷新时不会又自动开始。
+const quickStart = ref(route.query.start === '1')
+watch([ready, loadError], () => {
+  if (!quickStart.value || (!ready.value && !loadError.value))
+    return
+  quickStart.value = false
+  router.replace({
+    query: { ...route.query, deck: deck.value, start: undefined },
+  })
+  if (preview.value && preview.value.items.length > 0)
+    start()
+}, { immediate: true })
 // 重置记忆：二次确认后清空这个词库的复习进度、自测进度和今日新词计数（错词本、打卡、统计不受影响）
 async function resetMemory() {
   const name = DECK_META[deck.value].name
@@ -206,6 +219,9 @@ const SUBTITLE: Record<DeckId, string> = {
     @finished="onFinished"
     @exit="started = false"
   />
+  <p v-else-if="quickStart" class="page-narrow text-sm text-gray-500 dark:text-gray-400" role="status">
+    词表加载中…
+  </p>
   <div v-else class="page-narrow" data-setup>
     <div>
       <div class="mb-5 flex flex-col items-start gap-3">

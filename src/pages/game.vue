@@ -526,7 +526,7 @@ function optionClass(isAnswer: boolean, isPicked: boolean) {
         class="btn-ghost shrink-0 px-2.5 py-1.5 text-gray-500 -ml-2.5 dark:text-gray-400"
         @click="abandonRun"
       >
-        ← 返回选词
+        <i class="i-ph-arrow-left" aria-hidden="true" />返回选词
       </button>
       <div class="w-full flex flex-wrap items-end justify-between gap-2">
         <h3 class="page-title">

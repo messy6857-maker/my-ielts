@@ -47,11 +47,11 @@ function play(word) {
 
 <template>
   <div class="page-wide">
+    <!-- 阅读考点词是一张单词表，在“背单词 → 查单词表”里 -->
+    <SectionTabs group="words" />
     <div
       class="card p-4 sm:p-6"
     >
-      <!-- 阅读考点词是一张单词表，在“背单词 → 查单词表”里 -->
-      <SectionTabs group="words" />
       <div class="mb-4 lg:mb-0">
         <h3 class="mb-2 text-xl text-gray-900 font-bold dark:text-white">
           阅读考点词
@@ -106,12 +106,9 @@ function play(word) {
           </div>
         </div>
         <div class="mt-6">
-          <p class="mb-2 flex items-center gap-1 text-xs text-gray-400 sm:hidden">
-            <i class="i-ph-hand-swipe-left inline-block" aria-hidden="true" />表格可左右滑动，查看完整内容
-          </p>
           <div class="overflow-x-auto rounded-lg">
             <table
-              class="min-w-[720px] w-full text-left text-sm text-gray-500 dark:text-gray-400"
+              class="word-table w-full text-left text-sm text-gray-500 sm:min-w-[720px] dark:text-gray-400"
             >
               <thead
                 class="bg-gray-50 text-xs text-gray-700 uppercase dark:bg-gray-900/50 dark:text-gray-400"
@@ -144,10 +141,10 @@ function play(word) {
                   :key="w[0]"
                   class="border-b bg-white dark:border-gray-700 dark:bg-gray-800"
                 >
-                  <td class="px-3 py-3 sm:px-6 sm:py-4">
+                  <td class="wt-idx px-3 py-3 sm:px-6 sm:py-4">
                     {{ w[0] }}
                   </td>
-                  <td class="px-3 py-3 sm:px-6 sm:py-4">
+                  <td class="wt-play px-3 py-3 sm:px-6 sm:py-4">
                     <a
                       href="javascript:;"
                       class="i-carbon-volume-up-filled block"
@@ -156,7 +153,7 @@ function play(word) {
                   </td>
                   <th
                     scope="row"
-                    class="whitespace-nowrap px-3 py-3 text-gray-900 font-medium sm:px-6 sm:py-4 dark:text-white"
+                    class="wt-word whitespace-nowrap px-3 py-3 text-gray-900 font-medium sm:px-6 sm:py-4 dark:text-white"
                   >
                     <a
                       class="hover:underline"
@@ -167,25 +164,25 @@ function play(word) {
                   </th>
                   <!-- 数据源 reading538words.js 为纯文本、无 <b> 等有意标记，
                        故直接用转义插值 + <br> 渲染，显示与原 v-html 拼接一致 -->
-                  <td class="px-3 py-3 italic sm:px-6 sm:py-4">
+                  <td class="wt-pos px-3 py-3 italic sm:px-6 sm:py-4">
                     <template v-for="(pos, i) in w[2]" :key="i">
                       <br v-if="i">
                       {{ pos }}
                     </template>
                     <span v-if="!w[2].join(' ').trim()">短语</span>
                   </td>
-                  <td class="px-3 py-3 sm:px-6 sm:py-4">
+                  <td class="wt-mean px-3 py-3 sm:px-6 sm:py-4">
                     <template v-for="(meaning, i) in w[3]" :key="i">
                       <br v-if="i">
                       {{ meaning }}
                     </template>
                   </td>
-                  <td class="px-3 py-3 sm:px-6 sm:py-4">
+                  <td class="wt-more px-3 py-3 sm:px-6 sm:py-4">
                     {{ w[4].join(', ') }}
                     <br>
                     {{ w[5].length > 0 ? w[5] : '' }}
                   </td>
-                  <td class="px-3 py-3 sm:px-6 sm:py-4">
+                  <td class="wt-act px-3 py-3 sm:px-6 sm:py-4">
                     <button
                       :title="
                         isMastered(w[0]) ? '已掌握，点击取消' : '标记为已掌握'

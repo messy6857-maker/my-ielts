@@ -6,14 +6,14 @@ const isWordTable = computed(() => ['/listening/keyword', '/listening/corpus'].i
 
 <template>
   <div class="page-wide">
+    <SectionTabs v-if="isWordTable" group="words" />
+    <div v-else class="mb-4">
+      <StudyBack to="/ielts" label="雅思考试" />
+    </div>
     <div
       class="mb-4"
       :class="isWordTable ? 'card p-4 sm:p-6' : ''"
     >
-      <SectionTabs v-if="isWordTable" group="words" />
-      <div v-else class="mb-4">
-        <StudyBack to="/ielts" label="雅思考试" />
-      </div>
       <router-view />
     </div>
   </div>

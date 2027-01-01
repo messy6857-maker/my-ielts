@@ -18,9 +18,12 @@ export interface PageBookmarkItem {
   y: number
   createdAt: number
   anchor?: BookmarkAnchor
+  /** 每日阅读：加书签时正在看的那篇（当前位置没有正文段落、记不了锚点时靠它找回文章） */
+  article?: string
 }
 export type PageBookmarks = Record<string, PageBookmarkItem[]>
 
+const ARTICLE_RE = /^(?:vocab|news-\d+)$/
 function normalizeItem(raw: unknown): PageBookmarkItem | null {
   if (!raw || typeof raw !== 'object')
     return null
@@ -28,12 +31,15 @@ function normalizeItem(raw: unknown): PageBookmarkItem | null {
   if (typeof o.y !== 'number' || !Number.isFinite(o.y) || o.y < 0)
     return null
   const anchor = o.anchor
-  const validAnchor = anchor && /^(?:vocab|news-\d+)$/.test(anchor.article)
+  const validAnchor = anchor && ARTICLE_RE.test(anchor.article)
     && Number.isInteger(anchor.paragraph) && anchor.paragraph >= 0
     && Number.isFinite(anchor.offset)
   return {
     ...(validAnchor
       ? { anchor }
+      : {}),
+    ...(typeof o.article === 'string' && ARTICLE_RE.test(o.article)
+      ? { article: o.article }
       : {}),
     // 没有 id 的旧书签用位置和创建时间生成固定 id：每次改书签都会重读存储，
     // 随机 id 会让界面上拿着的 id 对不上，删不掉这个书签
@@ -362,7 +368,22 @@ export function reloadPageBookmarks(): void {
 export function getPageBookmarks(path: string): PageBookmarkItem[] {
   return [
     ...(pageBookmarksState.value[path] ?? []),
-  ].sort((a, b) => resolveBookmarkY(a) - resolveBookmarkY(b))
+  ].sort(comparePosition)
+}
+/** 每日阅读一次只显示一篇，藏起来的文章量不出位置：都有锚点时按文章、段落顺序比，否则按页面位置 */
+function comparePosition(a: PageBookmarkItem, b: PageBookmarkItem): number {
+  const articleA = a.anchor?.article ?? a.article
+  const articleB = b.anchor?.article ?? b.article
+  if (articleA && articleB && articleA !== articleB)
+    return articleOrder(articleA) - articleOrder(articleB)
+  if (a.anchor && b.anchor)
+    return a.anchor.paragraph - b.anchor.paragraph || a.anchor.offset - b.anchor.offset
+  return resolveBookmarkY(a) - resolveBookmarkY(b)
+}
+function articleOrder(article: string): number {
+  return article === 'vocab'
+    ? -1
+    : Number(article.slice(5))
 }
 /** 锚点书签在当前布局下的滚动位置（与 jumpToPageBookmark 同公式）；解析不到时用记录时的 y */
 export function resolveBookmarkY(item: PageBookmarkItem): number {
@@ -490,13 +511,17 @@ export function readingBookmarkAnchor(): BookmarkAnchor | undefined {
  * 在当前位置增加一个书签。50px 内已有书签时不重复加，返回 null；
  * 写入存储失败（如存储满）时不加进列表，返回 false，由调用方提示用户。
  */
-export function addPageBookmark(path: string, y: number, anchor?: BookmarkAnchor): PageBookmarkItem | null | false {
+export function addPageBookmark(path: string, y: number, anchor?: BookmarkAnchor, article?: string): PageBookmarkItem | null | false {
   const rounded = Math.max(0, Math.round(y))
   const latest = latestBookmarks()
   const existing = latest[path] ?? []
   // M1：去重不能只在锚点状态一致时比较——有锚点/无锚点混用时也按记录位置比较，
   // 否则同一位置会同时存一个有锚点和一个无锚点书签。两边都有锚点才按锚点比较。
   if (existing.some((b) => {
+    // 两篇文章轮流显示，滚动位置相同也不是同一处
+    const other = b.anchor?.article ?? b.article
+    if (article && other && article !== other)
+      return false
     if (anchor && b.anchor) {
       return b.anchor.article === anchor.article
         && b.anchor.paragraph === anchor.paragraph
@@ -512,6 +537,9 @@ export function addPageBookmark(path: string, y: number, anchor?: BookmarkAnchor
     createdAt: Date.now(),
     ...(anchor
       ? { anchor }
+      : {}),
+    ...(article
+      ? { article }
       : {}),
   }
   // 先写存储，写成功才显示：避免失败后书签先出现、下次重读又消失

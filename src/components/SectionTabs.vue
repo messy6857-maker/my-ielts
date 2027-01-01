@@ -45,7 +45,7 @@ function active(to: string) {
     :data-exam-tabs="group === 'words' ? undefined : ''"
     :data-word-tables="group === 'words' ? '' : undefined"
   >
-    <div class="flex flex-wrap items-center gap-3">
+    <div class="flex flex-col items-start gap-3">
       <StudyBack :to="config.back[0]" :label="config.back[1]" />
       <div class="flex flex-wrap gap-2">
         <RouterLink

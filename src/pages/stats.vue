@@ -183,15 +183,14 @@ const last14Checkin = computed(() => {
 <template>
   <div class="page">
     <div>
-      <div class="mb-4">
+      <div class="mb-3">
         <StudyBack to="/" label="首页" />
       </div>
       <h1 class="mb-2 page-title">
         学习统计
       </h1>
       <p class="mb-6 page-desc">
-        {{ currentUser ? `当前账号：${currentUser}` : "游客模式" }} ·
-        按当前账号汇总各设备数据；本页撤销只影响本次本机评分，其他设备的学习记录保留
+        {{ currentUser ? `${currentUser} 在所有设备上的记录` : "游客模式，只统计这台设备" }}
       </p>
 
       <!-- 今日概览 -->
@@ -315,10 +314,6 @@ const last14Checkin = computed(() => {
         <h2 class="mb-4 text-base text-gray-900 font-semibold dark:text-white">
           自测正确率
         </h2>
-        <p class="mb-4 text-xs text-gray-500 dark:text-gray-400">
-          按每次自评计：认识率 = 认识次数 /
-          全部自评次数。按日累计从本功能上线后开始，此前的自评没有按日记录，无法还原。
-        </p>
         <div v-if="attemptModules.length" class="mb-6 space-y-3">
           <div
             v-for="m in attemptModules"
@@ -390,7 +385,7 @@ const last14Checkin = computed(() => {
                 {{ vocabStats.learned }}
               </p>
               <p class="text-xs text-gray-500 dark:text-gray-400">
-                已学词（至少自评过 1 次）
+                已学词
               </p>
             </div>
             <div>
@@ -406,7 +401,7 @@ const last14Checkin = computed(() => {
                 {{ vocabStats.stable }}
               </p>
               <p class="text-xs text-gray-500 dark:text-gray-400">
-                已稳定（累计答对 ≥3 次，模糊不打断）
+                已稳定（答对 3 次以上）
               </p>
             </div>
             <div>
@@ -473,15 +468,12 @@ const last14Checkin = computed(() => {
             还没有模考记录，做一套限时模考后这里就会有成绩曲线。
           </p>
           <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">
-            柱子颜色：紫色 = 听力，青色 = 阅读；按时间从左到右，最近 12 次。
+            最近 12 次：紫色是听力，青色是阅读。
           </p>
         </section>
       </div>
 
       <!-- 错题 + 打卡 -->
-      <p class="mt-4 text-xs text-gray-500">
-        错词榜按近90天记错天数排序，同天多次记错仍保留次数；自评总计包含历史汇总，日明细保留近14天。
-      </p>
       <div class="grid gap-6 pb-8 lg:grid-cols-2">
         <section
           class="card p-6"

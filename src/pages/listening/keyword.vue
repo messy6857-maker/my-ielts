@@ -28,7 +28,7 @@ const filteredWs = computed(() => {
 
 <template>
   <!-- Card header -->
-  <div class="mt-6 items-center justify-between lg:flex">
+  <div class="items-center justify-between lg:flex">
     <div class="mb-4 lg:mb-0">
       <h3 class="mb-2 text-xl text-gray-900 font-bold dark:text-white">
         听力 179 考点词
@@ -69,12 +69,9 @@ const filteredWs = computed(() => {
     </div>
   </div>
   <div class="mt-6">
-    <p class="mb-2 flex items-center gap-1 text-xs text-gray-400 sm:hidden">
-      <i class="i-ph-hand-swipe-left inline-block" aria-hidden="true" />表格可左右滑动，查看完整内容
-    </p>
     <div class="overflow-x-auto rounded-lg">
       <table
-        class="min-w-[720px] w-full text-left text-sm text-gray-500 dark:text-gray-400"
+        class="word-table w-full text-left text-sm text-gray-500 sm:min-w-[720px] dark:text-gray-400"
       >
         <thead
           class="bg-gray-50 text-xs text-gray-700 uppercase dark:bg-gray-900/50 dark:text-gray-400"
@@ -104,10 +101,10 @@ const filteredWs = computed(() => {
             :key="w.index"
             class="border-b bg-white dark:border-gray-700 dark:bg-gray-800"
           >
-            <td class="px-3 py-3 sm:px-6 sm:py-4">
+            <td class="wt-idx px-3 py-3 sm:px-6 sm:py-4">
               {{ w.index }}
             </td>
-            <td class="px-3 py-3 sm:px-6 sm:py-4">
+            <td class="wt-play px-3 py-3 sm:px-6 sm:py-4">
               <a
                 href="javascript:;"
                 class="i-carbon-volume-up-filled block"
@@ -116,7 +113,7 @@ const filteredWs = computed(() => {
             </td>
             <th
               scope="row"
-              class="whitespace-nowrap px-3 py-3 text-gray-900 font-medium sm:px-6 sm:py-4 dark:text-white"
+              class="wt-word whitespace-nowrap px-3 py-3 text-gray-900 font-medium sm:px-6 sm:py-4 dark:text-white"
             >
               <a
                 class="hover:underline"
@@ -125,13 +122,13 @@ const filteredWs = computed(() => {
                 target="_blank" rel="noopener noreferrer"
               >{{ w.word }}</a>
             </th>
-            <td class="px-3 py-3 italic sm:px-6 sm:py-4">
+            <td class="wt-pos px-3 py-3 italic sm:px-6 sm:py-4">
               {{ w.type || '短语' }}
             </td>
-            <td class="px-3 py-3 sm:px-6 sm:py-4">
+            <td class="wt-mean px-3 py-3 sm:px-6 sm:py-4">
               {{ w.meaning }}
             </td>
-            <td class="px-3 py-3 sm:px-6 sm:py-4">
+            <td class="wt-more px-3 py-3 sm:px-6 sm:py-4">
               {{ w.replace.join(', ') }}
             </td>
           </tr>

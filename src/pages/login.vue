@@ -61,7 +61,7 @@ async function onSubmit() {
           {{ mode === 'login' ? '登录我的 IELTS' : '注册我的 IELTS' }}
         </h3>
         <p class="mb-6 text-center text-sm text-gray-500 leading-6 dark:text-gray-400">
-          登录后，你的学习进度和错词本会按账号单独保存。游客记录会保留；已有账号仅补入尚无的游客记录，已有记录和草稿保持各自归属。
+          登录后进度自动同步，换设备也能接着学。这台设备上的游客记录会保留。
         </p>
 
         <!-- tabs -->
@@ -177,10 +177,10 @@ async function onSubmit() {
           class="mt-4 text-center text-xs text-green-600 dark:text-green-400"
         >
           <i class="i-ph-cloud-check-duotone mr-0.5 inline-block align-[-2px] text-sm" aria-hidden="true" />
-          已开启云同步：首次使用请先注册（可用原来的用户名），本机数据会自动上传到云端
+          第一次使用请先注册
         </p>
         <p class="mt-6 text-center text-xs text-gray-400">
-          不登录也可以游客身份使用，数据只保存在本浏览器
+          不登录也能用，记录只存在这个浏览器
         </p>
       </div>
     </div>

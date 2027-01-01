@@ -367,13 +367,33 @@ it('daily bookmarks follow a paragraph after layout changes and stay scoped to t
     s.selectedDate = s.dates[1]
     await flushPromises()
     expect(w.find('button[aria-label="回到书签 1"]').exists()).toBe(false)
-    await w.get('button[aria-expanded=false]').trigger('click')
+    await w.findAll('button').find((b: any) => b.text().includes('查看旧书签'))!.trigger('click')
     expect(w.find('button[aria-label="回到书签 1"]').exists()).toBe(true)
   }
   finally {
     if (previous)
       Object.defineProperty(window, 'scrollY', previous)
   }
+})
+
+it('daily reading shows one article at a time; a bookmark in the other article brings it back', async () => {
+  const { w, s } = await page((await import('../src/pages/reading/daily.vue')).default, '/reading/daily')
+  for (let i = 0; i < 100 && (s.dailyLoading || s.vocabLoading); i++) {
+    await new Promise(resolve => setTimeout(resolve, 10))
+    await flushPromises()
+  }
+  const shown = () => w.findAll('article').filter((a: any) => a.element.style.display !== 'none').map((a: any) => a.attributes('id'))
+  Element.prototype.scrollIntoView = vi.fn()
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+  expect(shown()).toEqual(['reading-news-0'])
+  await w.get('[data-next-article]').trigger('click')
+  expect(shown()).toEqual(['reading-news-1'])
+  await w.get('button[aria-label="增加书签"]').trigger('click')
+  await w.findAll('[data-daily-contents] button')[0].trigger('click')
+  expect(shown()).toEqual(['reading-news-0'])
+  await w.get('button[aria-label="回到书签 1"]').trigger('click')
+  await flushPromises()
+  expect(shown()).toEqual(['reading-news-1'])
 })
 
 it('does not lose entries when another tab saves the same attempt concurrently (Item 3)', () => {

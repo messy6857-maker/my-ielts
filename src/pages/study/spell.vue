@@ -702,14 +702,17 @@ const modeLabel = computed(() => SPELL_MODES.find(m => m.id === mode.value)!.lab
                 </li>
               </ul>
             </details>
-            <button
-              data-start
-              class="rounded-lg bg-blue-600 px-8 py-2.5 text-white font-bold hover:bg-blue-700 disabled:opacity-50"
-              :disabled="!pool.length"
-              @click="startRound"
-            >
-              开始
-            </button>
+            <!-- 手机上固定在标签栏上方，不用滑到底才能开始 -->
+            <div class="fixed inset-x-0 bottom-14 z-20 border-t border-gray-200/80 bg-white/95 px-4 py-3 backdrop-blur-md sm:static sm:border-0 dark:border-gray-800 dark:bg-gray-900/95 sm:bg-transparent sm:p-0 sm:backdrop-blur-none sm:dark:bg-transparent">
+              <button
+                data-start
+                class="w-full rounded-lg bg-blue-600 px-8 py-2.5 text-white font-bold sm:w-auto hover:bg-blue-700 disabled:opacity-50"
+                :disabled="!pool.length"
+                @click="startRound"
+              >
+                开始<span v-if="pool.length" class="font-normal sm:hidden">（{{ roundCount }} 个）</span>
+              </button>
+            </div>
           </template>
         </div>
       </template>
@@ -722,7 +725,7 @@ const modeLabel = computed(() => SPELL_MODES.find(m => m.id === mode.value)!.lab
             class="btn-ghost shrink-0 px-2.5 py-1.5 text-gray-500 -ml-2.5 dark:text-gray-400"
             @click="backToSetup"
           >
-            ← 返回选择
+            <i class="i-ph-arrow-left" aria-hidden="true" />返回选择
           </button>
           <span class="text-sm text-gray-500 dark:text-gray-400" data-progress>
             {{ modeLabel }} · {{ isRetry ? '再考一次' : `${index + 1} / ${roundSize}` }}
@@ -862,7 +865,7 @@ const modeLabel = computed(() => SPELL_MODES.find(m => m.id === mode.value)!.lab
             class="btn-ghost shrink-0 px-2.5 py-1.5 text-gray-500 -ml-2.5 dark:text-gray-400"
             @click="backToSetup"
           >
-            ← 返回选择
+            <i class="i-ph-arrow-left" aria-hidden="true" />返回选择
           </button>
         </div>
         <div class="border border-gray-200 rounded-2xl bg-white p-6 text-center shadow-lg dark:border-gray-700 dark:bg-gray-800" data-done>
