@@ -23,6 +23,19 @@ import {
   useAuth,
 } from './useAuth'
 
+// 同步失败后的自动重试间隔：30 秒、2 分钟、10 分钟，之后每 10 分钟一次直到成功。
+const RETRY_DELAYS = [30_000, 120_000, 600_000]
+/** 只重试可能自行恢复的失败；登录失效、服务端需更新、请求被拒等重试也没用。 */
+function isRetryable(status: number) {
+  return (
+    status === 0 // 断网、超时
+    || status === 200 // 响应内容异常，如被公共 Wi-Fi 登录页劫持
+    || status === 408
+    || status === 409
+    || status === 429
+    || status >= 500
+  )
+}
 export type SyncStatus = 'idle' | 'syncing' | 'ok' | 'error'
 export const useSync = createGlobalState(() => {
   const { currentUser } = useAuth()
@@ -33,6 +46,9 @@ export const useSync = createGlobalState(() => {
   const authFailed = ref(false)
   const backendOutdated = ref(false)
   let timer: ReturnType<typeof setTimeout> | undefined
+  let retryTimer: ReturnType<typeof setTimeout> | undefined
+  let retryCount = 0
+  let pullFailed = false
   let wired = false
   // 上一次已用 accountNotice 横幅展示过的同步失败原因：同一原因重复失败时
   // 不再刷屏；原因变化或成功同步后再次失败时才重新展示一次。
@@ -54,11 +70,44 @@ export const useSync = createGlobalState(() => {
   function dismissRejectedNotice() {
     rejectedNotice.value = ''
   }
-  function failure(result: { status: number, message?: string }) {
+  function clearRetry() {
+    clearTimeout(retryTimer)
+    retryTimer = undefined
+    retryCount = 0
+  }
+  function scheduleRetry() {
+    // 已排好的重试不因其他失败（如本地写触发的补推）推迟或叠加。
+    if (retryTimer)
+      return
+    const owner = currentUser.value
+    const delay = RETRY_DELAYS[Math.min(retryCount, RETRY_DELAYS.length - 1)]
+    retryCount++
+    retryTimer = setTimeout(() => {
+      retryTimer = undefined
+      if (!owner || currentUser.value !== owner)
+        return
+      // 拉取成功后若仍有待上传记录，pullNow 会自行安排补推。
+      if (pullFailed)
+        void pullNow()
+      else if (pending(owner))
+        void pushNow()
+    }, delay)
+  }
+  function failure(
+    result: { status: number, message?: string },
+    retryable = isRetryable(result.status),
+  ) {
     authFailed.value = result.status === 401
     backendOutdated.value = result.status === 426
     status.value = 'error'
-    const msg = result.message || '同步失败，学习记录已保存在本机'
+    let msg = result.message || '同步失败，学习记录已保存在本机'
+    if (retryable) {
+      msg = `${msg.replace(/，请(?:稍后)?重试(?:拉取)?$/, '')}，稍后会自动重试`
+      scheduleRetry()
+    }
+    else {
+      clearRetry()
+    }
     errorMsg.value = msg
     // 同步失败原因只在顶栏按钮 title 里时触屏看不到：状态变化（新原因）
     // 时用 accountNotice 横幅展示一次，可关闭；同一原因重复失败不刷屏。
@@ -123,6 +172,8 @@ export const useSync = createGlobalState(() => {
       lastSyncAt.value = Date.now()
       status.value = 'ok'
       clearAuthError()
+      if (!pullFailed)
+        clearRetry()
       return true
     })()
     inFlight = job
@@ -137,7 +188,7 @@ export const useSync = createGlobalState(() => {
           error instanceof Error
             ? error.message
             : '本机同步准备失败，请导出备份后重试',
-      })
+      }, false)
       return false
     }
     finally {
@@ -169,9 +220,11 @@ export const useSync = createGlobalState(() => {
       return false
     }
     if (!result.ok) {
+      pullFailed = true
       failure(result)
       return false
     }
+    pullFailed = false
     // Entries are versioned; writes made while this request was in flight win.
     if (result.data)
       applySyncData(result.data, owner)
@@ -188,6 +241,8 @@ export const useSync = createGlobalState(() => {
     // 数据不再等下一次本地写或 pagehide 才补推；无 pending 时不额外推。
     if (pending(owner))
       schedulePush()
+    else
+      clearRetry()
     return true
   }
   function schedulePush(key?: string) {
@@ -231,6 +286,7 @@ export const useSync = createGlobalState(() => {
     window.addEventListener('online', async () => {
       if (currentUser.value) {
         clearAuthError()
+        clearRetry()
         if (await pullNow())
           await pushNow(true)
       }
@@ -239,6 +295,8 @@ export const useSync = createGlobalState(() => {
       if (timer)
         clearTimeout(timer)
       timer = undefined
+      clearRetry()
+      pullFailed = false
       requestSequence++
       generation++
       clearAuthError()
